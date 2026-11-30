@@ -811,68 +811,143 @@ function setupNewsPagination() {
   const entries = Array.from(list.children);
   const cards = entries.filter((entry) => entry.classList.contains("note-card"));
   const yearDividers = entries.filter((entry) => entry.classList.contains("note-year-divider"));
+  const filterBar = document.querySelector(".news-tag-filter");
+  const filterButtons = filterBar ? Array.from(filterBar.querySelectorAll("[data-filter]")) : [];
+  const filterStatus = document.querySelector(".news-filter-status");
   const pageSize = Number.parseInt(list.dataset.pageSize || "10", 10);
+  const validTags = new Set(filterButtons.map((button) => button.dataset.filter));
 
-  if (!Number.isFinite(pageSize) || pageSize < 1 || cards.length <= pageSize) {
-    pagination.hidden = true;
-    entries.forEach((entry) => {
-      entry.hidden = false;
-    });
-    return;
-  }
+  const cardTags = (card) => (card.dataset.tags || "").trim().split(/\s+/).filter(Boolean);
 
-  const totalPages = Math.ceil(cards.length / pageSize);
+  const labelForTag = (tag) => {
+    const button = filterButtons.find((item) => item.dataset.filter === tag);
+    return button?.querySelector("span")?.textContent?.trim() || tag;
+  };
+
+  filterButtons.forEach((button) => {
+    const tag = button.dataset.filter;
+    const countNode = button.querySelector(".news-filter-count");
+    if (!countNode) {
+      return;
+    }
+
+    const count =
+      tag === "all"
+        ? cards.length
+        : cards.filter((card) => cardTags(card).includes(tag)).length;
+    countNode.textContent = count.toString();
+  });
+
   const params = new URLSearchParams(window.location.search);
+  const requestedTag = params.get("tag") || "all";
+  let currentTag = validTags.has(requestedTag) ? requestedTag : "all";
   const requestedPage = Number.parseInt(params.get("page") || "1", 10);
-  let currentPage = Math.min(Math.max(requestedPage || 1, 1), totalPages);
+  let currentPage = Math.max(requestedPage || 1, 1);
 
-  const goToPage = (page) => {
-    currentPage = Math.min(Math.max(page, 1), totalPages);
+  const syncUrl = () => {
+    const nextParams = new URLSearchParams(window.location.search);
 
-    cards.forEach((card, index) => {
-      const cardPage = Math.floor(index / pageSize) + 1;
-      card.hidden = cardPage !== currentPage;
+    if (currentTag === "all") {
+      nextParams.delete("tag");
+    } else {
+      nextParams.set("tag", currentTag);
+    }
+
+    if (currentPage <= 1) {
+      nextParams.delete("page");
+    } else {
+      nextParams.set("page", currentPage.toString());
+    }
+
+    const nextQuery = nextParams.toString();
+    const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`;
+    window.history.replaceState({}, "", nextUrl);
+  };
+
+  const render = (options = {}) => {
+    const matchingCards =
+      currentTag === "all"
+        ? cards
+        : cards.filter((card) => cardTags(card).includes(currentTag));
+
+    const effectivePageSize = Number.isFinite(pageSize) && pageSize >= 1 ? pageSize : cards.length || 10;
+    const totalPages = Math.max(1, Math.ceil(matchingCards.length / effectivePageSize));
+    currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+
+    filterButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", (button.dataset.filter === currentTag).toString());
+    });
+
+    if (filterStatus) {
+      const unit = matchingCards.length === 1 ? "post" : "posts";
+      filterStatus.textContent =
+        currentTag === "all"
+          ? `${matchingCards.length} ${unit}`
+          : `${matchingCards.length} ${unit} · ${labelForTag(currentTag)}`;
+    }
+
+    const startIndex = (currentPage - 1) * effectivePageSize;
+    const visibleCards = new Set(matchingCards.slice(startIndex, startIndex + effectivePageSize));
+
+    let staggerIndex = 0;
+    cards.forEach((card) => {
+      const isVisible = visibleCards.has(card);
+      card.hidden = !isVisible;
+      card.classList.remove("is-filter-enter");
+      card.style.animationDelay = "";
+
+      if (isVisible && options.animate) {
+        void card.offsetWidth;
+        card.style.animationDelay = `${Math.min(staggerIndex, 8) * 28}ms`;
+        card.classList.add("is-filter-enter");
+        staggerIndex += 1;
+      }
     });
 
     yearDividers.forEach((divider) => {
       const year = divider.dataset.newsYear || divider.textContent.trim().slice(0, 4);
-
-      divider.hidden = !cards.some((card) => {
+      const matchingInYear = matchingCards.filter((card) => {
         const date = card.querySelector(".note-date");
-        return !card.hidden && date?.dateTime?.startsWith(year);
+        return date?.dateTime?.startsWith(year);
+      }).length;
+      const visibleInYear = matchingCards.some((card) => {
+        const date = card.querySelector(".note-date");
+        return visibleCards.has(card) && date?.dateTime?.startsWith(year);
       });
+
+      divider.hidden = !visibleInYear;
+      const countLabel = divider.querySelector("small");
+      if (countLabel) {
+        countLabel.textContent = `${matchingInYear} ${matchingInYear === 1 ? "update" : "updates"}`;
+      }
     });
 
     pagination.innerHTML = "";
 
-    const makeButton = (label, page, options = {}) => {
+    if (matchingCards.length <= effectivePageSize) {
+      pagination.hidden = true;
+      return;
+    }
+
+    const makeButton = (label, page, buttonOptions = {}) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
-      button.className = options.edge ? "news-pagination-edge" : "news-pagination-page";
-      button.disabled = Boolean(options.disabled);
+      button.className = buttonOptions.edge ? "news-pagination-edge" : "news-pagination-page";
+      button.disabled = Boolean(buttonOptions.disabled);
 
-      if (options.current) {
+      if (buttonOptions.current) {
         button.setAttribute("aria-current", "page");
       }
 
-      if (options.label) {
-        button.setAttribute("aria-label", options.label);
+      if (buttonOptions.label) {
+        button.setAttribute("aria-label", buttonOptions.label);
       }
 
       button.addEventListener("click", () => {
-        goToPage(page);
-        const nextParams = new URLSearchParams(window.location.search);
-
-        if (page === 1) {
-          nextParams.delete("page");
-        } else {
-          nextParams.set("page", page.toString());
-        }
-
-        const nextQuery = nextParams.toString();
-        const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`;
-        window.history.replaceState({}, "", nextUrl);
+        currentPage = page;
+        render({ animate: true });
+        syncUrl();
         list.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
@@ -947,7 +1022,40 @@ function setupNewsPagination() {
     pagination.hidden = false;
   };
 
-  goToPage(currentPage);
+  const selectTag = (nextTag, scrollToFilter = false) => {
+    const resolvedTag = nextTag !== "all" && currentTag === nextTag ? "all" : nextTag;
+    if (!validTags.has(resolvedTag)) {
+      return;
+    }
+
+    currentTag = resolvedTag;
+    currentPage = 1;
+    render({ animate: true });
+    syncUrl();
+
+    if (scrollToFilter && filterBar) {
+      const rect = filterBar.getBoundingClientRect();
+      if (rect.top < 72) {
+        filterBar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectTag(button.dataset.filter || "all");
+    });
+  });
+
+  list.querySelectorAll(".note-tag[data-filter-tag]").forEach((tagPill) => {
+    tagPill.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      selectTag(tagPill.dataset.filterTag || "all", true);
+    });
+  });
+
+  render();
 }
 
 function setupSelectableNewsCards() {
