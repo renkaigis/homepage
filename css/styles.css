@@ -3341,6 +3341,20 @@ h3 {
   line-height: 1.28;
 }
 
+.note-card-title-bilingual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.note-card-title-zh {
+  color: var(--body);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  font-size: clamp(0.8rem, 1.02vw, 0.88rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .note-card-summary {
   max-width: 820px;
   color: var(--body);
@@ -5975,6 +5989,29 @@ code {
     line-height: 1.22;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+  }
+
+  .note-card-title.note-card-title-bilingual {
+    display: flex;
+    overflow: visible;
+    gap: 0.16rem;
+    -webkit-line-clamp: unset;
+  }
+
+  .note-card-title-primary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .note-card-title-zh {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.74rem;
+    line-height: 1.32;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
   }
 
   .note-card-summary,

@@ -109,7 +109,7 @@ const paperDetailsZh = {
   "singularity-regression-kriging": {
     ...paperDetails["singularity-regression-kriging"],
     abstract:
-      "本文提出奇异性回归克里金（SRK）模型，将多尺度协变量奇异性特征、随机森林趋势估计与残差克里金相结合，以提升异质环境中的空间预测精度并降低不确定性。",
+      "本文提出奇异回归克里金（SRK）模型，将多尺度协变量奇异性特征、随机森林趋势估计与残差克里金相结合，以提升异质环境中的空间预测精度并降低不确定性。",
     readMore: "details/papers/2026-grs-kai-srk/"
   },
   "second-dimension-outliers": {
