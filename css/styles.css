@@ -1447,7 +1447,7 @@ h3 {
   align-items: center;
 }
 
-.about-hero {
+.about-page .about-hero {
   padding-block: clamp(1.5rem, 3vw, 2.1rem) clamp(1rem, 2.2vw, 1.5rem);
 }
 
