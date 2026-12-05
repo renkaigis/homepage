@@ -1448,7 +1448,28 @@ h3 {
 }
 
 .about-hero {
-  padding-block: clamp(2rem, 5vw, 3.1rem);
+  padding-block: clamp(1.5rem, 3vw, 2.1rem) clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.about-page .section {
+  padding-block: clamp(1.45rem, 2.5vw, 2.35rem);
+}
+
+.about-page .compact-section {
+  padding-block: clamp(1.2rem, 2vw, 1.75rem);
+}
+
+.about-page .cv-content {
+  gap: 1.5rem;
+}
+
+.about-page .body-copy p {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.about-page .body-copy p:last-child {
+  margin-bottom: 0;
 }
 
 .about-hero-card {
