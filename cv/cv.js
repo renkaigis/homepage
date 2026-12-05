@@ -16,6 +16,8 @@
       downloadLabel: "Download",
       openTitle: "Open raw PDF in new tab",
       docTitle: "Curriculum Vitae — Kai Ren",
+      loadingText: "Loading Curriculum Vitae...",
+      renderingText: (i, n) => `Rendering page ${i} of ${n}...`,
       fallbackNote: "Displaying browser PDF viewer. Use the Download or Open buttons above for the original file."
     },
     zh: {
@@ -30,6 +32,8 @@
       downloadLabel: "下载 PDF",
       openTitle: "在新标签页打开原始 PDF",
       docTitle: "个人简历 — 任凯 (Kai Ren)",
+      loadingText: "正在加载中文简历...",
+      renderingText: (i, n) => `正在渲染第 ${i} / ${n} 页...`,
       fallbackNote: "当前使用浏览器内置 PDF 视图展示，可通过右上角按钮打开或下载原文件。"
     }
   };
@@ -51,6 +55,10 @@
   const sheetsContainer = document.querySelector("#cv-sheets");
   const studioStage = document.querySelector(".studio-stage");
   const pageDock = document.querySelector("#page-dock");
+  const loaderNode = document.querySelector("#cv-loader");
+  const loaderTextNode = document.querySelector("#cv-loader-text");
+  const loaderFillNode = document.querySelector("#cv-loader-fill");
+  const loaderPercentNode = document.querySelector("#cv-loader-percent");
 
   if (!sheetsContainer) return;
 
@@ -63,7 +71,53 @@
   let activePage = 1;
   let currentTotalPages = 2;
   let isFallbackMode = false;
+  let loaderProgress = 12;
+  let loaderTrickleTimer = null;
   const pdfCache = new Map();
+
+  function setLoaderProgress(percent, label) {
+    loaderProgress = Math.max(loaderProgress, Math.min(100, Math.round(percent)));
+    if (loaderFillNode) loaderFillNode.style.width = `${loaderProgress}%`;
+    if (loaderPercentNode) loaderPercentNode.textContent = `${loaderProgress}%`;
+    if (label && loaderTextNode) loaderTextNode.textContent = label;
+  }
+
+  function showLoader(lang) {
+    if (!loaderNode) return;
+    if (loaderTrickleTimer) {
+      window.clearInterval(loaderTrickleTimer);
+      loaderTrickleTimer = null;
+    }
+    loaderProgress = 12;
+    loaderNode.hidden = false;
+    loaderNode.classList.remove("is-fading");
+    setLoaderProgress(12, CV_CONFIG[lang].loadingText);
+
+    // Gentle trickle while PDF worker initializes on slower connections
+    loaderTrickleTimer = window.setInterval(() => {
+      if (loaderProgress < 42) {
+        setLoaderProgress(loaderProgress + 3);
+      } else if (loaderProgress < 68) {
+        setLoaderProgress(loaderProgress + 1);
+      }
+    }, 180);
+  }
+
+  function hideLoader() {
+    if (loaderTrickleTimer) {
+      window.clearInterval(loaderTrickleTimer);
+      loaderTrickleTimer = null;
+    }
+    if (!loaderNode || loaderNode.hidden) return;
+    setLoaderProgress(100);
+    loaderNode.classList.add("is-fading");
+    window.setTimeout(() => {
+      if (loaderNode.classList.contains("is-fading")) {
+        loaderNode.hidden = true;
+        loaderNode.classList.remove("is-fading");
+      }
+    }, 220);
+  }
 
   function activeTheme() {
     return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -140,6 +194,7 @@
     const widthPx = Math.round(BASE_SHEET_WIDTH * zoom);
     const isSpread = sheetsContainer.classList.contains("is-spread");
     sheetsContainer.style.setProperty("--cv-sheet-width", `${widthPx}px`);
+    studioStage?.style.setProperty("--cv-sheet-width", `${widthPx}px`);
     sheetsContainer.style.setProperty("--cv-spread-scale", zoom.toString());
     if (zoomResetBtn) {
       zoomResetBtn.textContent = isSpread && zoomIndex === 2 ? "Fit" : `${Math.round(zoom * 100)}%`;
@@ -264,8 +319,9 @@
     return lib || null;
   }
 
-  function loadPdfDocument(lang) {
+  function loadPdfDocument(lang, onProgress) {
     if (pdfCache.has(lang)) {
+      onProgress?.(1);
       return pdfCache.get(lang);
     }
     const pdfjsLib = getPdfLib();
@@ -273,11 +329,25 @@
       return Promise.reject(new Error("PDF.js unavailable"));
     }
     const cfg = CV_CONFIG[lang];
-    const promise = pdfjsLib
-      .getDocument({ url: cfg.pdfUrl })
-      .promise.catch(() =>
+
+    const runTask = (extraOptions = {}) => {
+      const task = pdfjsLib.getDocument({ url: cfg.pdfUrl, ...extraOptions });
+      if (onProgress) {
+        task.onProgress = ({ loaded, total }) => {
+          if (total && total > 0) {
+            onProgress(Math.min(1, loaded / total));
+          } else if (loaded > 0) {
+            onProgress(Math.min(0.85, 1 - Math.exp(-loaded / 120000)));
+          }
+        };
+      }
+      return task.promise;
+    };
+
+    const promise = runTask()
+      .catch(() =>
         // Retry without Web Worker if worker script cannot start in restricted environments
-        pdfjsLib.getDocument({ url: cfg.pdfUrl, disableWorker: true }).promise
+        runTask({ disableWorker: true })
       )
       .catch((err) => {
         pdfCache.delete(lang);
@@ -290,6 +360,7 @@
 
   function renderNativeFallback(lang) {
     isFallbackMode = true;
+    hideLoader();
     const cfg = CV_CONFIG[lang];
     sheetsContainer.classList.remove("is-switching", "is-spread");
     studioStage?.classList.remove("is-spread-stage");
@@ -388,25 +459,40 @@
       syncUrl(lang);
     }
 
-    if (sheetsContainer.children.length > 0) {
+    const hasExistingSheets = sheetsContainer.children.length > 0;
+    const isAlreadyCached = pdfCache.has(lang);
+
+    if (hasExistingSheets && isAlreadyCached) {
       sheetsContainer.classList.add("is-switching");
     } else {
-      sheetsContainer.innerHTML = '<div class="cv-skeleton" aria-label="Loading CV"></div>';
+      sheetsContainer.replaceChildren();
+      sheetsContainer.classList.remove("is-switching");
+      showLoader(lang);
     }
 
     try {
-      const pdfDoc = await loadPdfDocument(lang);
+      const pdfDoc = await loadPdfDocument(lang, (ratio) => {
+        if (token !== renderToken) return;
+        setLoaderProgress(18 + ratio * 54, cfg.loadingText);
+      });
       if (token !== renderToken) return;
 
       isFallbackMode = false;
       currentTotalPages = pdfDoc.numPages;
       const frames = [];
       for (let i = 1; i <= currentTotalPages; i += 1) {
+        if (!loaderNode?.hidden) {
+          setLoaderProgress(72 + ((i - 1) / currentTotalPages) * 24, cfg.renderingText(i, currentTotalPages));
+        }
         const frame = await renderPageSheet(pdfDoc, i, currentTotalPages, cfg);
         if (token !== renderToken) return;
         frames.push(frame);
+        if (!loaderNode?.hidden) {
+          setLoaderProgress(72 + (i / currentTotalPages) * 26);
+        }
       }
 
+      hideLoader();
       sheetsContainer.replaceChildren(...frames);
       sheetsContainer.classList.remove("is-switching");
       activePage = 1;

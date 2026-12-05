@@ -19,10 +19,10 @@
     })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="cv.css?v=studio-cv-starfield-20261205b" />
+  <link rel="stylesheet" href="cv.css?v=studio-cv-loader-20261206e" />
   <script defer src="vendor/pdf.min.js"></script>
-  <script defer src="bg-canvas.js?v=studio-cv-starfield-20261205b"></script>
-  <script defer src="cv.js?v=studio-cv-starfield-20261205b"></script>
+  <script defer src="bg-canvas.js?v=studio-cv-loader-20261206e"></script>
+  <script defer src="cv.js?v=studio-cv-loader-20261206e"></script>
 </head>
 
 <body>
@@ -95,9 +95,14 @@
     </header>
 
     <main class="studio-stage" aria-label="Curriculum Vitae viewer">
-      <div class="cv-sheets" id="cv-sheets">
-        <div class="cv-skeleton" aria-label="Loading Curriculum Vitae"></div>
+      <div class="cv-loader" id="cv-loader" role="status" aria-live="polite">
+        <p class="cv-loader-text" id="cv-loader-text">Loading Curriculum Vitae...</p>
+        <div class="cv-loader-track" aria-hidden="true">
+          <div class="cv-loader-fill" id="cv-loader-fill"></div>
+        </div>
+        <span class="cv-loader-percent" id="cv-loader-percent">12%</span>
       </div>
+      <div class="cv-sheets" id="cv-sheets"></div>
     </main>
 
     <nav class="page-dock" id="page-dock" aria-label="Page quick jump" hidden></nav>
