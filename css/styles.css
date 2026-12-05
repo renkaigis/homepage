@@ -1232,6 +1232,14 @@ h3 {
   font-weight: 400;
 }
 
+.publication-list li > strong,
+.cv-publications li > strong {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
 .publication-doi,
 .publication-details-link {
   display: inline-flex;
