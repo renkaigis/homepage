@@ -5,7 +5,7 @@
 
   const CV_CONFIG = {
     en: {
-      pdfUrl: "../../Kai_CV_en.pdf",
+      pdfUrl: "Kai_CV_en.pdf",
       downloadName: "Kai_Ren_CV_EN.pdf",
       name: "Kai Ren",
       meta: "Curriculum Vitae · Dec 2026",
@@ -19,7 +19,7 @@
       fallbackNote: "Displaying browser PDF viewer. Use the Download or Open buttons above for the original file."
     },
     zh: {
-      pdfUrl: "../../Kai_CV_cn.pdf",
+      pdfUrl: "Kai_CV_cn.pdf",
       downloadName: "Kai_Ren_CV_CN.pdf",
       name: "任 凯",
       meta: "个人简历 · 2026 年 12 月",
