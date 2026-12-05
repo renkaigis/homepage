@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curriculum Vitae — Kai Ren</title>
+  <meta name="description"
+    content="Bilingual Curriculum Vitae (English &amp; Chinese) for Dr. Kai Ren, Postdoctoral Researcher and Lecturer at Nanjing Normal University." />
+  <link rel="icon" href="../../image/mine/favicon.ico" type="image/x-icon" />
+  <script>
+    (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="cv.css?v=studio-cv-20261205e" />
+  <script defer src="vendor/pdf.min.js"></script>
+  <script defer src="cv.js?v=studio-cv-20261205e"></script>
+</head>
+
+<body>
+  <div class="cv-studio">
+    <header class="studio-bar" role="banner">
+      <div class="studio-bar-left">
+        <a class="studio-back" href="../" aria-label="Back to About">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span id="studio-back-label">About</span>
+        </a>
+        <span class="studio-divider" aria-hidden="true"></span>
+        <div class="studio-identity">
+          <h1 class="studio-name" id="studio-name">Kai Ren</h1>
+          <span class="studio-meta" id="studio-meta">Curriculum Vitae · Dec 2026</span>
+        </div>
+      </div>
+
+      <div class="studio-bar-center">
+        <div class="lang-switch" data-active="en" role="group" aria-label="Switch CV language">
+          <span class="lang-slider" aria-hidden="true"></span>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <span>English</span>
+          </button>
+          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">
+            <i class="fa-solid fa-language" aria-hidden="true"></i>
+            <span>中文简历</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-bar-right">
+        <div class="control-group layout-switch" role="group" aria-label="Page layout mode">
+          <button class="tool-btn" type="button" data-layout="single" aria-pressed="true" title="Single-page view">
+            <i class="fa-regular fa-file" aria-hidden="true"></i>
+            <span>Single</span>
+          </button>
+          <button class="tool-btn" type="button" data-layout="spread" aria-pressed="false" title="Side-by-side 2-page spread">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <span>Spread</span>
+          </button>
+        </div>
+
+        <div class="control-group zoom-group" role="group" aria-label="Zoom controls">
+          <button class="tool-btn" id="cv-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">
+            <i class="fa-solid fa-minus" aria-hidden="true"></i>
+          </button>
+          <button class="tool-btn" id="cv-zoom-reset" type="button" aria-label="Reset zoom" title="Reset to 100%">100%</button>
+          <button class="tool-btn" id="cv-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <button class="tool-icon-btn" id="studio-theme-toggle" type="button" aria-label="Switch to dark studio"
+          aria-pressed="false" title="Switch to dark studio">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <a class="tool-icon-btn" id="cv-open-link" href="../../Kai_CV_en.pdf" target="_blank" rel="noreferrer"
+          aria-label="Open raw PDF in new tab" title="Open raw PDF in new tab">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+
+        <a class="download-btn" id="cv-download-link" href="../../Kai_CV_en.pdf" download="Kai_Ren_CV_EN.pdf">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <span>Download</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="studio-stage" aria-label="Curriculum Vitae viewer">
+      <div class="cv-sheets" id="cv-sheets">
+        <div class="cv-skeleton" aria-label="Loading Curriculum Vitae"></div>
+      </div>
+    </main>
+
+    <nav class="page-dock" id="page-dock" aria-label="Page quick jump" hidden></nav>
+  </div>
+</body>
+
+</html>
