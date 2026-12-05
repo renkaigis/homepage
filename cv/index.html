@@ -9,16 +9,25 @@
     content="Bilingual Curriculum Vitae (English &amp; Chinese) for Dr. Kai Ren, Postdoctoral Researcher and Lecturer at Nanjing Normal University." />
   <link rel="icon" href="../image/mine/favicon.ico" type="image/x-icon" />
   <script>
-    (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
+    (() => {
+      try {
+        const cvTheme = localStorage.getItem("cv-theme");
+        document.documentElement.dataset.theme = cvTheme === "light" ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="cv.css?v=studio-cv-20261205f" />
+  <link rel="stylesheet" href="cv.css?v=studio-cv-starfield-20261205b" />
   <script defer src="vendor/pdf.min.js"></script>
-  <script defer src="cv.js?v=studio-cv-20261205f"></script>
+  <script defer src="bg-canvas.js?v=studio-cv-starfield-20261205b"></script>
+  <script defer src="cv.js?v=studio-cv-starfield-20261205b"></script>
 </head>
 
 <body>
   <div class="cv-studio">
+    <canvas class="studio-bg-canvas" id="studio-bg-canvas" aria-hidden="true"></canvas>
     <header class="studio-bar" role="banner">
       <div class="studio-bar-left">
         <a class="studio-back" href="../about/" aria-label="Back to About">

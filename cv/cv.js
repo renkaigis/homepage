@@ -66,7 +66,7 @@
   const pdfCache = new Map();
 
   function activeTheme() {
-    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
   }
 
   function updateThemeButton() {
@@ -76,7 +76,7 @@
     if (icon) {
       icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
     }
-    const label = isDark ? "Switch to light studio" : "Switch to dark studio";
+    const label = isDark ? "Switch to light star chart" : "Switch to midnight starfield";
     themeBtn.setAttribute("aria-label", label);
     themeBtn.setAttribute("title", label);
     themeBtn.setAttribute("aria-pressed", isDark.toString());
@@ -86,7 +86,7 @@
     const next = activeTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("cv-theme", next);
     } catch {}
     updateThemeButton();
   });

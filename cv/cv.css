@@ -1,55 +1,54 @@
 :root {
-  --studio-bg: #efede8;
-  --studio-dot: rgba(24, 24, 20, 0.085);
-  --studio-glow-a: rgba(255, 255, 255, 0.85);
-  --studio-glow-b: rgba(173, 152, 122, 0.14);
-  --bar-bg: rgba(246, 244, 239, 0.8);
-  --bar-border: rgba(22, 22, 20, 0.085);
-  --ink: #171715;
-  --ink-soft: #5c5a54;
-  --ink-muted: #8a877f;
-  --control-bg: rgba(22, 22, 20, 0.045);
-  --control-border: rgba(22, 22, 20, 0.09);
-  --control-hover: rgba(22, 22, 20, 0.085);
-  --accent-solid: #191c1a;
-  --accent-solid-text: #f7f6f2;
-  --accent-highlight: #1f4b40;
-  --sheet-border: rgba(22, 22, 20, 0.08);
+  --studio-bg: #f3f5f8;
+  --studio-glow-a: rgba(124, 168, 206, 0.14);
+  --studio-glow-b: rgba(118, 178, 164, 0.12);
+  --bar-bg: rgba(247, 249, 252, 0.78);
+  --bar-border: rgba(20, 26, 36, 0.08);
+  --ink: #161920;
+  --ink-soft: #565d6a;
+  --ink-muted: #848c99;
+  --control-bg: rgba(20, 26, 36, 0.045);
+  --control-border: rgba(20, 26, 36, 0.09);
+  --control-hover: rgba(20, 26, 36, 0.085);
+  --accent-solid: #141a24;
+  --accent-solid-text: #f7f8fa;
+  --accent-highlight: #2a5f6f;
+  --sheet-border: rgba(20, 26, 36, 0.08);
   --sheet-shadow:
-    0 1px 2px rgba(20, 18, 14, 0.05),
-    0 18px 44px rgba(20, 18, 14, 0.1),
-    0 38px 80px rgba(20, 18, 14, 0.06);
-  --dock-bg: rgba(247, 245, 240, 0.84);
-  --dock-shadow: 0 12px 32px rgba(20, 18, 14, 0.12);
+    0 1px 2px rgba(14, 20, 32, 0.05),
+    0 18px 44px rgba(14, 20, 32, 0.1),
+    0 38px 80px rgba(14, 20, 32, 0.06);
+  --dock-bg: rgba(247, 249, 252, 0.84);
+  --dock-shadow: 0 12px 32px rgba(14, 20, 32, 0.12);
   --skeleton-a: #ffffff;
-  --skeleton-b: #f2f0eb;
+  --skeleton-b: #eef2f6;
   --bar-height: 60px;
 }
 
 :root[data-theme="dark"] {
-  --studio-bg: #0c0e0e;
-  --studio-dot: rgba(255, 255, 255, 0.065);
-  --studio-glow-a: rgba(131, 183, 168, 0.11);
-  --studio-glow-b: rgba(214, 163, 109, 0.08);
-  --bar-bg: rgba(15, 18, 18, 0.82);
-  --bar-border: rgba(255, 255, 255, 0.085);
-  --ink: #f3f2ed;
-  --ink-soft: #b3b2aa;
-  --ink-muted: #7e7e77;
-  --control-bg: rgba(255, 255, 255, 0.055);
-  --control-border: rgba(255, 255, 255, 0.1);
-  --control-hover: rgba(255, 255, 255, 0.11);
-  --accent-solid: #f3f2ed;
-  --accent-solid-text: #111312;
-  --accent-highlight: #83b7a8;
-  --sheet-border: rgba(255, 255, 255, 0.12);
+  --studio-bg: #050811;
+  --studio-glow-a: rgba(34, 72, 134, 0.22);
+  --studio-glow-b: rgba(30, 96, 112, 0.16);
+  --bar-bg: rgba(7, 11, 22, 0.74);
+  --bar-border: rgba(205, 224, 255, 0.11);
+  --ink: #f0f4fb;
+  --ink-soft: #aeb9cc;
+  --ink-muted: #76849d;
+  --control-bg: rgba(205, 224, 255, 0.06);
+  --control-border: rgba(205, 224, 255, 0.12);
+  --control-hover: rgba(205, 224, 255, 0.12);
+  --accent-solid: #f0f4fb;
+  --accent-solid-text: #070b14;
+  --accent-highlight: #9ec5ff;
+  --sheet-border: rgba(205, 224, 255, 0.16);
   --sheet-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    0 24px 64px rgba(0, 0, 0, 0.62);
-  --dock-bg: rgba(20, 24, 23, 0.86);
-  --dock-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --skeleton-a: #181c1b;
-  --skeleton-b: #222826;
+    0 2px 8px rgba(0, 0, 0, 0.48),
+    0 26px 72px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(140, 185, 255, 0.06);
+  --dock-bg: rgba(10, 15, 28, 0.82);
+  --dock-shadow: 0 16px 42px rgba(0, 0, 0, 0.58);
+  --skeleton-a: #0d1322;
+  --skeleton-b: #162036;
 }
 
 *,
@@ -89,16 +88,47 @@ button {
 
 /* Full-Viewport Studio Layout */
 .cv-studio {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background-color: var(--studio-bg);
+  overflow-x: clip;
+}
+
+.cv-studio::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 42% at 50% 0%, var(--studio-glow-a), transparent 72%),
-    radial-gradient(circle at 88% 14%, var(--studio-glow-b), transparent 46%),
-    radial-gradient(var(--studio-dot) 1px, transparent 1px),
-    var(--studio-bg);
-  background-size: auto, auto, 24px 24px, auto;
-  background-attachment: fixed;
+    radial-gradient(ellipse 56% 42% at 22% 14%, var(--studio-glow-a), transparent 72%),
+    radial-gradient(ellipse 52% 40% at 84% 22%, var(--studio-glow-b), transparent 68%),
+    radial-gradient(ellipse 46% 36% at 52% 88%, var(--studio-glow-a), transparent 74%);
+  animation: studioAuroraDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes studioAuroraDrift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.8%, 1.2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-0.8%, 1.8%, 0) scale(0.99);
+  }
+}
+
+.studio-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* Top Edge-to-Edge Frosted Studio Bar */
@@ -354,6 +384,8 @@ button {
 
 /* Full-Bleed Manuscript Stage */
 .studio-stage {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -578,6 +610,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cv-studio::before,
   .lang-slider,
   .cv-sheets,
   .cv-sheet-frame,
