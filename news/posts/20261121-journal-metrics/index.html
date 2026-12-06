@@ -12,8 +12,9 @@
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="../../../css/styles.css?v=journal-news-20261121" />
-  <link rel="stylesheet" href="journal-metrics.css?v=scie-mint-20261121" />
+  <link rel="stylesheet" href="journal-metrics.css?v=journal-filter-20261206c" />
   <script defer src="../../../js/main.js"></script>
+  <script defer src="journal-metrics.js?v=journal-filter-20261206c"></script>
 </head>
 
 <body>
@@ -68,6 +69,87 @@
           </p>
         </div>
       </header>
+
+      <section class="journal-filter-panel" aria-label="期刊筛选与检索">
+        <div class="journal-filter-top">
+          <div class="journal-search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="filter-search" type="search" autocomplete="off"
+              placeholder="搜索期刊名称（如 Remote、Nature、Agriculture）..." aria-label="搜索期刊名称" />
+            <button id="filter-search-clear" class="journal-search-clear" type="button" aria-label="清空搜索" hidden>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="journal-filter-status-group">
+            <span id="filter-summary" class="journal-filter-summary" aria-live="polite">共 <strong>72</strong> 本期刊</span>
+            <button id="filter-reset" class="journal-filter-reset" type="button" disabled>
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>重置</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="journal-filter-grid">
+          <label class="journal-filter-field">
+            <span>学科</span>
+            <select id="filter-subject">
+              <option value="all">全部学科</option>
+            </select>
+          </label>
+
+          <label class="journal-filter-field">
+            <span>2025 中科院</span>
+            <select id="filter-cas">
+              <option value="all">全部分区</option>
+              <option value="1-all">1 区（含 Top）</option>
+              <option value="1-top">仅 1 区 Top</option>
+              <option value="2-all">2 区（含 Top）</option>
+              <option value="2-top">仅 2 区 Top</option>
+              <option value="3-all">3 区</option>
+              <option value="top">仅看 Top</option>
+              <option value="none">暂无</option>
+            </select>
+          </label>
+
+          <label class="journal-filter-field">
+            <span>2026 新锐</span>
+            <select id="filter-xinrui">
+              <option value="all">全部分区</option>
+              <option value="1-all">1 区（含 Top）</option>
+              <option value="1-top">仅 1 区 Top</option>
+              <option value="2-all">2 区（含 Top）</option>
+              <option value="2-top">仅 2 区 Top</option>
+              <option value="3-all">3 区</option>
+              <option value="top">仅看 Top</option>
+              <option value="none">暂无</option>
+            </select>
+          </label>
+
+          <label class="journal-filter-field">
+            <span>OA 模式</span>
+            <select id="filter-oa">
+              <option value="all">全部模式</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="OA">OA</option>
+              <option value="未标注">未标注</option>
+            </select>
+          </label>
+
+          <label class="journal-filter-field">
+            <span>收录</span>
+            <select id="filter-index">
+              <option value="all">全部收录</option>
+              <option value="no-esci">不含 ESCI</option>
+              <option value="SCIE">SCIE（含双收录）</option>
+              <option value="SSCI">SSCI（含双收录）</option>
+              <option value="SCIE / SSCI">SCIE / SSCI 双收录</option>
+              <option value="ESCI">仅 ESCI</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="filter-active-tags" class="journal-active-tags" aria-label="已选筛选条件" hidden></div>
+      </section>
 
       <div class="table-wrap journal-scroll" role="region" aria-labelledby="journal-heading" tabindex="0">
         <table class="journal-table" aria-labelledby="journal-heading" aria-describedby="journal-order esci-note oa-fee-note">
@@ -808,6 +890,15 @@
               <td><span class="tier-3">3 区</span></td>
               <td>Hybrid</td>
               <td><span class="journal-index index-ssci">SSCI</span></td>
+            </tr>
+            <tr id="journal-empty-row" class="journal-empty-row" hidden>
+              <td colspan="9">
+                <div class="journal-empty-state">
+                  <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                  <p>未找到同时满足当前条件的期刊</p>
+                  <button id="journal-empty-reset" type="button">重置所有筛选</button>
+                </div>
+              </td>
             </tr>
           </tbody>
           <tbody aria-labelledby="nature-journals">
