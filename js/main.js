@@ -419,8 +419,11 @@ function setupThemeToggle() {
 }
 
 function setCurrentYear() {
+  const startYear = 2025;
+  const currentYear = new Date().getFullYear();
+  const yearRange = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
   document.querySelectorAll("#current-year").forEach((node) => {
-    node.textContent = new Date().getFullYear().toString();
+    node.textContent = yearRange;
   });
 }
 

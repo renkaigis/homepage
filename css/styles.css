@@ -2175,14 +2175,14 @@ h3 {
 }
 
 .gallery-masonry {
-  column-count: 3;
-  column-gap: 0.9rem;
+  column-count: 4;
+  column-gap: 0.85rem;
 }
 
 .gallery-card {
   display: inline-block;
   width: 100%;
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.85rem;
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
   -moz-column-break-inside: avoid;
@@ -2215,12 +2215,18 @@ h3 {
 }
 
 .gallery-card figcaption {
-  padding: 0.68rem 0.78rem;
+  padding: 0.58rem 0.68rem;
   color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.45;
+  font-size: 0.81rem;
+  line-height: 1.42;
   background: var(--surface);
   border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1080px) {
+  .gallery-masonry {
+    column-count: 3;
+  }
 }
 
 .gallery-card figcaption span {
@@ -6738,4 +6744,21 @@ code {
 
 :root[data-theme="dark"] .publication-note-coauthored {
   --paper-accent: #7eb4e8;
+}
+
+/* Mobile: tighten excess left whitespace on publication lists while keeping hanging indent */
+@media (max-width: 720px) {
+  .publication-list,
+  .publication-note-coauthored .publication-list {
+    padding-left: 1.95rem;
+    list-style-position: outside;
+  }
+
+  .publication-list li {
+    padding: 0.62rem 0 0.72rem;
+  }
+
+  .publication-list li::marker {
+    font-size: 0.82rem;
+  }
 }
