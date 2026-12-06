@@ -210,6 +210,10 @@
   }
 
   function renderRow(item, rowNumber, isAlt, showNatureTag) {
+    const delta = getDelta(item);
+    const deltaHtml = delta
+      ? `<span class="jm-if-delta is-${delta.type}" title="较 2024 年 IF 变化">${escapeHtml(delta.text)}</span>`
+      : "";
     const natureTag = showNatureTag && item.group === "nature"
       ? '<span class="jm-nature-tag" lang="en">Nature</span>'
       : "";
@@ -224,7 +228,7 @@
           </span>
         </th>
         <td class="jm-col-subject">${escapeHtml(item.subject)}</td>
-        <td class="jm-if-current">${formatIf(item.if25)}</td>
+        <td class="jm-if-current"><span class="jm-if-main">${formatIf(item.if25)}</span>${deltaHtml}</td>
         <td class="jm-if-previous">${formatIf(item.if24)}</td>
         <td class="jm-tier-cell">${renderTierCell(item.cas)}</td>
         <td class="jm-tier-cell">${renderTierCell(item.xinrui)}</td>
