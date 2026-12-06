@@ -1,20 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title lang="zh-Hans">地理、遥感与环境科学期刊指标对照 | Kai Ren</title>
-  <meta name="description" lang="zh-Hans" content="对照期刊的学科、2025 和 2024 年影响因子、2025 年中科院分区、2026 年新锐分区、开放获取模式与收录情况，另列 Nature 子刊。" />
+  <title>地理、遥感与环境科学期刊指标对照 | Kai Ren</title>
+  <meta name="description" content="地理、遥感与环境科学期刊指标交互式检索工具：按学科、2025/2024 影响因子、中科院分区、新锐分区、OA 模式与收录库多维筛选与排序。" />
+  <link rel="canonical" href="../../../tools/journal-metrics/" />
   <link rel="icon" href="../../../image/mine/favicon.ico" type="image/x-icon" />
   <script>
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../css/styles.css?v=journal-news-20261121" />
-  <link rel="stylesheet" href="journal-metrics.css?v=journal-filter-20261206c" />
+  <link rel="stylesheet" href="../../../css/styles.css?v=tool-jm-20261206" />
+  <link rel="stylesheet" href="../../../tools/journal-metrics/journal-metrics.css?v=tool-jm-20261206b" />
   <script defer src="../../../js/main.js"></script>
-  <script defer src="journal-metrics.js?v=journal-filter-20261206c"></script>
+  <script defer src="../../../tools/journal-metrics/journals-data.js?v=tool-jm-20261206b"></script>
+  <script defer src="../../../tools/journal-metrics/journal-metrics.js?v=tool-jm-20261206b"></script>
 </head>
 
 <body>
@@ -43,949 +45,226 @@
     </nav>
   </header>
 
-  <main id="main">
-    <article class="note-article shell journal-note" lang="zh-Hans">
-      <a class="back-link" href="../../" lang="en">Back to news</a>
-      <header class="note-article-header journal-header">
-        <div class="note-article-hero">
-          <div class="note-article-hero-copy">
-            <time datetime="2026-11-21">2026 年 11 月 21 日</time>
-            <h1 id="journal-heading">地理、遥感与环境科学期刊指标对照</h1>
-            <p id="journal-order">主表与 <a href="#nature-journals">Nature 子刊</a>分别按 2025 年影响因子（IF）降序排列。<span class="journal-scroll-hint">左右滑动可查看全部列。</span></p>
-          </div>
-          <figure class="note-article-cover">
-            <img src="00_Journal_metrics.png" width="800" height="450"
-              alt="《Journal Metrics Guide》封面，配图为地球和遥感影像。" />
-          </figure>
+  <main id="main" class="jm-page shell">
+    <aside class="jm-migration-banner" role="note" aria-label="独立工具页入口提示">
+      <div class="jm-migration-copy">
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        <span>
+          本页面已升级为独立工具页并同步更新样式与数据，推荐访问及收藏新地址：<code>/tools/journal-metrics/</code>
+        </span>
+      </div>
+      <a class="jm-migration-cta" href="../../../tools/journal-metrics/">
+        <span>前往独立工具页</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </aside>
+
+    <div class="jm-topbar">
+      <a class="jm-home-link" href="../../../">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>返回首页</span>
+      </a>
+      <div class="jm-topbar-meta">
+        <span class="jm-meta-pill">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          <span id="jm-updated-label">2026 年 12 月更新</span>
+        </span>
+        <a class="jm-jump-btn" id="jm-jump-nature" href="#nature-journals">
+          <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+          <span>Nature 子刊</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="jm-hero" aria-labelledby="jm-title">
+      <div class="jm-hero-copy">
+        <p class="jm-eyebrow" lang="en">
+          <i class="fa-solid fa-table-list" aria-hidden="true"></i>
+          <span>Research Tool · Journal Metrics</span>
+        </p>
+        <h1 id="jm-title">地理、遥感与环境科学期刊指标检索</h1>
+        <p>
+          汇总核心期刊与 Nature 子刊的 2025/2024 IF、中科院分区、新锐分区、OA 模式与收录库，支持全称或缩写（如 IJGIS、RSE、TGRS）即时筛选与导出。
+        </p>
+      </div>
+      <div class="jm-kpi-grid" aria-label="期刊统计摘要">
+        <div class="jm-kpi-card is-accent">
+          <span class="jm-kpi-label">收录期刊</span>
+          <strong class="jm-kpi-value" id="kpi-total">72<small>本</small></strong>
         </div>
-        <div class="journal-legend">
-          <p id="esci-note">
-            <span class="journal-index index-esci" lang="en"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span>
-            <span>如论文将用于毕业或职称评审，请在投稿前确认所在单位是否认可 ESCI 收录。</span>
-          </p>
-          <p id="oa-fee-note">
-            <span class="journal-oa" lang="en">OA</span>
-            <span>开放获取期刊可能收取文章处理费（APC），金额及减免以期刊说明为准。</span>
-          </p>
+        <div class="jm-kpi-card">
+          <span class="jm-kpi-label">中科院 1 区 Top</span>
+          <strong class="jm-kpi-value" id="kpi-cas-top">49<small>本</small></strong>
         </div>
-      </header>
-
-      <section class="journal-filter-panel" aria-label="期刊筛选与检索">
-        <div class="journal-filter-top">
-          <div class="journal-search-box">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input id="filter-search" type="search" autocomplete="off"
-              placeholder="搜索期刊名称（如 Remote、Nature、Agriculture）..." aria-label="搜索期刊名称" />
-            <button id="filter-search-clear" class="journal-search-clear" type="button" aria-label="清空搜索" hidden>
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-          </div>
-          <div class="journal-filter-status-group">
-            <span id="filter-summary" class="journal-filter-summary" aria-live="polite">共 <strong>72</strong> 本期刊</span>
-            <button id="filter-reset" class="journal-filter-reset" type="button" disabled>
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-              <span>重置</span>
-            </button>
-          </div>
+        <div class="jm-kpi-card">
+          <span class="jm-kpi-label">SCIE / SSCI</span>
+          <strong class="jm-kpi-value" id="kpi-core-index">65<small>本</small></strong>
         </div>
-
-        <div class="journal-filter-grid">
-          <label class="journal-filter-field">
-            <span>学科</span>
-            <select id="filter-subject">
-              <option value="all">全部学科</option>
-            </select>
-          </label>
-
-          <label class="journal-filter-field">
-            <span>2025 中科院</span>
-            <select id="filter-cas">
-              <option value="all">全部分区</option>
-              <option value="1-all">1 区（含 Top）</option>
-              <option value="1-top">仅 1 区 Top</option>
-              <option value="2-all">2 区（含 Top）</option>
-              <option value="2-top">仅 2 区 Top</option>
-              <option value="3-all">3 区</option>
-              <option value="top">仅看 Top</option>
-              <option value="none">暂无</option>
-            </select>
-          </label>
-
-          <label class="journal-filter-field">
-            <span>2026 新锐</span>
-            <select id="filter-xinrui">
-              <option value="all">全部分区</option>
-              <option value="1-all">1 区（含 Top）</option>
-              <option value="1-top">仅 1 区 Top</option>
-              <option value="2-all">2 区（含 Top）</option>
-              <option value="2-top">仅 2 区 Top</option>
-              <option value="3-all">3 区</option>
-              <option value="top">仅看 Top</option>
-              <option value="none">暂无</option>
-            </select>
-          </label>
-
-          <label class="journal-filter-field">
-            <span>OA 模式</span>
-            <select id="filter-oa">
-              <option value="all">全部模式</option>
-              <option value="Hybrid">Hybrid</option>
-              <option value="OA">OA</option>
-              <option value="未标注">未标注</option>
-            </select>
-          </label>
-
-          <label class="journal-filter-field">
-            <span>收录</span>
-            <select id="filter-index">
-              <option value="all">全部收录</option>
-              <option value="no-esci">不含 ESCI</option>
-              <option value="SCIE">SCIE（含双收录）</option>
-              <option value="SSCI">SSCI（含双收录）</option>
-              <option value="SCIE / SSCI">SCIE / SSCI 双收录</option>
-              <option value="ESCI">仅 ESCI</option>
-            </select>
-          </label>
+        <div class="jm-kpi-card">
+          <span class="jm-kpi-label">开放获取 OA</span>
+          <strong class="jm-kpi-value" id="kpi-oa">30<small>本</small></strong>
         </div>
+      </div>
+    </section>
 
-        <div id="filter-active-tags" class="journal-active-tags" aria-label="已选筛选条件" hidden></div>
-      </section>
+    <section class="jm-workbench" aria-label="期刊筛选与排序工具栏">
+      <div class="jm-search-row">
+        <div class="jm-search-box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="filter-search" type="search" autocomplete="off"
+            placeholder="搜索期刊名称或常见缩写（如 IJGIS、RSE、GRS、Remote、Nature、Big Earth）..."
+            aria-label="搜索期刊名称或缩写" />
+          <button id="filter-search-clear" class="jm-search-clear" type="button" aria-label="清空搜索" hidden>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="jm-action-group">
+          <span id="filter-summary" class="jm-result-count" aria-live="polite">共 <strong>72</strong> 本期刊</span>
+          <button id="filter-reset" class="jm-btn jm-btn-reset" type="button" disabled>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>重置</span>
+          </button>
+          <button id="jm-export-csv" class="jm-btn" type="button" title="导出当前筛选结果为 CSV">
+            <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+            <span>导出 CSV</span>
+          </button>
+        </div>
+      </div>
 
-      <div class="table-wrap journal-scroll" role="region" aria-labelledby="journal-heading" tabindex="0">
-        <table class="journal-table" aria-labelledby="journal-heading" aria-describedby="journal-order esci-note oa-fee-note">
-          <colgroup>
-            <col class="col-number" />
-            <col />
-            <col class="col-subject" />
-            <col class="col-if" span="2" />
-            <col class="col-tier" span="2" />
-            <col class="col-oa" />
-            <col class="col-index" />
-          </colgroup>
+      <div class="jm-presets-row" role="group" aria-label="常用快捷筛选">
+        <span class="jm-presets-label">快捷筛选：</span>
+        <button class="jm-preset-pill" type="button" data-preset="cas-1-top" aria-pressed="false">中科院 1 区 Top</button>
+        <button class="jm-preset-pill" type="button" data-preset="xinrui-1-top" aria-pressed="false">新锐 1 区 Top</button>
+        <button class="jm-preset-pill" type="button" data-preset="no-esci" aria-pressed="false">不含 ESCI</button>
+        <button class="jm-preset-pill" type="button" data-preset="hybrid" aria-pressed="false">Hybrid</button>
+        <button class="jm-preset-pill" type="button" data-preset="oa" aria-pressed="false">OA</button>
+        <button class="jm-preset-pill" type="button" data-preset="nature" aria-pressed="false">仅看 Nature 子刊</button>
+      </div>
+
+      <div class="jm-filter-grid">
+        <label class="jm-field">
+          <span>学科</span>
+          <select id="filter-subject">
+            <option value="all">全部学科</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>2025 中科院</span>
+          <select id="filter-cas">
+            <option value="all">全部分区</option>
+            <option value="1-all">1 区（含 Top）</option>
+            <option value="1-top">仅 1 区 Top</option>
+            <option value="2-all">2 区（含 Top）</option>
+            <option value="2-top">仅 2 区 Top</option>
+            <option value="3-all">3 区</option>
+            <option value="top">仅看 Top</option>
+            <option value="none">暂无</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>2026 新锐</span>
+          <select id="filter-xinrui">
+            <option value="all">全部分区</option>
+            <option value="1-all">1 区（含 Top）</option>
+            <option value="1-top">仅 1 区 Top</option>
+            <option value="2-all">2 区（含 Top）</option>
+            <option value="2-top">仅 2 区 Top</option>
+            <option value="3-all">3 区</option>
+            <option value="top">仅看 Top</option>
+            <option value="none">暂无</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>OA 模式</span>
+          <select id="filter-oa">
+            <option value="all">全部模式</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="oa">OA</option>
+            <option value="unspecified">未标注</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>收录</span>
+          <select id="filter-index">
+            <option value="all">全部收录</option>
+            <option value="scie">SCIE</option>
+            <option value="ssci">SSCI</option>
+            <option value="both">SCIE / SSCI 双收录</option>
+            <option value="esci">ESCI</option>
+            <option value="no-esci">不含 ESCI</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>排序方式</span>
+          <select id="filter-sort">
+            <option value="if25-desc">2025 IF 降序</option>
+            <option value="if25-asc">2025 IF 升序</option>
+            <option value="if24-desc">2024 IF 降序</option>
+            <option value="delta-desc">IF 涨幅降序</option>
+            <option value="name-asc">期刊名称 A–Z</option>
+            <option value="name-desc">期刊名称 Z–A</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="jm-active-chips" class="jm-active-chips" aria-label="当前已启用筛选条件" hidden></div>
+
+      <div class="jm-legend-strip">
+        <span class="jm-legend-item">
+          <span class="journal-index index-esci" lang="en"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span>
+          <span>如用于毕业或职称评审，请先确认所在单位是否认可 ESCI 收录。</span>
+        </span>
+        <span class="jm-legend-item">
+          <span class="journal-oa" lang="en">OA</span>
+          <span>开放获取期刊通常收取文章处理费（APC），费用及减免以期刊官网为准。</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="jm-table-card" aria-label="期刊指标数据表">
+      <div class="jm-scroll-hint">
+        <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+        <span>左右滑动查看完整指标列</span>
+      </div>
+      <div class="jm-table-scroll">
+        <table class="jm-table">
           <thead>
             <tr>
-              <th scope="col" class="journal-number">序号</th>
-              <th scope="col">期刊名称</th>
+              <th scope="col" class="col-num">#</th>
+              <th scope="col">
+                <button type="button" class="jm-sort-btn" data-sort-col="name">
+                  <span>期刊名称</span>
+                  <i class="jm-sort-icon fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
               <th scope="col">学科</th>
-              <th scope="col" class="if-current">2025 IF</th>
-              <th scope="col" class="if-previous">2024 IF</th>
+              <th scope="col" class="col-if">
+                <button type="button" class="jm-sort-btn" data-sort-col="if25" data-active="true">
+                  <span>2025 IF</span>
+                  <i class="jm-sort-icon fa-solid fa-sort-down" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th scope="col" class="col-if">
+                <button type="button" class="jm-sort-btn" data-sort-col="if24">
+                  <span>2024 IF</span>
+                  <i class="jm-sort-icon fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
               <th scope="col">2025 中科院</th>
               <th scope="col">2026 新锐</th>
               <th scope="col">OA 模式</th>
               <th scope="col">收录</th>
             </tr>
           </thead>
-          <tbody aria-label="期刊主表">
-            <tr>
-              <td class="journal-number">1</td>
-              <th scope="row" lang="en">IEEE Geoscience and Remote Sensing Magazine</th>
-              <td>地球科学</td>
-              <td class="if-current">17.1</td>
-              <td class="if-previous">16.4</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">2</td>
-              <th scope="row" lang="en">One Earth</th>
-              <td>环科与生态</td>
-              <td class="if-current">15.5</td>
-              <td class="if-previous">15.3</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">3</td>
-              <th scope="row" lang="en">Earth System Science Data</th>
-              <td>地球科学</td>
-              <td class="if-current">13.6</td>
-              <td class="if-previous">13.4</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">4</td>
-              <th scope="row" lang="en">Sustainable Cities and Society</th>
-              <td>工程技术</td>
-              <td class="if-current">13.3</td>
-              <td class="if-previous">12</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">5</td>
-              <th scope="row" lang="en">ISPRS Journal of Photogrammetry and Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">12.9</td>
-              <td class="if-previous">12.2</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">6</td>
-              <th scope="row" lang="en">Water Research</th>
-              <td>环科与生态</td>
-              <td class="if-current">12.8</td>
-              <td class="if-previous">12.4</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">7</td>
-              <th scope="row" lang="en">Global Change Biology</th>
-              <td>环科与生态</td>
-              <td class="if-current">12.5</td>
-              <td class="if-previous">12</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">8</td>
-              <th scope="row" lang="en">Remote Sensing of Environment</th>
-              <td>地球科学</td>
-              <td class="if-current">12.3</td>
-              <td class="if-previous">11.4</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">9</td>
-              <th scope="row" lang="en">Environmental Science &amp; Technology</th>
-              <td>环科与生态</td>
-              <td class="if-current">12.2</td>
-              <td class="if-previous">11.3</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">10</td>
-              <th scope="row" lang="en">Environmental Impact Assessment Review</th>
-              <td>社会学</td>
-              <td class="if-current">12.2</td>
-              <td class="if-previous">11.2</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">11</td>
-              <th scope="row" lang="en">Agriculture Communications</th>
-              <td>农林科学</td>
-              <td class="if-current">11.9</td>
-              <td class="if-previous">-</td>
-              <td>暂无</td>
-              <td>暂无</td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">12</td>
-              <th scope="row" lang="en">Landscape and Urban Planning</th>
-              <td>环科与生态</td>
-              <td class="if-current">11.5</td>
-              <td class="if-previous">9.2</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE / SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">13</td>
-              <th scope="row" lang="en">Earth-Science Reviews</th>
-              <td>地球科学</td>
-              <td class="if-current">11.3</td>
-              <td class="if-previous">10</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">14</td>
-              <th scope="row" lang="en">Journal of Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">11</td>
-              <td class="if-previous">6.8</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span> <small class="oa-note">（2028.1.1 之前免费）</small></td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">15</td>
-              <th scope="row" lang="en">Journal of Cleaner Production</th>
-              <td>环科与生态</td>
-              <td class="if-current">10.7</td>
-              <td class="if-previous">10</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">16</td>
-              <th scope="row" lang="en">Resources, Conservation and Recycling</th>
-              <td>环科与生态</td>
-              <td class="if-current">10.4</td>
-              <td class="if-previous">10.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">17</td>
-              <th scope="row" lang="en">Computers and Electronics in Agriculture</th>
-              <td>农林科学</td>
-              <td class="if-current">10.3</td>
-              <td class="if-previous">8.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">18</td>
-              <th scope="row" lang="en">Geography and Sustainability</th>
-              <td>环科与生态</td>
-              <td class="if-current">9.8</td>
-              <td class="if-previous">8</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">19</td>
-              <th scope="row" lang="en">The Proceedings of the National Academy of Sciences</th>
-              <td>综合</td>
-              <td class="if-current">9.5</td>
-              <td class="if-previous">9.1</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">20</td>
-              <th scope="row" lang="en">IEEE Transactions on Geoscience and Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">9.4</td>
-              <td class="if-previous">8.6</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">21</td>
-              <th scope="row" lang="en">Communications Earth &amp; Environment</th>
-              <td>地球科学</td>
-              <td class="if-current">9.3</td>
-              <td class="if-previous">8.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">22</td>
-              <th scope="row" lang="en">Resources Environment and Sustainability</th>
-              <td>环科与生态</td>
-              <td class="if-current">9.2</td>
-              <td class="if-previous">7.8</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">23</td>
-              <th scope="row" lang="en">Computers, Environment and Urban Systems</th>
-              <td>地球科学</td>
-              <td class="if-current">8.9</td>
-              <td class="if-previous">8.3</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-ssci">SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">24</td>
-              <th scope="row" lang="en">Ecological Indicators</th>
-              <td>环科与生态</td>
-              <td class="if-current">8.7</td>
-              <td class="if-previous">7.4</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">25</td>
-              <th scope="row" lang="en">Earths Future</th>
-              <td>地球科学</td>
-              <td class="if-current">8.5</td>
-              <td class="if-previous">8.2</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">26</td>
-              <th scope="row" lang="en">International Journal of Applied Earth Observation and Geoinformation</th>
-              <td>地球科学</td>
-              <td class="if-current">8.2</td>
-              <td class="if-previous">8.6</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">27</td>
-              <th scope="row" lang="en">Environmental Research</th>
-              <td>环科与生态</td>
-              <td class="if-current">8.2</td>
-              <td class="if-previous">7.7</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">28</td>
-              <th scope="row" lang="en">Field Crops Research</th>
-              <td>农林科学</td>
-              <td class="if-current">7.9</td>
-              <td class="if-previous">6.4</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">29</td>
-              <th scope="row" lang="en">Agricultural Water Management</th>
-              <td>农林科学</td>
-              <td class="if-current">7.8</td>
-              <td class="if-previous">6.5</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">30</td>
-              <th scope="row" lang="en">Urban Climate</th>
-              <td>工程技术</td>
-              <td class="if-current">7.5</td>
-              <td class="if-previous">6.9</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">31</td>
-              <th scope="row" lang="en">Applied Geography</th>
-              <td>地球科学</td>
-              <td class="if-current">7.4</td>
-              <td class="if-previous">5.4</td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-ssci">SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">32</td>
-              <th scope="row" lang="en">AGU Advances</th>
-              <td>地球科学</td>
-              <td class="if-current">7.4</td>
-              <td class="if-previous">6.6</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">33</td>
-              <th scope="row" lang="en">Journal of Hydrology</th>
-              <td>地球科学</td>
-              <td class="if-current">7.3</td>
-              <td class="if-previous">6.3</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">34</td>
-              <th scope="row" lang="en">Environmental Pollution</th>
-              <td>环科与生态</td>
-              <td class="if-current">7.2</td>
-              <td class="if-previous">7.3</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">35</td>
-              <th scope="row" lang="en">Weather and Climate Extremes</th>
-              <td>地球科学</td>
-              <td class="if-current">7.2</td>
-              <td class="if-previous">6.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">36</td>
-              <th scope="row" lang="en">Scientific Data</th>
-              <td>综合</td>
-              <td class="if-current">7.2</td>
-              <td class="if-previous">6.9</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">37</td>
-              <th scope="row" lang="en">Science of Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">7.1</td>
-              <td class="if-previous">5.2</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">38</td>
-              <th scope="row" lang="en">Cities</th>
-              <td>经济学</td>
-              <td class="if-current">7</td>
-              <td class="if-previous">6.6</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-ssci">SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">39</td>
-              <th scope="row" lang="en">GIScience &amp; Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">6.8</td>
-              <td class="if-previous">6.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">40</td>
-              <th scope="row" lang="en">Journal of Geovisualization and Spatial Analysis</th>
-              <td>地球科学</td>
-              <td class="if-current">6.8</td>
-              <td class="if-previous">6.8</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">41</td>
-              <th scope="row" lang="en">European Journal of Agronomy</th>
-              <td>农林科学</td>
-              <td class="if-current">6.7</td>
-              <td class="if-previous">5.5</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">42</td>
-              <th scope="row" lang="en">Agricultural and Forest Meteorology</th>
-              <td>农林科学</td>
-              <td class="if-current">6.6</td>
-              <td class="if-previous">5.7</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">43</td>
-              <th scope="row" lang="en">Catena</th>
-              <td>农林科学</td>
-              <td class="if-current">6.6</td>
-              <td class="if-previous">5.7</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">44</td>
-              <th scope="row" lang="en">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">6.3</td>
-              <td class="if-previous">5.3</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">45</td>
-              <th scope="row" lang="en">Water Resources Research</th>
-              <td>地球科学</td>
-              <td class="if-current">6.3</td>
-              <td class="if-previous">5</td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">46</td>
-              <th scope="row" lang="en">Agricultural Systems</th>
-              <td>农林科学</td>
-              <td class="if-current">6.2</td>
-              <td class="if-previous">6.1</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">47</td>
-              <th scope="row" lang="en">International Journal of Geographical Information Science</th>
-              <td>地球科学</td>
-              <td class="if-current">5.9</td>
-              <td class="if-previous">5.1</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE / SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">48</td>
-              <th scope="row" lang="en">Journal of Geographical Sciences</th>
-              <td>地球科学</td>
-              <td class="if-current">5.7</td>
-              <td class="if-previous">5.2</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">49</td>
-              <th scope="row" lang="en">Journal of Hydrology-Regional Studies</th>
-              <td>地球科学</td>
-              <td class="if-current">5.6</td>
-              <td class="if-previous">5</td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">50</td>
-              <th scope="row" lang="en">Advances in Climate Change Research</th>
-              <td>地球科学</td>
-              <td class="if-current">5.6</td>
-              <td class="if-previous">5.2</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">51</td>
-              <th scope="row" lang="en">Science China-Earth Sciences</th>
-              <td>地球科学</td>
-              <td class="if-current">5.5</td>
-              <td class="if-previous">5.8</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">52</td>
-              <th scope="row" lang="en">Geo-Spatial Information Science</th>
-              <td>地球科学</td>
-              <td class="if-current">5.4</td>
-              <td class="if-previous">5.5</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-1">1 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">53</td>
-              <th scope="row" lang="en">International Journal of Digital Earth</th>
-              <td>地球科学</td>
-              <td class="if-current">5.4</td>
-              <td class="if-previous">4.9</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">54</td>
-              <th scope="row" lang="en">Environmental Research Letters</th>
-              <td>环科与生态</td>
-              <td class="if-current">5.4</td>
-              <td class="if-previous">5.6</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">55</td>
-              <th scope="row" lang="en">Environmental Modelling &amp; Software</th>
-              <td>环科与生态</td>
-              <td class="if-current">5.2</td>
-              <td class="if-previous">4.6</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">56</td>
-              <th scope="row" lang="en">Geophysical Research Letters</th>
-              <td>地球科学</td>
-              <td class="if-current">5</td>
-              <td class="if-previous">4.6</td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">57</td>
-              <th scope="row" lang="en">Geoscientific Model Development</th>
-              <td>地球科学</td>
-              <td class="if-current">4.9</td>
-              <td class="if-previous">4.9</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">58</td>
-              <th scope="row" lang="en">Annals of GIS</th>
-              <td>地球科学</td>
-              <td class="if-current">4.8</td>
-              <td class="if-previous">3.3</td>
-              <td><span class="tier-3">3 区</span></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">59</td>
-              <th scope="row" lang="en">IEEE Geoscience and Remote Sensing Letters</th>
-              <td>地球科学</td>
-              <td class="if-current">4.7</td>
-              <td class="if-previous">4.4</td>
-              <td><span class="tier-3">3 区</span></td>
-              <td><span class="tier-3">3 区</span></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">60</td>
-              <th scope="row" lang="en">GEOLOGY</th>
-              <td>地球科学</td>
-              <td class="if-current">4.6</td>
-              <td class="if-previous">4.6</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">61</td>
-              <th scope="row" lang="en">Remote Sensing</th>
-              <td>地球科学</td>
-              <td class="if-current">4.3</td>
-              <td class="if-previous">4.1</td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">62</td>
-              <th scope="row" lang="en">Annals of the American Association of Geographers</th>
-              <td>社会学</td>
-              <td class="if-current">3.8</td>
-              <td class="if-previous">2.9</td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-2">2 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-ssci">SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">63</td>
-              <th scope="row" lang="en">Big Earth Data</th>
-              <td>地球科学</td>
-              <td class="if-current">3.6</td>
-              <td class="if-previous">3.8</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-2">2 区</span></td>
-              <td><span class="journal-oa" lang="en">OA</span></td>
-              <td><span class="journal-index index-esci"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">64</td>
-              <th scope="row" lang="en">Geographical Analysis</th>
-              <td>地球科学</td>
-              <td class="if-current">2.4</td>
-              <td class="if-previous">4.3</td>
-              <td><span class="tier-3">3 区</span></td>
-              <td><span class="tier-3">3 区</span></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-ssci">SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">65</td>
-              <th scope="row" lang="en">Transactions in GIS</th>
-              <td>地球科学</td>
-              <td class="if-current">2.4</td>
-              <td class="if-previous">2.3</td>
-              <td><span class="tier-3">3 区</span></td>
-              <td><span class="tier-3">3 区</span></td>
-              <td>Hybrid</td>
-              <td><span class="journal-index index-ssci">SSCI</span></td>
-            </tr>
-            <tr id="journal-empty-row" class="journal-empty-row" hidden>
-              <td colspan="9">
-                <div class="journal-empty-state">
-                  <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-                  <p>未找到同时满足当前条件的期刊</p>
-                  <button id="journal-empty-reset" type="button">重置所有筛选</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-          <tbody aria-labelledby="nature-journals">
-            <tr>
-              <th id="nature-journals" scope="rowgroup" colspan="9"><span>Nature 子刊</span></th>
-            </tr>
-            <tr>
-              <td class="journal-number">1</td>
-              <th scope="row" lang="en">Nature Reviews Earth &amp; Environment</th>
-              <td>地球科学</td>
-              <td class="if-current">74.1</td>
-              <td class="if-previous">71.5</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">2</td>
-              <th scope="row" lang="en">Nature Sustainability</th>
-              <td>环科与生态</td>
-              <td class="if-current">32.1</td>
-              <td class="if-previous">27.1</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE / SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">3</td>
-              <th scope="row" lang="en">Nature Machine Intelligence</th>
-              <td>计算机</td>
-              <td class="if-current">29.8</td>
-              <td class="if-previous">23.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">4</td>
-              <th scope="row" lang="en">Nature Climate Change</th>
-              <td>地球科学</td>
-              <td class="if-current">26.9</td>
-              <td class="if-previous">27.1</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE / SSCI</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">5</td>
-              <th scope="row" lang="en">Nature Food</th>
-              <td>农林科学</td>
-              <td class="if-current">24.7</td>
-              <td class="if-previous">21.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">6</td>
-              <th scope="row" lang="en">Nature Geoscience</th>
-              <td>地球科学</td>
-              <td class="if-current">20.6</td>
-              <td class="if-previous">21.9</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-            <tr>
-              <td class="journal-number">7</td>
-              <th scope="row" lang="en">Nature Communications</th>
-              <td>综合</td>
-              <td class="if-current">18.1</td>
-              <td class="if-previous">15.7</td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td><span class="tier-1">1 区</span> <strong class="journal-top" lang="en">Top</strong></td>
-              <td></td>
-              <td><span class="journal-index index-scie">SCIE</span></td>
-            </tr>
-          </tbody>
+          <tbody id="jm-tbody"></tbody>
         </table>
       </div>
-    </article>
+    </section>
   </main>
 
   <footer class="site-footer">

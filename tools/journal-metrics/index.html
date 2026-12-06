@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>期刊指标检索工具 · Journal Metrics | Kai Ren</title>
+  <meta name="description" content="地理、遥感与环境科学期刊指标交互式检索工具：按学科、2025/2024 影响因子、中科院分区、新锐分区、OA 模式与收录库多维筛选与排序。" />
+  <link rel="icon" href="../../image/mine/favicon.ico" type="image/x-icon" />
+  <script>
+    (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.css?v=tool-jm-20261206" />
+  <link rel="stylesheet" href="journal-metrics.css?v=tool-jm-20261206b" />
+  <script defer src="../../js/main.js"></script>
+  <script defer src="journals-data.js?v=tool-jm-20261206b"></script>
+  <script defer src="journal-metrics.js?v=tool-jm-20261206b"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="../../" aria-label="Homepage"><img class="brand-logo brand-logo-day"
+          src="../../image/mine/logo_day.png" alt="" /><img class="brand-logo brand-logo-night"
+          src="../../image/mine/logo_night.png" alt="" /><span class="brand-name">Kai Ren</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <div class="nav-links" id="site-menu">
+        <a href="../../"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="../../about/"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About</span></a>
+        <a href="../../publications/"><i class="fa-solid fa-book-open"
+            aria-hidden="true"></i><span>Publications</span></a>
+        <a href="../../projects/"><i class="fa-solid fa-diagram-project"
+            aria-hidden="true"></i><span>Projects</span></a>
+        <a href="../../news/"><i class="fa-solid fa-newspaper"
+            aria-hidden="true"></i><span>News</span></a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
+          title="Toggle dark mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="jm-page shell">
+    <div class="jm-topbar">
+      <a class="jm-home-link" href="../../">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>返回首页</span>
+      </a>
+      <div class="jm-topbar-meta">
+        <span class="jm-meta-pill">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          <span id="jm-updated-label">2026 年 12 月更新</span>
+        </span>
+        <a class="jm-jump-btn" id="jm-jump-nature" href="#nature-journals">
+          <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+          <span>Nature 子刊</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="jm-hero" aria-labelledby="jm-title">
+      <div class="jm-hero-copy">
+        <p class="jm-eyebrow" lang="en">
+          <i class="fa-solid fa-table-list" aria-hidden="true"></i>
+          <span>Research Tool · Journal Metrics</span>
+        </p>
+        <h1 id="jm-title">地理、遥感与环境科学期刊指标检索</h1>
+        <p>
+          汇总核心期刊与 Nature 子刊的 2025/2024 IF、中科院分区、新锐分区、OA 模式与收录库，支持全称或缩写（如 IJGIS、RSE、TGRS）即时筛选与导出。
+        </p>
+      </div>
+      <div class="jm-kpi-grid" aria-label="期刊统计摘要">
+        <div class="jm-kpi-card is-accent">
+          <span class="jm-kpi-label">收录期刊</span>
+          <strong class="jm-kpi-value" id="kpi-total">72<small>本</small></strong>
+        </div>
+        <div class="jm-kpi-card">
+          <span class="jm-kpi-label">中科院 1 区 Top</span>
+          <strong class="jm-kpi-value" id="kpi-cas-top">49<small>本</small></strong>
+        </div>
+        <div class="jm-kpi-card">
+          <span class="jm-kpi-label">SCIE / SSCI</span>
+          <strong class="jm-kpi-value" id="kpi-core-index">65<small>本</small></strong>
+        </div>
+        <div class="jm-kpi-card">
+          <span class="jm-kpi-label">开放获取 OA</span>
+          <strong class="jm-kpi-value" id="kpi-oa">30<small>本</small></strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="jm-workbench" aria-label="期刊筛选与排序工具栏">
+      <div class="jm-search-row">
+        <div class="jm-search-box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="filter-search" type="search" autocomplete="off"
+            placeholder="搜索期刊名称或常见缩写（如 IJGIS、RSE、GRS、Remote、Nature、Big Earth）..."
+            aria-label="搜索期刊名称或缩写" />
+          <button id="filter-search-clear" class="jm-search-clear" type="button" aria-label="清空搜索" hidden>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="jm-action-group">
+          <span id="filter-summary" class="jm-result-count" aria-live="polite">共 <strong>72</strong> 本期刊</span>
+          <button id="filter-reset" class="jm-btn jm-btn-reset" type="button" disabled>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>重置</span>
+          </button>
+          <button id="jm-export-csv" class="jm-btn" type="button" title="导出当前筛选结果为 CSV">
+            <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+            <span>导出 CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="jm-presets-row" role="group" aria-label="常用快捷筛选">
+        <span class="jm-presets-label">快捷筛选：</span>
+        <button class="jm-preset-pill" type="button" data-preset="cas-1-top" aria-pressed="false">中科院 1 区 Top</button>
+        <button class="jm-preset-pill" type="button" data-preset="xinrui-1-top" aria-pressed="false">新锐 1 区 Top</button>
+        <button class="jm-preset-pill" type="button" data-preset="no-esci" aria-pressed="false">不含 ESCI</button>
+        <button class="jm-preset-pill" type="button" data-preset="hybrid" aria-pressed="false">Hybrid</button>
+        <button class="jm-preset-pill" type="button" data-preset="oa" aria-pressed="false">OA</button>
+        <button class="jm-preset-pill" type="button" data-preset="nature" aria-pressed="false">仅看 Nature 子刊</button>
+      </div>
+
+      <div class="jm-filter-grid">
+        <label class="jm-field">
+          <span>学科</span>
+          <select id="filter-subject">
+            <option value="all">全部学科</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>2025 中科院</span>
+          <select id="filter-cas">
+            <option value="all">全部分区</option>
+            <option value="1-all">1 区（含 Top）</option>
+            <option value="1-top">仅 1 区 Top</option>
+            <option value="2-all">2 区（含 Top）</option>
+            <option value="2-top">仅 2 区 Top</option>
+            <option value="3-all">3 区</option>
+            <option value="top">仅看 Top</option>
+            <option value="none">暂无</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>2026 新锐</span>
+          <select id="filter-xinrui">
+            <option value="all">全部分区</option>
+            <option value="1-all">1 区（含 Top）</option>
+            <option value="1-top">仅 1 区 Top</option>
+            <option value="2-all">2 区（含 Top）</option>
+            <option value="2-top">仅 2 区 Top</option>
+            <option value="3-all">3 区</option>
+            <option value="top">仅看 Top</option>
+            <option value="none">暂无</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>OA 模式</span>
+          <select id="filter-oa">
+            <option value="all">全部模式</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="oa">OA</option>
+            <option value="unspecified">未标注</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>收录</span>
+          <select id="filter-index">
+            <option value="all">全部收录</option>
+            <option value="scie">SCIE</option>
+            <option value="ssci">SSCI</option>
+            <option value="both">SCIE / SSCI 双收录</option>
+            <option value="esci">ESCI</option>
+            <option value="no-esci">不含 ESCI</option>
+          </select>
+        </label>
+
+        <label class="jm-field">
+          <span>排序方式</span>
+          <select id="filter-sort">
+            <option value="if25-desc">2025 IF 降序</option>
+            <option value="if25-asc">2025 IF 升序</option>
+            <option value="if24-desc">2024 IF 降序</option>
+            <option value="delta-desc">IF 涨幅降序</option>
+            <option value="name-asc">期刊名称 A–Z</option>
+            <option value="name-desc">期刊名称 Z–A</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="jm-active-chips" class="jm-active-chips" aria-label="当前已启用筛选条件" hidden></div>
+
+      <div class="jm-legend-strip">
+        <span class="jm-legend-item">
+          <span class="journal-index index-esci" lang="en"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span>
+          <span>如用于毕业或职称评审，请先确认所在单位是否认可 ESCI 收录。</span>
+        </span>
+        <span class="jm-legend-item">
+          <span class="journal-oa" lang="en">OA</span>
+          <span>开放获取期刊通常收取文章处理费（APC），费用及减免以期刊官网为准。</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="jm-table-card" aria-label="期刊指标数据表">
+      <div class="jm-scroll-hint">
+        <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+        <span>左右滑动查看完整指标列</span>
+      </div>
+      <div class="jm-table-scroll">
+        <table class="jm-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-num">#</th>
+              <th scope="col">
+                <button type="button" class="jm-sort-btn" data-sort-col="name">
+                  <span>期刊名称</span>
+                  <i class="jm-sort-icon fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th scope="col">学科</th>
+              <th scope="col" class="col-if">
+                <button type="button" class="jm-sort-btn" data-sort-col="if25" data-active="true">
+                  <span>2025 IF</span>
+                  <i class="jm-sort-icon fa-solid fa-sort-down" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th scope="col" class="col-if">
+                <button type="button" class="jm-sort-btn" data-sort-col="if24">
+                  <span>2024 IF</span>
+                  <i class="jm-sort-icon fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th scope="col">2025 中科院</th>
+              <th scope="col">2026 新锐</th>
+              <th scope="col">OA 模式</th>
+              <th scope="col">收录</th>
+            </tr>
+          </thead>
+          <tbody id="jm-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-credit">&copy; Reserved by <i class="fa fa-heart footer-heart"
+          aria-hidden="true"></i>&nbsp;renkaigis. <span id="current-year">2026</span>.</span>
+      <span class="footer-unit-logo"
+        aria-label="OpenGMS, Nanjing Normal University, Geospatial Intelligence Lab, and Curtin University">
+        <a href="http://opengmsteam.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenGMS">
+          <img class="footer-logo-opengms footer-logo-opengms-blue" src="../../image/mine/OpenGMS-logo-blue.png"
+            alt="" />
+          <img class="footer-logo-opengms footer-logo-opengms-dark" src="../../image/mine/OpenGMS-logo.png" alt="" />
+        </a>
+        <a href="https://www.njnu.edu.cn/" target="_blank" rel="noopener noreferrer"
+          aria-label="Nanjing Normal University">
+          <img class="footer-logo-black" src="../../image/mine/NNU-logo-black.png" alt="" />
+          <img class="footer-logo-white" src="../../image/mine/NNU-logo-white.png" alt="" />
+        </a>
+        <a href="https://yongzesong.com/lab.html" target="_blank" rel="noopener noreferrer"
+          aria-label="Geospatial Intelligence Lab">
+          <img class="footer-logo-gsil" src="../../image/mine/GSIL_logo.png" alt="" />
+        </a>
+        <a href="https://www.curtin.edu.au/" target="_blank" rel="noopener noreferrer" aria-label="Curtin University">
+          <img class="footer-logo-curtin" src="../../image/mine/Curtin_logo.png" alt="" />
+        </a>
+      </span>
+    </div>
+  </footer>
+</body>
+
+</html>

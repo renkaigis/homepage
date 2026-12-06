@@ -528,7 +528,7 @@ h3 {
 }
 
 .home-page .home-hero {
-  padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2.2vw, 1.7rem);
+  padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(2rem, 4vw, 3.1rem);
 }
 
 .home-page .home-overview {
@@ -6501,4 +6501,133 @@ code {
   .publication-card {
     min-height: 0;
   }
+}
+
+/* Grouped Interests + Journal Metrics Tool Stack in Overview Column 1 */
+.overview-stack {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.65rem;
+  min-width: 0;
+  height: 100%;
+}
+
+.interests-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.95rem 0.9rem;
+}
+
+.interests-panel .tag-list {
+  gap: 0.34rem 0.38rem;
+  margin-top: 0.58rem;
+}
+
+.interests-panel .tag-list span {
+  padding: 0.2rem 0.48rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.overview-tool-card {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid rgba(49, 92, 82, 0.24);
+  border-left: 3.5px solid var(--accent);
+  background: linear-gradient(105deg, rgba(49, 92, 82, 0.085) 0%, rgba(154, 91, 63, 0.06) 100%);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.overview-tool-card:hover {
+  border-color: var(--accent);
+  background: linear-gradient(105deg, rgba(49, 92, 82, 0.14) 0%, rgba(154, 91, 63, 0.09) 100%);
+  box-shadow: 0 12px 26px rgba(31, 67, 60, 0.1);
+  transform: translateY(-1px);
+}
+
+.overview-tool-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--accent-strong);
+  color: #f4faf7;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+.overview-tool-copy {
+  display: grid;
+  gap: 0.06rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.overview-tool-copy strong {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.overview-tool-copy small {
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.overview-tool-action {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(49, 92, 82, 0.11);
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.overview-tool-card:hover .overview-tool-action {
+  background: var(--accent-strong);
+  color: #ffffff;
+  transform: translate(1px, -1px);
+}
+
+:root[data-theme="dark"] .overview-tool-card {
+  border-color: rgba(131, 183, 168, 0.28);
+  border-left-color: #83b7a8;
+  background: linear-gradient(105deg, rgba(131, 183, 168, 0.14) 0%, rgba(214, 163, 109, 0.085) 100%);
+}
+
+:root[data-theme="dark"] .overview-tool-card:hover {
+  border-color: #83b7a8;
+  background: linear-gradient(105deg, rgba(131, 183, 168, 0.2) 0%, rgba(214, 163, 109, 0.11) 100%);
+}
+
+:root[data-theme="dark"] .overview-tool-icon {
+  background: #83b7a8;
+  color: #111614;
+}
+
+:root[data-theme="dark"] .overview-tool-action {
+  background: rgba(131, 183, 168, 0.18);
+  color: #9ed4c4;
+}
+
+:root[data-theme="dark"] .overview-tool-card:hover .overview-tool-action {
+  background: #83b7a8;
+  color: #111614;
 }
