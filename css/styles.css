@@ -6631,3 +6631,37 @@ code {
   background: #83b7a8;
   color: #111614;
 }
+
+/* Co-authored Publications List inside Annual Publication Summary Posts */
+.publication-note-coauthored {
+  --paper-accent: #2c5d8f;
+}
+
+.publication-note-coauthored .publication-list {
+  margin-top: 0.9rem;
+  padding-left: 2.35rem;
+}
+
+.publication-note-coauthored .publication-list li {
+  font-size: 0.875rem;
+  padding: 0.68rem 0 0.75rem;
+}
+
+.publication-note-coauthored .publication-list li::marker {
+  color: var(--paper-accent);
+}
+
+.publication-note-coauthored .publication-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.2rem;
+}
+
+.publication-note-coauthored .publication-note-actions {
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--paper-accent) 16%, var(--line));
+}
+
+:root[data-theme="dark"] .publication-note-coauthored {
+  --paper-accent: #7eb4e8;
+}
