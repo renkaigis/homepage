@@ -776,6 +776,21 @@ window.JOURNAL_METRICS_DATA = [
   {
     "id": 58,
     "group": "main",
+    "name": "Journal of Earth Science",
+    "subject": "地球科学",
+    "if25": 4.8,
+    "if24": 4.7,
+    "cas": "1 区 Top",
+    "xinrui": "1 区 Top",
+    "oa": "Hybrid",
+    "index": "SCIE",
+    "aliases": [
+      "JES"
+    ]
+  },
+  {
+    "id": 59,
+    "group": "main",
     "name": "Annals of GIS",
     "subject": "地球科学",
     "if25": 4.8,
@@ -786,7 +801,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "ESCI"
   },
   {
-    "id": 59,
+    "id": 60,
     "group": "main",
     "name": "IEEE Geoscience and Remote Sensing Letters",
     "subject": "地球科学",
@@ -798,7 +813,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SCIE"
   },
   {
-    "id": 60,
+    "id": 61,
     "group": "main",
     "name": "GEOLOGY",
     "subject": "地球科学",
@@ -810,7 +825,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SCIE"
   },
   {
-    "id": 61,
+    "id": 62,
     "group": "main",
     "name": "Remote Sensing",
     "subject": "地球科学",
@@ -822,7 +837,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SCIE"
   },
   {
-    "id": 62,
+    "id": 63,
     "group": "main",
     "name": "Annals of the American Association of Geographers",
     "subject": "社会学",
@@ -834,7 +849,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SSCI"
   },
   {
-    "id": 63,
+    "id": 64,
     "group": "main",
     "name": "Big Earth Data",
     "subject": "地球科学",
@@ -849,7 +864,7 @@ window.JOURNAL_METRICS_DATA = [
     ]
   },
   {
-    "id": 64,
+    "id": 65,
     "group": "main",
     "name": "Geographical Analysis",
     "subject": "地球科学",
@@ -861,7 +876,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SSCI"
   },
   {
-    "id": 65,
+    "id": 66,
     "group": "main",
     "name": "Transactions in GIS",
     "subject": "地球科学",
@@ -873,7 +888,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SSCI"
   },
   {
-    "id": 66,
+    "id": 67,
     "group": "nature",
     "name": "Nature Reviews Earth & Environment",
     "subject": "地球科学",
@@ -885,7 +900,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SCIE"
   },
   {
-    "id": 67,
+    "id": 68,
     "group": "nature",
     "name": "Nature Sustainability",
     "subject": "环科与生态",
@@ -900,7 +915,7 @@ window.JOURNAL_METRICS_DATA = [
     ]
   },
   {
-    "id": 68,
+    "id": 69,
     "group": "nature",
     "name": "Nature Machine Intelligence",
     "subject": "计算机",
@@ -912,7 +927,7 @@ window.JOURNAL_METRICS_DATA = [
     "index": "SCIE"
   },
   {
-    "id": 69,
+    "id": 70,
     "group": "nature",
     "name": "Nature Climate Change",
     "subject": "地球科学",
@@ -927,7 +942,7 @@ window.JOURNAL_METRICS_DATA = [
     ]
   },
   {
-    "id": 70,
+    "id": 71,
     "group": "nature",
     "name": "Nature Food",
     "subject": "农林科学",
@@ -942,7 +957,7 @@ window.JOURNAL_METRICS_DATA = [
     ]
   },
   {
-    "id": 71,
+    "id": 72,
     "group": "nature",
     "name": "Nature Geoscience",
     "subject": "地球科学",
@@ -957,7 +972,7 @@ window.JOURNAL_METRICS_DATA = [
     ]
   },
   {
-    "id": 72,
+    "id": 73,
     "group": "nature",
     "name": "Nature Communications",
     "subject": "综合",

@@ -646,4 +646,11 @@
 
   populateSubjects();
   render();
+
+  if (window.location.hash) {
+    const hashTarget = document.getElementById(window.location.hash.slice(1));
+    if (hashTarget) {
+      hashTarget.scrollIntoView({ block: "start" });
+    }
+  }
 })();
