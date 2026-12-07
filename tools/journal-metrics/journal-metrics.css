@@ -21,6 +21,9 @@
   --esci-text: #8c3517;
   --esci-fill: #fff0df;
   --esci-edge: #c4632c;
+  --ei-text: #2c3e75;
+  --ei-fill: #e8eefc;
+  --ei-edge: #869ed8;
 
   --jm-accent: var(--accent, #315c52);
   --jm-accent-deep: #264b40;
@@ -871,6 +874,14 @@
   color: var(--body);
 }
 
+.jm-index-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 .index-scie {
   border-color: var(--scie-edge);
   background: var(--scie-fill);
@@ -886,6 +897,12 @@
   border-color: var(--esci-edge);
   background: var(--esci-fill);
   color: var(--esci-text);
+}
+
+.index-ei {
+  border-color: var(--ei-edge);
+  background: var(--ei-fill);
+  color: var(--ei-text);
 }
 
 /* Nature Sub-journals Group Separator Row (Original Styling) */
@@ -963,6 +980,9 @@
   --esci-text: #ffd8b8;
   --esci-fill: #472a1b;
   --esci-edge: #ee9b63;
+  --ei-text: #d4e1ff;
+  --ei-fill: #212e52;
+  --ei-edge: #6f8ed8;
 
   --jm-accent: #83b7a8;
   --jm-accent-deep: #83b7a8;

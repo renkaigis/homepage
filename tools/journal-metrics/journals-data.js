@@ -1,9 +1,9 @@
-/* Single-source dataset for Geography, Remote Sensing & Environmental Science Journal Metrics.
- * Maintained for /tools/journal-metrics/ and /news/posts/20261121-journal-metrics/.
+/* Single-source dataset for Geography, Remote Sensing, Environmental & Agricultural Science Journal Metrics.
+ * Maintained for /tools/journal-metrics/.
  * To add or update a journal, edit this list; sorting, numbering, and summary stats update automatically.
  */
 window.JOURNAL_METRICS_META = {
-  updatedAt: "2026-12-06",
+  updatedAt: "2026-12-07",
   updatedLabel: "2026 年 12 月更新",
   ifCurrentYear: "2025",
   ifPreviousYear: "2024",
@@ -22,7 +22,13 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "GRSM"
+    ]
   },
   {
     "id": 2,
@@ -34,7 +40,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "SSCI"
+    ]
   },
   {
     "id": 3,
@@ -46,7 +55,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "ESSD"
     ]
@@ -61,7 +72,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "SCS"
     ]
@@ -76,7 +90,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "ISPRS",
       "ISPRS P&RS",
@@ -93,7 +110,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 7,
@@ -105,7 +125,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "GCB"
     ]
@@ -120,7 +142,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "RSE"
     ]
@@ -135,7 +160,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "ES&T",
       "EST"
@@ -151,19 +179,27 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SSCI",
+      "EI"
+    ],
+    "aliases": [
+      "EIAR"
+    ]
   },
   {
     "id": 11,
     "group": "main",
     "name": "Agriculture Communications",
-    "subject": "农林科学",
+    "subject": "农业科学",
     "if25": 11.9,
     "if24": null,
     "cas": "暂无",
     "xinrui": "暂无",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "ESCI"
+    ]
   },
   {
     "id": 12,
@@ -175,7 +211,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE / SSCI",
+    "indexes": [
+      "SCIE",
+      "SSCI"
+    ],
     "aliases": [
       "LUP"
     ]
@@ -190,7 +229,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "ESR"
     ]
@@ -205,7 +246,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "ESCI",
+    "indexes": [
+      "ESCI",
+      "EI"
+    ],
     "oaNote": "2028.1.1 之前免费",
     "aliases": [
       "JRS"
@@ -221,7 +265,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 16,
@@ -233,7 +280,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 17,
@@ -245,7 +295,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "COMPAG",
       "CEA"
@@ -261,7 +314,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "ESCI"
+    "indexes": [
+      "ESCI"
+    ]
   },
   {
     "id": 19,
@@ -273,7 +328,12 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ],
+    "aliases": [
+      "PNAS"
+    ]
   },
   {
     "id": 20,
@@ -285,7 +345,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "TGRS",
       "IEEE TGRS"
@@ -301,7 +364,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "CEE"
     ]
@@ -316,7 +381,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "ESCI"
+    "indexes": [
+      "ESCI",
+      "EI"
+    ]
   },
   {
     "id": 23,
@@ -328,7 +396,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SSCI",
+    "indexes": [
+      "SSCI",
+      "EI"
+    ],
     "aliases": [
       "CEUS"
     ]
@@ -343,7 +414,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 25,
@@ -355,7 +429,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 26,
@@ -367,7 +443,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "JAG",
       "IJAEOG"
@@ -383,7 +461,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 28,
@@ -395,7 +476,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "FCR"
     ]
@@ -410,7 +493,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 30,
@@ -422,7 +508,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 31,
@@ -434,7 +522,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SSCI"
+    "indexes": [
+      "SSCI"
+    ]
   },
   {
     "id": 32,
@@ -446,7 +536,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 33,
@@ -458,7 +550,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 34,
@@ -470,7 +565,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 35,
@@ -482,7 +580,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 36,
@@ -494,7 +594,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 37,
@@ -506,7 +608,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区",
     "oa": "OA",
-    "index": "ESCI"
+    "indexes": [
+      "ESCI"
+    ]
   },
   {
     "id": 38,
@@ -518,7 +622,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SSCI"
+    "indexes": [
+      "SSCI"
+    ]
   },
   {
     "id": 39,
@@ -530,7 +636,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "GRS",
       "GISR"
@@ -546,7 +654,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "ESCI"
+    "indexes": [
+      "ESCI",
+      "EI"
+    ]
   },
   {
     "id": 41,
@@ -558,7 +669,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "EJA"
     ]
@@ -573,7 +686,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "AFM"
     ]
@@ -588,7 +703,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 44,
@@ -600,25 +717,16 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "OA",
-    "index": "SCIE"
-  },
-  {
-    "id": 45,
-    "group": "main",
-    "name": "Water Resources Research",
-    "subject": "地球科学",
-    "if25": 6.3,
-    "if24": 5.0,
-    "cas": "2 区 Top",
-    "xinrui": "2 区 Top",
-    "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
-      "WRR"
+      "JSTARS"
     ]
   },
   {
-    "id": 46,
+    "id": 45,
     "group": "main",
     "name": "Agricultural Systems",
     "subject": "农林科学",
@@ -627,7 +735,27 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
+  },
+  {
+    "id": 46,
+    "group": "main",
+    "name": "Water Resources Research",
+    "subject": "地球科学",
+    "if25": 6.3,
+    "if24": 5.0,
+    "cas": "2 区 Top",
+    "xinrui": "2 区 Top",
+    "oa": "OA",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "WRR"
+    ]
   },
   {
     "id": 47,
@@ -639,7 +767,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE / SSCI",
+    "indexes": [
+      "SCIE",
+      "SSCI"
+    ],
     "aliases": [
       "IJGIS"
     ]
@@ -654,7 +785,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 49,
@@ -663,10 +796,12 @@ window.JOURNAL_METRICS_DATA = [
     "subject": "地球科学",
     "if25": 5.6,
     "if24": 5.0,
-    "cas": "2 区 Top",
+    "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 50,
@@ -678,7 +813,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "2 区",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 51,
@@ -690,7 +827,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 52,
@@ -702,7 +842,13 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "1 区",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "GSIS"
+    ]
   },
   {
     "id": 53,
@@ -714,7 +860,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "IJDE"
     ]
@@ -729,7 +878,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "ERL"
     ]
@@ -744,7 +896,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 56,
@@ -756,7 +911,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区 Top",
     "xinrui": "2 区 Top",
     "oa": "OA",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
     "aliases": [
       "GRL"
     ]
@@ -771,7 +929,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ]
   },
   {
     "id": 58,
@@ -783,7 +943,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "Hybrid",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "JES"
     ]
@@ -798,7 +960,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "3 区",
     "xinrui": "2 区",
     "oa": "OA",
-    "index": "ESCI"
+    "indexes": [
+      "ESCI"
+    ]
   },
   {
     "id": 60,
@@ -810,7 +974,13 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "3 区",
     "xinrui": "3 区",
     "oa": "Hybrid",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "GRSL"
+    ]
   },
   {
     "id": 61,
@@ -822,7 +992,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 62,
@@ -834,7 +1007,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区",
     "xinrui": "2 区",
     "oa": "OA",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
   },
   {
     "id": 63,
@@ -846,7 +1022,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "2 区 Top",
     "xinrui": "2 区 Top",
     "oa": "Hybrid",
-    "index": "SSCI"
+    "indexes": [
+      "SSCI"
+    ]
   },
   {
     "id": 64,
@@ -858,7 +1036,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "2 区",
     "oa": "OA",
-    "index": "ESCI",
+    "indexes": [
+      "ESCI",
+      "EI"
+    ],
     "aliases": [
       "BED"
     ]
@@ -873,7 +1054,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "3 区",
     "xinrui": "3 区",
     "oa": "Hybrid",
-    "index": "SSCI"
+    "indexes": [
+      "SSCI"
+    ]
   },
   {
     "id": 66,
@@ -885,7 +1068,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "3 区",
     "xinrui": "3 区",
     "oa": "Hybrid",
-    "index": "SSCI"
+    "indexes": [
+      "SSCI",
+      "EI"
+    ]
   },
   {
     "id": 67,
@@ -897,7 +1083,12 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE"
+    ],
+    "aliases": [
+      "NREE"
+    ]
   },
   {
     "id": 68,
@@ -909,7 +1100,11 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE / SSCI",
+    "indexes": [
+      "SCIE",
+      "SSCI",
+      "EI"
+    ],
     "aliases": [
       "Nat Sustain"
     ]
@@ -924,7 +1119,13 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE"
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "NMI"
+    ]
   },
   {
     "id": 70,
@@ -936,7 +1137,10 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE / SSCI",
+    "indexes": [
+      "SCIE",
+      "SSCI"
+    ],
     "aliases": [
       "NCC"
     ]
@@ -951,7 +1155,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "Nat Food"
     ]
@@ -966,7 +1172,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "Nat Geosci"
     ]
@@ -981,7 +1189,9 @@ window.JOURNAL_METRICS_DATA = [
     "cas": "1 区 Top",
     "xinrui": "1 区 Top",
     "oa": "",
-    "index": "SCIE",
+    "indexes": [
+      "SCIE"
+    ],
     "aliases": [
       "NC",
       "Nat Commun"

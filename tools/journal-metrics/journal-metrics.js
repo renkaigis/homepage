@@ -114,14 +114,23 @@
     return true;
   }
 
+  function getItemIndexes(item) {
+    if (Array.isArray(item.indexes)) return item.indexes;
+    if (typeof item.index === "string" && item.index.trim()) {
+      return item.index.split("/").map((s) => s.trim()).filter(Boolean);
+    }
+    return [];
+  }
+
   function matchesIndex(item, filterValue) {
     if (filterValue === "all") return true;
-    const val = (item.index || "").trim();
-    if (filterValue === "scie") return val.includes("SCIE");
-    if (filterValue === "ssci") return val.includes("SSCI");
-    if (filterValue === "both") return val.includes("SCIE") && val.includes("SSCI");
-    if (filterValue === "esci") return val === "ESCI";
-    if (filterValue === "no-esci") return val !== "ESCI";
+    const list = getItemIndexes(item);
+    if (filterValue === "scie") return list.includes("SCIE");
+    if (filterValue === "ssci") return list.includes("SSCI");
+    if (filterValue === "both") return list.includes("SCIE") && list.includes("SSCI");
+    if (filterValue === "ei") return list.includes("EI");
+    if (filterValue === "esci") return list.includes("ESCI");
+    if (filterValue === "no-esci") return !list.includes("ESCI");
     return true;
   }
 
@@ -136,7 +145,7 @@
       item.xinrui,
       item.oa,
       item.oaNote || "",
-      item.index,
+      ...getItemIndexes(item),
       item.group === "nature" ? "nature 子刊" : "",
       ...(Array.isArray(item.aliases) ? item.aliases : []),
     ]
@@ -198,15 +207,22 @@
     return escapeHtml(item.oa);
   }
 
-  function renderIndexCell(idx) {
-    const val = (idx || "").trim();
-    if (val === "ESCI") {
-      return '<span class="journal-index index-esci" lang="en"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span>';
-    }
-    if (val === "SSCI") {
-      return '<span class="journal-index index-ssci" lang="en">SSCI</span>';
-    }
-    return `<span class="journal-index index-scie" lang="en">${escapeHtml(val)}</span>`;
+  function renderIndexCell(item) {
+    const list = getItemIndexes(item);
+    if (!list.length) return "";
+    const badges = list.map((db) => {
+      if (db === "ESCI") {
+        return '<span class="journal-index index-esci" lang="en"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>ESCI</span>';
+      }
+      if (db === "SSCI") {
+        return '<span class="journal-index index-ssci" lang="en">SSCI</span>';
+      }
+      if (db === "EI") {
+        return '<span class="journal-index index-ei" lang="en">EI</span>';
+      }
+      return `<span class="journal-index index-scie" lang="en">${escapeHtml(db)}</span>`;
+    });
+    return `<span class="jm-index-group">${badges.join("")}</span>`;
   }
 
   function renderRow(item, rowNumber, isAlt, showNatureTag) {
@@ -233,7 +249,7 @@
         <td class="jm-tier-cell">${renderTierCell(item.cas)}</td>
         <td class="jm-tier-cell">${renderTierCell(item.xinrui)}</td>
         <td class="jm-oa-cell">${renderOaCell(item)}</td>
-        <td>${renderIndexCell(item.index)}</td>
+        <td>${renderIndexCell(item)}</td>
       </tr>
     `;
   }
@@ -255,7 +271,10 @@
     const totalAll = data.length;
     const isSubset = filtered.length !== totalAll;
     const casTopCount = filtered.filter((d) => d.cas.startsWith("1 区") && d.cas.includes("Top")).length;
-    const coreCount = filtered.filter((d) => d.index !== "ESCI").length;
+    const coreCount = filtered.filter((d) => {
+      const idx = getItemIndexes(d);
+      return idx.includes("SCIE") || idx.includes("SSCI");
+    }).length;
     const oaCount = filtered.filter((d) => d.oa === "OA").length;
 
     if (els.kpiTotal) {
@@ -297,6 +316,7 @@
       if (preset === "cas-1-top") active = state.cas === "1-top";
       else if (preset === "xinrui-1-top") active = state.xinrui === "1-top";
       else if (preset === "no-esci") active = state.index === "no-esci";
+      else if (preset === "ei") active = state.index === "ei";
       else if (preset === "hybrid") active = state.oa === "hybrid";
       else if (preset === "oa") active = state.oa === "oa";
       else if (preset === "nature") active = state.onlyNature;
@@ -519,7 +539,7 @@
       item.cas,
       item.xinrui,
       item.oaNote ? `${item.oa} (${item.oaNote})` : item.oa,
-      item.index,
+      getItemIndexes(item).join(" / "),
     ]);
     const csv = "\uFEFF" + [headers, ...rows].map((r) => r.map(csvEscape).join(",")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -587,6 +607,9 @@
         els.xinrui.value = state.xinrui;
       } else if (preset === "no-esci") {
         state.index = state.index === "no-esci" ? "all" : "no-esci";
+        els.index.value = state.index;
+      } else if (preset === "ei") {
+        state.index = state.index === "ei" ? "all" : "ei";
         els.index.value = state.index;
       } else if (preset === "hybrid") {
         state.oa = state.oa === "hybrid" ? "all" : "hybrid";
