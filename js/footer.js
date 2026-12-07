@@ -27,7 +27,7 @@
     return `
       <span class="footer-credit">&copy; Reserved by <i class="fa fa-heart footer-heart" aria-hidden="true"></i>&nbsp;renkaigis. <span data-footer-year>${yearRange}</span>.</span>
       <span class="footer-unit-logo" aria-label="OpenGMS, Nanjing Normal University, Geospatial Intelligence Lab, and Curtin University">
-        <a href="http://opengmsteam.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenGMS">
+        <a href="https://opengmsteam.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenGMS">
           <img class="footer-logo-opengms footer-logo-opengms-blue" src="${root}image/mine/OpenGMS-logo-blue.png" alt="" />
           <img class="footer-logo-opengms footer-logo-opengms-dark" src="${root}image/mine/OpenGMS-logo.png" alt="" />
         </a>

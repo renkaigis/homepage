@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 Not Found | Kai Ren</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description"
+    content="Page not found on Dr. Kai Ren's academic homepage. Explore Home, About, Publications, Projects, News, Journal Metrics, and CV." />
+  <link rel="icon" href="/image/mine/favicon.ico" type="image/x-icon" />
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch { }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css?v=notfound-20261207" />
+  <script defer src="/js/main.js?v=footer-2025-now"></script>
+  <script defer src="/js/footer.js?v=20261206"></script>
+  <style>
+    .nf-page {
+      padding-block: clamp(2rem, 5vw, 3.6rem) clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .nf-hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.5rem 2.5rem;
+      padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem);
+      border: 1px solid rgba(49, 92, 82, 0.16);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(49, 92, 82, 0.095), transparent 44%),
+        radial-gradient(circle at 8% 96%, rgba(154, 91, 63, 0.07), transparent 42%),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .nf-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(49, 92, 82, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(49, 92, 82, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 82% 32%, rgba(0, 0, 0, 0.65), transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 82% 32%, rgba(0, 0, 0, 0.65), transparent 72%);
+    }
+
+    .nf-hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nf-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 0.6rem;
+      padding: 0.22rem 0.68rem;
+      border: 1px solid rgba(154, 91, 63, 0.28);
+      border-radius: 999px;
+      background: rgba(154, 91, 63, 0.08);
+      color: var(--accent-warm);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .nf-hero-copy h1 {
+      margin: 0 0 0.6rem;
+      color: var(--ink);
+      font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.24;
+    }
+
+    .nf-desc {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--body);
+      font-size: 0.92rem;
+      line-height: 1.68;
+    }
+
+    .nf-desc-zh {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nf-path-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      margin-top: 1rem;
+      padding: 0.34rem 0.72rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .nf-path-pill[hidden],
+    .nf-btn[hidden] {
+      display: none;
+    }
+
+    .nf-path-pill code {
+      color: var(--accent-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+
+    .nf-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+
+    .nf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.56rem 1.05rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .nf-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+      background: var(--surface-muted);
+      transform: translateY(-1px);
+    }
+
+    .nf-btn-primary {
+      border-color: var(--accent-strong);
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+
+    .nf-btn-primary:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(31, 67, 60, 0.18);
+    }
+
+    .nf-code-art {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      padding: 0.5rem 0.6rem;
+      user-select: none;
+    }
+
+    .nf-code-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(4.2rem, 8.5vw, 6.4rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      background: linear-gradient(145deg, var(--accent-strong) 0%, var(--accent) 55%, var(--accent-warm) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nf-code-coord {
+      margin-top: 0.45rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .nf-section {
+      margin-top: clamp(2rem, 4vw, 2.8rem);
+    }
+
+    .nf-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+      flex-wrap: wrap;
+    }
+
+    .nf-section-head h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+      font-size: 1.18rem;
+    }
+
+    .nf-section-head span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .nf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .nf-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1.05rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition:
+        border-color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .nf-card:hover {
+      border-color: rgba(49, 92, 82, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(29, 37, 40, 0.075);
+    }
+
+    .nf-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .nf-card-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(49, 92, 82, 0.1);
+      color: var(--accent-strong);
+      font-size: 0.9rem;
+    }
+
+    .nf-card-warm .nf-card-icon {
+      background: rgba(154, 91, 63, 0.12);
+      color: var(--accent-warm);
+    }
+
+    .nf-card-arrow {
+      color: var(--muted);
+      font-size: 0.78rem;
+      transition: color 160ms ease, transform 160ms ease;
+    }
+
+    .nf-card:hover .nf-card-arrow {
+      color: var(--accent-strong);
+      transform: translateX(3px);
+    }
+
+    .nf-card-warm:hover .nf-card-arrow {
+      color: var(--accent-warm);
+    }
+
+    .nf-card strong {
+      margin-top: 0.2rem;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .nf-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    :root[data-theme="dark"] .nf-hero {
+      border-color: rgba(131, 183, 168, 0.22);
+      background:
+        radial-gradient(circle at 92% 18%, rgba(131, 183, 168, 0.14), transparent 46%),
+        radial-gradient(circle at 8% 96%, rgba(214, 163, 109, 0.09), transparent 44%),
+        rgba(255, 255, 255, 0.03);
+    }
+
+    :root[data-theme="dark"] .nf-hero::after {
+      background-image:
+        linear-gradient(to right, rgba(131, 183, 168, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(131, 183, 168, 0.07) 1px, transparent 1px);
+    }
+
+    :root[data-theme="dark"] .nf-eyebrow {
+      border-color: rgba(214, 163, 109, 0.34);
+      background: rgba(214, 163, 109, 0.12);
+    }
+
+    :root[data-theme="dark"] .nf-path-pill {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    :root[data-theme="dark"] .nf-btn-primary {
+      border-color: var(--accent-strong);
+      background: var(--accent-strong);
+      color: #111614;
+    }
+
+    :root[data-theme="dark"] .nf-btn-primary:hover {
+      background: #9bc9bc;
+      border-color: #9bc9bc;
+      color: #111614;
+    }
+
+    :root[data-theme="dark"] .nf-card {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    :root[data-theme="dark"] .nf-card:hover {
+      border-color: rgba(131, 183, 168, 0.42);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    :root[data-theme="dark"] .nf-card-icon {
+      background: rgba(131, 183, 168, 0.15);
+      color: #9ed4c4;
+    }
+
+    :root[data-theme="dark"] .nf-card-warm .nf-card-icon {
+      background: rgba(214, 163, 109, 0.16);
+      color: var(--accent-warm);
+    }
+
+    @media (max-width: 900px) {
+      .nf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nf-hero {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .nf-code-art {
+        order: -1;
+        justify-items: start;
+        padding: 0;
+      }
+
+      .nf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Homepage"><img class="brand-logo brand-logo-day"
+          src="/image/mine/logo_day.png" alt="" /><img class="brand-logo brand-logo-night"
+          src="/image/mine/logo_night.png" alt="" /><span class="brand-name">Kai Ren</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        Menu
+      </button>
+      <div class="nav-links" id="site-menu">
+        <a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="/about/"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About</span></a>
+        <a href="/publications/"><i class="fa-solid fa-book-open"
+            aria-hidden="true"></i><span>Publications</span></a>
+        <a href="/projects/"><i class="fa-solid fa-diagram-project"
+            aria-hidden="true"></i><span>Projects</span></a>
+        <a href="/news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
+          title="Toggle dark mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="nf-page shell">
+    <section class="nf-hero" aria-labelledby="nf-title">
+      <div class="nf-hero-copy">
+        <p class="nf-eyebrow">
+          <i class="fa-solid fa-compass" aria-hidden="true"></i>
+          <span>404 · Page Not Found</span>
+        </p>
+        <h1 id="nf-title">We couldn’t find that page</h1>
+        <p class="nf-desc">
+          The address you visited doesn’t exist on this site—it may have been moved, renamed, or mistyped. You can head
+          back to the homepage or jump directly to any of the main sections below.
+        </p>
+        <p class="nf-desc-zh" lang="zh-Hans">
+          抱歉，您访问的页面不存在或已迁移。请返回主页，或从下方快捷入口继续浏览。
+        </p>
+        <div class="nf-path-pill" id="nf-path-pill" hidden>
+          <i class="fa-solid fa-link-slash" aria-hidden="true"></i>
+          <code id="nf-path-code"></code>
+        </div>
+        <div class="nf-actions">
+          <a class="nf-btn nf-btn-primary" href="/">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Back to Home</span>
+          </a>
+          <a class="nf-btn" href="/zh/" lang="zh-Hans">
+            <i class="fa-solid fa-language" aria-hidden="true"></i>
+            <span>中文主页</span>
+          </a>
+          <button class="nf-btn" type="button" id="nf-go-back" hidden>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Previous Page</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nf-code-art" aria-hidden="true">
+        <span class="nf-code-num">404</span>
+        <span class="nf-code-coord">NOT FOUND · OFF THE MAP</span>
+      </div>
+    </section>
+
+    <section class="nf-section" aria-labelledby="nf-recommend-title">
+      <div class="nf-section-head">
+        <h2 id="nf-recommend-title">Explore Main Pages</h2>
+        <span lang="zh-Hans">推荐访问的主要页面</span>
+      </div>
+
+      <div class="nf-grid">
+        <a class="nf-card" href="/about/">
+          <div class="nf-card-top">
+            <span class="nf-card-icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+            <i class="fa-solid fa-arrow-right nf-card-arrow" aria-hidden="true"></i>
+          </div>
+          <strong>About</strong>
+          <p>Biography, academic appointments, education, awards, and selected group photos.</p>
+        </a>
+
+        <a class="nf-card" href="/publications/">
+          <div class="nf-card-top">
+            <span class="nf-card-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+            <i class="fa-solid fa-arrow-right nf-card-arrow" aria-hidden="true"></i>
+          </div>
+          <strong>Publications</strong>
+          <p>Peer-reviewed journal articles in IJGIS, GRS &amp; more, conference papers, and software copyrights.</p>
+        </a>
+
+        <a class="nf-card" href="/projects/">
+          <div class="nf-card-top">
+            <span class="nf-card-icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span>
+            <i class="fa-solid fa-arrow-right nf-card-arrow" aria-hidden="true"></i>
+          </div>
+          <strong>Projects</strong>
+          <p>Research grants and applied GIS systems in spatial prediction, agriculture, and climate resilience.</p>
+        </a>
+
+        <a class="nf-card" href="/news/">
+          <div class="nf-card-top">
+            <span class="nf-card-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span>
+            <i class="fa-solid fa-arrow-right nf-card-arrow" aria-hidden="true"></i>
+          </div>
+          <strong>News &amp; Notes</strong>
+          <p>Annual publication summaries, international conference diaries, R tutorials, and research notes.</p>
+        </a>
+
+        <a class="nf-card" href="/tools/journal-metrics/">
+          <div class="nf-card-top">
+            <span class="nf-card-icon" aria-hidden="true"><i class="fa-solid fa-table-list"></i></span>
+            <i class="fa-solid fa-arrow-right nf-card-arrow" aria-hidden="true"></i>
+          </div>
+          <strong>Journal Metrics</strong>
+          <p>Interactive lookup and multi-column filter for 73 GIS, remote sensing, environmental &amp; agricultural journals.</p>
+        </a>
+
+        <a class="nf-card nf-card-warm" href="/cv/">
+          <div class="nf-card-top">
+            <span class="nf-card-icon" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span>
+            <i class="fa-solid fa-arrow-right nf-card-arrow" aria-hidden="true"></i>
+          </div>
+          <strong>Curriculum Vitae (CV)</strong>
+          <p>Interactive bilingual Curriculum Vitae viewer &amp; PDF download in English and Chinese.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script>
+    (() => {
+      const pathPill = document.getElementById("nf-path-pill");
+      const pathCode = document.getElementById("nf-path-code");
+      const currentPath = window.location.pathname + window.location.search;
+      if (pathPill && pathCode && currentPath && currentPath !== "/404.html" && currentPath !== "/404") {
+        pathCode.textContent = currentPath;
+        pathPill.hidden = false;
+      }
+
+      const backBtn = document.getElementById("nf-go-back");
+      if (backBtn && window.history.length > 1) {
+        backBtn.hidden = false;
+        backBtn.addEventListener("click", () => window.history.back());
+      }
+    })();
+  </script>
+</body>
+
+</html>
