@@ -300,9 +300,11 @@ const projectDetailsZh = {
   }
 };
 
-const mainScript = document.currentScript || document.querySelector('script[src$="js/main.js"]');
-const siteBasePath = (mainScript?.getAttribute("src") || "js/main.js").replace(
-  /js\/main\.js(?:[?#].*)?$/,
+const mainScript =
+  document.currentScript ||
+  document.querySelector('script[src*="assets/js/main.js"], script[src*="js/main.js"]');
+const siteBasePath = (mainScript?.getAttribute("src") || "assets/js/main.js").replace(
+  /(?:assets\/)?js\/main\.js(?:[?#].*)?$/,
   ""
 );
 

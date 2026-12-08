@@ -1,6 +1,11 @@
 /* Single-source dataset for Geography, Remote Sensing, Environmental & Agricultural Science Journal Metrics.
  * Maintained for /tools/journal-metrics/.
- * To add or update a journal, edit this list; sorting, numbering, and summary stats update automatically.
+ * To add or update a journal, edit this list; sorting, numbering, detail cards, and summary stats update automatically.
+ *
+ * Future multi-year fields (optional per journal; automatically shown inside the click-to-open detail card):
+ *   "ifHistory":     { "2026": 18.2, "2025": 17.1, "2024": 16.4 }
+ *   "casHistory":    { "2026": "1 区 Top", "2025": "1 区 Top" }
+ *   "xinruiHistory": { "2027": "1 区 Top", "2026": "1 区 Top" }
  */
 window.JOURNAL_METRICS_META = {
   updatedAt: "2026-12-07",

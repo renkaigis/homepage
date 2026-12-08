@@ -22,6 +22,8 @@
     kpiOa: document.getElementById("kpi-oa"),
     updatedLabel: document.getElementById("jm-updated-label"),
     jumpNature: document.getElementById("jm-jump-nature"),
+    popover: document.getElementById("jm-popover"),
+    popoverBackdrop: document.getElementById("jm-popover-backdrop"),
     presetButtons: Array.from(document.querySelectorAll("[data-preset]")),
     sortButtons: Array.from(document.querySelectorAll(".jm-sort-btn")),
   };
@@ -44,6 +46,10 @@
   };
 
   let currentFiltered = data.slice();
+  const dataById = new Map(data.map((item) => [String(item.id), item]));
+  let activeJournalId = null;
+  let activeTriggerEl = null;
+  let repositionRaf = 0;
 
   function escapeHtml(str) {
     return String(str)
@@ -225,6 +231,42 @@
     return `<span class="jm-index-group">${badges.join("")}</span>`;
   }
 
+  function getIfHistory(item) {
+    const map = new Map();
+    const curYear = String(meta.ifCurrentYear || "2025");
+    const prevYear = String(meta.ifPreviousYear || "2024");
+    if (item.ifHistory && typeof item.ifHistory === "object") {
+      Object.entries(item.ifHistory).forEach(([yr, val]) => {
+        map.set(String(yr), typeof val === "number" && !Number.isNaN(val) ? val : null);
+      });
+    }
+    if (!map.has(curYear) && "if25" in item) {
+      map.set(curYear, typeof item.if25 === "number" && !Number.isNaN(item.if25) ? item.if25 : null);
+    }
+    if (!map.has(prevYear) && "if24" in item) {
+      map.set(prevYear, typeof item.if24 === "number" && !Number.isNaN(item.if24) ? item.if24 : null);
+    }
+    return Array.from(map.entries())
+      .map(([year, value]) => ({ year, value }))
+      .sort((a, b) => Number(b.year) - Number(a.year));
+  }
+
+  function getRankingHistory(item, historyKey, fallbackYear, fallbackValue) {
+    const map = new Map();
+    if (item[historyKey] && typeof item[historyKey] === "object") {
+      Object.entries(item[historyKey]).forEach(([yr, val]) => {
+        map.set(String(yr), (val || "").trim());
+      });
+    }
+    const yr = String(fallbackYear);
+    if (!map.has(yr)) {
+      map.set(yr, (fallbackValue || "").trim());
+    }
+    return Array.from(map.entries())
+      .map(([year, value]) => ({ year, value }))
+      .sort((a, b) => Number(b.year) - Number(a.year));
+  }
+
   function renderRow(item, rowNumber, isAlt, showNatureTag) {
     const delta = getDelta(item);
     const deltaHtml = delta
@@ -233,19 +275,22 @@
     const natureTag = showNatureTag && item.group === "nature"
       ? '<span class="jm-nature-tag" lang="en">Nature</span>'
       : "";
+    const isSelected = activeJournalId === String(item.id);
 
     return `
-      <tr class="jm-data-row${isAlt ? " is-alt-row" : ""}">
+      <tr class="jm-data-row${isAlt ? " is-alt-row" : ""}${isSelected ? " is-selected-row" : ""}" data-row-id="${item.id}">
         <td class="jm-col-num">${rowNumber}</td>
         <th scope="row" lang="en">
           <span class="jm-journal-title-wrap">
-            <span>${escapeHtml(item.name)}</span>
+            <button type="button" class="jm-journal-trigger" data-journal-id="${item.id}" aria-haspopup="dialog" aria-expanded="${isSelected ? "true" : "false"}" title="点击查看 ${escapeHtml(item.name)} 历年指标卡片">
+              <span class="jm-journal-name">${escapeHtml(item.name)}</span>
+              <i class="fa-solid fa-chart-simple jm-journal-cue" aria-hidden="true"></i>
+            </button>
             ${natureTag}
           </span>
         </th>
         <td class="jm-col-subject">${escapeHtml(item.subject)}</td>
         <td class="jm-if-current"><span class="jm-if-main">${formatIf(item.if25)}</span>${deltaHtml}</td>
-        <td class="jm-if-previous">${formatIf(item.if24)}</td>
         <td class="jm-tier-cell">${renderTierCell(item.cas)}</td>
         <td class="jm-tier-cell">${renderTierCell(item.xinrui)}</td>
         <td class="jm-oa-cell">${renderOaCell(item)}</td>
@@ -432,9 +477,10 @@
     }
 
     if (!filtered.length) {
+      closePopover();
       els.tbody.innerHTML = `
         <tr>
-          <td colspan="9" class="jm-empty-cell">
+          <td colspan="8" class="jm-empty-cell">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <p>没有符合当前组合条件的期刊，请尝试放宽筛选或清空关键词。</p>
             <button type="button" class="jm-btn" id="jm-empty-reset">
@@ -467,7 +513,7 @@
       if (natureRows.length) {
         rowsHtml.push(`
           <tr class="jm-group-row" id="nature-journals">
-            <td colspan="9">
+            <td colspan="8">
               <div class="jm-group-heading">
                 <span><i class="fa-solid fa-star" aria-hidden="true"></i> Nature 子刊（单独按 2025 IF 降序排列）</span>
                 <small>共 ${natureRows.length} 本</small>
@@ -494,6 +540,16 @@
     }
 
     els.tbody.innerHTML = rowsHtml.join("");
+
+    if (activeJournalId) {
+      const stillVisible = els.tbody.querySelector(`.jm-journal-trigger[data-journal-id="${activeJournalId}"]`);
+      if (stillVisible) {
+        activeTriggerEl = stillVisible;
+        positionPopover();
+      } else {
+        closePopover();
+      }
+    }
   }
 
   function resetAll() {
@@ -666,6 +722,259 @@
     }
     render();
   });
+
+  function renderPopoverContent(item) {
+    const ifHistory = getIfHistory(item);
+    const casHistory = getRankingHistory(item, "casHistory", meta.casYear || "2025", item.cas);
+    const xinruiHistory = getRankingHistory(item, "xinruiHistory", meta.xinruiYear || "2026", item.xinrui);
+    const delta = getDelta(item);
+    const latestIf = ifHistory[0] || { year: meta.ifCurrentYear || "2025", value: item.if25 };
+    const numericIfs = ifHistory.map((d) => d.value).filter((v) => typeof v === "number" && v > 0);
+    const maxIf = numericIfs.length ? Math.max(...numericIfs) : 1;
+
+    const deltaHtml = delta
+      ? `<span class="jm-if-delta is-${delta.type}">${escapeHtml(delta.text)}</span>`
+      : "";
+    const aliasesHtml = Array.isArray(item.aliases) && item.aliases.length
+      ? item.aliases.map((a) => `<span class="jm-pop-alias" lang="en">${escapeHtml(a)}</span>`).join("")
+      : "";
+    const natureHtml = item.group === "nature"
+      ? '<span class="jm-nature-tag" lang="en">Nature 子刊</span>'
+      : "";
+
+    const ifBarsHtml = ifHistory
+      .map((entry, idx) => {
+        const hasNum = typeof entry.value === "number";
+        const pct = hasNum ? Math.max(12, Math.round((entry.value / maxIf) * 100)) : 0;
+        return `
+          <div class="jm-pop-if-row${idx === 0 ? " is-latest" : ""}">
+            <span class="jm-pop-year">${escapeHtml(entry.year)}</span>
+            <span class="jm-pop-bar-track" aria-hidden="true">
+              ${hasNum ? `<span class="jm-pop-bar-fill" style="width:${pct}%"></span>` : '<span class="jm-pop-bar-empty"></span>'}
+            </span>
+            <strong class="jm-pop-if-val">${formatIf(entry.value)}</strong>
+          </div>
+        `;
+      })
+      .join("");
+
+    const renderRankList = (list) =>
+      list
+        .map(
+          (entry, idx) => `
+          <div class="jm-pop-rank-row${idx === 0 ? " is-latest" : ""}">
+            <span class="jm-pop-year">${escapeHtml(entry.year)}</span>
+            <span class="jm-pop-rank-val">${renderTierCell(entry.value)}</span>
+          </div>
+        `
+        )
+        .join("");
+
+    const oaHtml = renderOaCell(item) || '<span class="tier-none">未标注</span>';
+    const indexHtml = renderIndexCell(item) || '<span class="tier-none">暂无</span>';
+
+    return `
+      <div class="jm-pop-head">
+        <div class="jm-pop-kicker-row">
+          <span class="jm-pop-subject">${escapeHtml(item.subject)}</span>
+          ${natureHtml}
+          ${aliasesHtml}
+        </div>
+        <button type="button" class="jm-pop-close" id="jm-popover-close" aria-label="关闭期刊详情卡片">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <h3 class="jm-pop-title" id="jm-popover-title" lang="en">${escapeHtml(item.name)}</h3>
+
+      <div class="jm-pop-section">
+        <div class="jm-pop-sec-head">
+          <span>影响因子 · Impact Factor</span>
+          <small>${ifHistory.length} 年记录</small>
+        </div>
+        <div class="jm-pop-if-grid">
+          <div class="jm-pop-if-hero">
+            <span class="jm-pop-if-hero-label">${escapeHtml(latestIf.year)} IF</span>
+            <div class="jm-pop-if-hero-val">
+              <strong>${formatIf(latestIf.value)}</strong>
+              ${deltaHtml}
+            </div>
+          </div>
+          <div class="jm-pop-if-bars" aria-label="历年影响因子">
+            ${ifBarsHtml}
+          </div>
+        </div>
+      </div>
+
+      <div class="jm-pop-section">
+        <div class="jm-pop-sec-head">
+          <span>期刊分区 · Rankings</span>
+          <small>历年记录</small>
+        </div>
+        <div class="jm-pop-rank-grid">
+          <div class="jm-pop-rank-box">
+            <span class="jm-pop-rank-label">中科院分区</span>
+            <div class="jm-pop-rank-list">${renderRankList(casHistory)}</div>
+          </div>
+          <div class="jm-pop-rank-box">
+            <span class="jm-pop-rank-label">新锐分区</span>
+            <div class="jm-pop-rank-list">${renderRankList(xinruiHistory)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jm-pop-footer">
+        <div class="jm-pop-meta-item">
+          <span class="jm-pop-meta-label">OA 模式</span>
+          <div class="jm-pop-meta-val">${oaHtml}</div>
+        </div>
+        <div class="jm-pop-meta-item">
+          <span class="jm-pop-meta-label">数据库收录</span>
+          <div class="jm-pop-meta-val">${indexHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function clearRowSelection() {
+    els.tbody.querySelectorAll("tr.is-selected-row").forEach((tr) => tr.classList.remove("is-selected-row"));
+    els.tbody.querySelectorAll('.jm-journal-trigger[aria-expanded="true"]').forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function closePopover(restoreFocus) {
+    if (!els.popover || els.popover.hidden) return;
+    const prevTrigger = activeTriggerEl;
+    activeJournalId = null;
+    activeTriggerEl = null;
+    els.popover.hidden = true;
+    els.popover.classList.remove("is-visible");
+    if (els.popoverBackdrop) els.popoverBackdrop.hidden = true;
+    clearRowSelection();
+    if (restoreFocus && prevTrigger && document.contains(prevTrigger)) {
+      prevTrigger.focus({ preventScroll: true });
+    }
+  }
+
+  function positionPopover() {
+    if (!els.popover || els.popover.hidden || !activeTriggerEl) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isMobileSheet = vw <= 640;
+
+    if (isMobileSheet) {
+      els.popover.dataset.placement = "sheet";
+      els.popover.style.left = "";
+      els.popover.style.top = "";
+      els.popover.style.removeProperty("--caret-x");
+      if (els.popoverBackdrop) els.popoverBackdrop.hidden = false;
+      return;
+    }
+
+    if (els.popoverBackdrop) els.popoverBackdrop.hidden = true;
+    const rect = activeTriggerEl.getBoundingClientRect();
+    if (rect.bottom < 68 || rect.top > vh) {
+      closePopover(false);
+      return;
+    }
+
+    const popW = els.popover.offsetWidth || 400;
+    const popH = els.popover.offsetHeight || 320;
+    const margin = 14;
+    const topSafe = 78;
+
+    let left = Math.max(margin, Math.min(rect.left, vw - popW - margin));
+    const spaceBelow = vh - rect.bottom - margin;
+    const spaceAbove = rect.top - topSafe;
+
+    let placement = "bottom";
+    let top = rect.bottom + 10;
+    if (spaceBelow < popH + 12 && spaceAbove > spaceBelow) {
+      placement = "top";
+      top = Math.max(topSafe, rect.top - popH - 10);
+    } else if (top + popH > vh - margin) {
+      top = Math.max(topSafe, vh - popH - margin);
+    }
+
+    const anchorCenter = rect.left + Math.min(rect.width * 0.35, 110);
+    const caretX = Math.max(24, Math.min(anchorCenter - left, popW - 24));
+
+    els.popover.dataset.placement = placement;
+    els.popover.style.left = `${Math.round(left)}px`;
+    els.popover.style.top = `${Math.round(top)}px`;
+    els.popover.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+  }
+
+  function openPopover(journalId, triggerEl) {
+    if (!els.popover) return;
+    const idStr = String(journalId);
+    if (activeJournalId === idStr && !els.popover.hidden) {
+      closePopover(false);
+      return;
+    }
+    const item = dataById.get(idStr);
+    if (!item) return;
+
+    clearRowSelection();
+    activeJournalId = idStr;
+    activeTriggerEl = triggerEl;
+
+    const row = triggerEl.closest("tr");
+    if (row) row.classList.add("is-selected-row");
+    triggerEl.setAttribute("aria-expanded", "true");
+
+    els.popover.innerHTML = renderPopoverContent(item);
+    els.popover.hidden = false;
+    positionPopover();
+    requestAnimationFrame(() => {
+      if (els.popover && !els.popover.hidden) {
+        els.popover.classList.add("is-visible");
+      }
+    });
+
+    const closeBtn = document.getElementById("jm-popover-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => closePopover(true));
+    }
+  }
+
+  function scheduleReposition() {
+    if (!activeJournalId || repositionRaf) return;
+    repositionRaf = requestAnimationFrame(() => {
+      repositionRaf = 0;
+      positionPopover();
+    });
+  }
+
+  els.tbody.addEventListener("click", (event) => {
+    const trigger = event.target.closest(".jm-journal-trigger");
+    if (!trigger) return;
+    openPopover(trigger.dataset.journalId, trigger);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!activeJournalId || !els.popover || els.popover.hidden) return;
+    if (els.popover.contains(event.target)) return;
+    if (event.target.closest(".jm-journal-trigger")) return;
+    closePopover(false);
+  });
+
+  if (els.popoverBackdrop) {
+    els.popoverBackdrop.addEventListener("click", () => closePopover(true));
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeJournalId) {
+      closePopover(true);
+    }
+  });
+
+  window.addEventListener("scroll", scheduleReposition, { passive: true });
+  window.addEventListener("resize", scheduleReposition, { passive: true });
+  const scrollWrap = document.querySelector(".jm-table-scroll");
+  if (scrollWrap) {
+    scrollWrap.addEventListener("scroll", scheduleReposition, { passive: true });
+  }
 
   populateSubjects();
   render();

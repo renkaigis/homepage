@@ -5,13 +5,15 @@
   const START_YEAR = 2025;
 
   function detectRootPrefix() {
-    const scripts = Array.from(document.querySelectorAll('script[src*="js/footer.js"]'));
+    const scripts = Array.from(
+      document.querySelectorAll('script[src*="assets/js/footer.js"], script[src*="js/footer.js"]')
+    );
     const script = document.currentScript || scripts[scripts.length - 1];
     if (script) {
       const rawSrc = script.getAttribute("src") || "";
-      const idx = rawSrc.indexOf("js/footer.js");
-      if (idx >= 0) {
-        return rawSrc.slice(0, idx);
+      const match = rawSrc.match(/(?:assets\/)?js\/footer\.js/);
+      if (match) {
+        return rawSrc.slice(0, match.index);
       }
     }
     return "";

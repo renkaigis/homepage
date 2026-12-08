@@ -11,12 +11,12 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../css/styles.css?v=tool-jm-20261206" />
-  <link rel="stylesheet" href="journal-metrics.css?v=tool-jm-20261207" />
-  <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/footer.js?v=20261206"></script>
-  <script defer src="journals-data.js?v=tool-jm-20261207"></script>
-  <script defer src="journal-metrics.js?v=tool-jm-20261207"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=tool-jm-20261206" />
+  <link rel="stylesheet" href="journal-metrics.css?v=tool-jm-20261208b" />
+  <script defer src="../../assets/js/main.js"></script>
+  <script defer src="../../assets/js/footer.js?v=20261206"></script>
+  <script defer src="journals-data.js?v=tool-jm-20261208b"></script>
+  <script defer src="journal-metrics.js?v=tool-jm-20261208b"></script>
 </head>
 
 <body>
@@ -71,7 +71,7 @@
         </p>
         <h1 id="jm-title">地理、遥感、环境与农林科学期刊指标检索</h1>
         <p>
-          汇总核心期刊与 Nature 子刊的 2025/2024 IF、中科院分区、新锐分区、OA 模式与收录库，支持全称或缩写（如 IJGIS、RSE、TGRS）即时筛选与导出。
+          汇总核心期刊与 Nature 子刊的影响因子、中科院分区、新锐分区、OA 模式与收录库，支持全称或缩写（如 IJGIS、RSE、TGRS）即时筛选与导出；点击任意期刊名称可展开历年指标卡片。
         </p>
       </div>
       <div class="jm-kpi-grid" aria-label="期刊统计摘要">
@@ -193,7 +193,6 @@
           <select id="filter-sort">
             <option value="if25-desc">2025 IF 降序</option>
             <option value="if25-asc">2025 IF 升序</option>
-            <option value="if24-desc">2024 IF 降序</option>
             <option value="delta-desc">IF 涨幅降序</option>
             <option value="name-asc">期刊名称 A–Z</option>
             <option value="name-desc">期刊名称 Z–A</option>
@@ -238,12 +237,6 @@
                   <i class="jm-sort-icon fa-solid fa-sort-down" aria-hidden="true"></i>
                 </button>
               </th>
-              <th scope="col" class="col-if">
-                <button type="button" class="jm-sort-btn" data-sort-col="if24">
-                  <span>2024 IF</span>
-                  <i class="jm-sort-icon fa-solid fa-sort" aria-hidden="true"></i>
-                </button>
-              </th>
               <th scope="col">2025 中科院</th>
               <th scope="col">2026 新锐</th>
               <th scope="col">OA 模式</th>
@@ -255,6 +248,9 @@
       </div>
     </section>
   </main>
+
+  <div id="jm-popover-backdrop" class="jm-popover-backdrop" hidden></div>
+  <aside id="jm-popover" class="jm-popover" role="dialog" aria-modal="false" aria-labelledby="jm-popover-title" hidden></aside>
 
   <footer class="site-footer" data-site-footer></footer>
 </body>
