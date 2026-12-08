@@ -1305,5 +1305,56 @@ window.JOURNAL_METRICS_DATA = [
       "SCIE",
       "SSCI"
     ]
+  },
+  {
+    "id": 80,
+    "group": "main",
+    "name": "GeoInformatica",
+    "subject": "计算机",
+    "if25": 2.5,
+    "if24": 2.6,
+    "cas": "3 区",
+    "xinrui": "3 区",
+    "oa": "Hybrid",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ]
+  },
+  {
+    "id": 81,
+    "group": "main",
+    "name": "Cartography and Geographic Information Science",
+    "subject": "地球科学",
+    "if25": 2.7,
+    "if24": 2.4,
+    "cas": "2 区",
+    "xinrui": "3 区",
+    "oa": "Hybrid",
+    "indexes": [
+      "SSCI",
+      "EI"
+    ],
+    "aliases": [
+      "CaGIS"
+    ]
+  },
+  {
+    "id": 82,
+    "group": "main",
+    "name": "Computers & Geosciences",
+    "subject": "地球科学",
+    "if25": 4.1,
+    "if24": 4.4,
+    "cas": "2 区",
+    "xinrui": "2 区",
+    "oa": "Hybrid",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "CAGEO"
+    ]
   }
 ];
