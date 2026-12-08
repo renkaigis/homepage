@@ -1196,12 +1196,14 @@
   }
 
   .jm-table-scroll {
-    overflow: auto;
-    max-height: calc(100vh - 96px);
+    overflow-x: auto;
+    overflow-y: visible;
+    max-height: none;
+    overscroll-behavior-x: contain;
   }
 
   .jm-table thead th {
-    top: 0;
+    position: static;
   }
 
   .jm-table thead th:first-child,
@@ -1218,8 +1220,8 @@
 
 @media (max-width: 760px) {
   .jm-page {
-    padding-top: 1rem;
-    padding-bottom: 3.2rem;
+    padding-top: 0.9rem;
+    padding-bottom: 3rem;
   }
 
   .jm-migration-banner {
@@ -1227,8 +1229,32 @@
     align-items: flex-start;
   }
 
+  .jm-hero {
+    padding: 1.05rem 1.1rem;
+    gap: 0.85rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .jm-hero-copy h1 {
+    font-size: 1.32rem;
+  }
+
+  .jm-hero-copy p {
+    font-size: 0.81rem;
+    line-height: 1.55;
+  }
+
   .jm-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .jm-kpi-card {
+    padding: 0.55rem 0.7rem;
+  }
+
+  .jm-kpi-value {
+    font-size: 1.14rem;
   }
 
   .jm-filter-grid {
@@ -1236,12 +1262,27 @@
   }
 
   .jm-workbench {
-    padding: 0.9rem;
+    padding: 0.85rem 0.9rem;
+    margin-bottom: 0.9rem;
   }
 
   .jm-action-group {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .jm-table {
+    min-width: 45rem;
+    font-size: 0.81rem;
+  }
+
+  .jm-table :is(th, td) {
+    padding: 0.52rem 0.54rem;
+  }
+
+  .jm-table tbody th[scope="row"] {
+    min-width: 195px;
+    font-size: 0.88rem;
   }
 
   .jm-scroll-hint {
