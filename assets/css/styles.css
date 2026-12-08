@@ -3312,6 +3312,12 @@ h3 {
 .compact-news-link em {
   color: var(--ink);
   font-style: italic;
+  font-weight: 500;
+}
+
+.compact-news-hl {
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .compact-news-link:hover {
@@ -3328,6 +3334,81 @@ h3 {
 :root[data-theme="dark"] .compact-news-link:hover {
   color: #a8dccb;
   text-decoration-color: rgba(168, 220, 203, 0.4);
+}
+
+.compact-roles {
+  display: grid;
+  margin: 0.48rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compact-roles li {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.42rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.compact-roles li:first-child {
+  padding-top: 0.08rem;
+  border-top: 0;
+}
+
+.compact-roles li:last-child {
+  padding-bottom: 0;
+}
+
+.compact-role-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 650;
+  line-height: 1.32;
+}
+
+.compact-roles li.is-current .compact-role-title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(49, 92, 82, 0.14);
+}
+
+.compact-role-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.compact-role-org {
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.38;
+}
+
+.compact-role-time {
+  color: var(--accent-warm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .compact-role-time {
+  color: #e6ba89;
+}
+
+:root[data-theme="dark"] .compact-roles li.is-current .compact-role-title::before {
+  background: #83b7a8;
+  box-shadow: 0 0 0 3px rgba(131, 183, 168, 0.18);
 }
 
 .compact-section {
