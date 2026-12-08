@@ -770,8 +770,16 @@
         )
         .join("");
 
+    const showOaInCard = item.group !== "nature";
     const oaHtml = renderOaCell(item) || '<span class="tier-none">未标注</span>';
     const indexHtml = renderIndexCell(item) || '<span class="tier-none">暂无</span>';
+    const oaFooterItemHtml = showOaInCard
+      ? `
+        <div class="jm-pop-meta-item">
+          <span class="jm-pop-meta-label">OA 模式</span>
+          <div class="jm-pop-meta-val">${oaHtml}</div>
+        </div>`
+      : "";
 
     return `
       <div class="jm-pop-head">
@@ -823,10 +831,7 @@
       </div>
 
       <div class="jm-pop-footer">
-        <div class="jm-pop-meta-item">
-          <span class="jm-pop-meta-label">OA 模式</span>
-          <div class="jm-pop-meta-val">${oaHtml}</div>
-        </div>
+        ${oaFooterItemHtml}
         <div class="jm-pop-meta-item">
           <span class="jm-pop-meta-label">数据库收录</span>
           <div class="jm-pop-meta-val">${indexHtml}</div>

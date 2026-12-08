@@ -1201,5 +1201,22 @@ window.JOURNAL_METRICS_DATA = [
       "NC",
       "Nat Commun"
     ]
+  },
+  {
+    "id": 74,
+    "group": "nature",
+    "name": "Nature Cities",
+    "subject": "环科与生态",
+    "if25": 15.3,
+    "if24": null,
+    "cas": "暂无",
+    "xinrui": "暂无",
+    "oa": "",
+    "indexes": [
+      "ESCI"
+    ],
+    "aliases": [
+      "Nat Cities"
+    ]
   }
 ];
