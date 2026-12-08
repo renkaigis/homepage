@@ -181,7 +181,7 @@ const projectDetails = {
       "A cotton production decision management system for plot management, field tasks, crop growth, pest and disease warning, and agronomic service support.",
     methods:
       "GIS platform design, user and plot management, decision-support workflow design, crop monitoring, and system validation.",
-    readMore: "details/projects/2020-xinjiang-cotton/"
+    readMore: "#"
   },
   "dianchi-cyanobacteria": {
     title: "Remote Sensing Monitoring and Early Warning System of Cyanobacteria Bloom in Dianchi Lake",

@@ -18,8 +18,8 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../css/styles.css?v=home-tool-20261206f" />
-  <script defer src="../js/main.js?v=footer-2025-now"></script>
+  <link rel="stylesheet" href="../css/styles.css?v=home-tool-20261208g" />
+  <script defer src="../js/main.js?v=projects-20261208"></script>
   <script defer src="../js/footer.js?v=20261206"></script>
 </head>
 
@@ -138,8 +138,14 @@
     <section class="home-overview shell" aria-label="主页概览">
       <div class="overview-stack">
         <article class="mini-panel interests-panel">
-          <p class="section-kicker">研究</p>
-          <h2>研究兴趣</h2>
+          <div class="mini-panel-head">
+            <h2 class="mini-panel-title">
+              <span class="mini-panel-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+              <span>研究兴趣</span>
+            </h2>
+            <span class="mini-panel-rule" aria-hidden="true"></span>
+            <span class="mini-panel-kicker">研究</span>
+          </div>
           <div class="tag-list">
             <span>地理空间分析</span>
             <span>地理空间智能</span>
@@ -153,7 +159,7 @@
         <div class="overview-quick-grid">
           <a class="mini-panel overview-tool-card" href="../tools/journal-metrics/" target="_blank" rel="noopener noreferrer"
             aria-label="在新标签页打开期刊指标检索工具">
-            <span class="overview-tool-icon" aria-hidden="true">
+            <span class="mini-panel-icon overview-tool-icon" aria-hidden="true">
               <i class="fa-solid fa-table-list"></i>
             </span>
             <span class="overview-tool-copy">
@@ -164,7 +170,7 @@
           </a>
           <a class="mini-panel overview-tool-card overview-cv-card" href="../cv/" target="_blank" rel="noopener noreferrer"
             aria-label="在新标签页打开 CV">
-            <span class="overview-tool-icon" aria-hidden="true">
+            <span class="mini-panel-icon is-warm overview-tool-icon" aria-hidden="true">
               <i class="fa-solid fa-user"></i>
             </span>
             <span class="overview-tool-copy">
@@ -176,8 +182,14 @@
         </div>
       </div>
       <article class="mini-panel">
-        <p class="section-kicker">动态</p>
-        <h2>近期更新</h2>
+        <div class="mini-panel-head">
+          <h2 class="mini-panel-title">
+            <span class="mini-panel-icon" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></span>
+            <span>近期更新</span>
+          </h2>
+          <span class="mini-panel-rule" aria-hidden="true"></span>
+          <a class="mini-panel-more" href="../news/">全部 <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <ol class="compact-news">
           <li><time datetime="2026-06">2026.06</time> <a class="compact-news-link"
               href="../news/posts/20260611-papers-2026/">两篇第一作者 GIS 理论与方法论文发表于 <em>IJGIS</em> 和
@@ -190,9 +202,15 @@
         </ol>
       </article>
       <article class="mini-panel">
-        <p class="section-kicker">简介</p>
-        <h2>当前职位</h2>
-        <p>南京师范大学博士后研究员、讲师； <br> 澳大利亚科廷大学 Research Associate (2023.03 - 2025.03)</p>
+        <div class="mini-panel-head">
+          <h2 class="mini-panel-title">
+            <span class="mini-panel-icon is-warm" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+            <span>任职经历</span>
+          </h2>
+          <span class="mini-panel-rule is-warm" aria-hidden="true"></span>
+          <span class="mini-panel-kicker">简介</span>
+        </div>
+        <p><strong>南京师范大学</strong> <strong>博士后研究员、讲师</strong>；<br><strong>澳大利亚科廷大学</strong> <strong>Research Associate</strong> (2023.03 - 2025.03)</p>
         <a class="read-more" href="../about/">了解更多</a>
       </article>
     </section>

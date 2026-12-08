@@ -9,11 +9,17 @@
     <script>
       (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {} })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&display=swap"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../css/styles.css?v=about-gallery-4col-20261206" />
+    <link rel="stylesheet" href="../css/styles.css?v=about-editorial-20261208o" />
     <script defer src="../js/main.js"></script>
     <script defer src="../js/footer.js?v=20261206"></script>
   </head>
@@ -41,27 +47,40 @@
       <section class="page-hero shell about-hero">
         <div class="about-hero-card">
           <section class="about-profile-summary" aria-label="Profile summary">
-            <p class="eyebrow">Profile</p>
+            <p class="about-kicker">Academic Profile</p>
             <div class="about-name-row">
-              <h2>Kai Ren</h2>
-              <span>Postdoctoral Researcher</span>
-              <span>Lecturer</span>
-              <a class="about-name-cv" href="../cv/" aria-label="Curriculum Vitae (English &amp; Chinese)"
-                title="Curriculum Vitae (EN / 中文)"><i class="fa-solid fa-user about-name-cv-lead"
-                  aria-hidden="true"></i>CV <i class="fa-solid fa-arrow-up-right-from-square about-name-cv-arrow"
-                  aria-hidden="true"></i></a>
+              <h1>Kai Ren</h1>
+              <p class="about-role-line">Postdoctoral Researcher <span>&middot;</span> Lecturer</p>
+              <a class="about-name-cv" href="../cv/" target="_blank" rel="noopener noreferrer"
+                aria-label="Curriculum Vitae (English &amp; Chinese)" title="Curriculum Vitae (EN / 中文)"><i
+                  class="fa-solid fa-user about-name-cv-lead" aria-hidden="true"></i>CV <i
+                  class="fa-solid fa-arrow-up-right-from-square about-name-cv-arrow" aria-hidden="true"></i></a>
             </div>
             <ul class="affiliation-list about-contact-affiliation" aria-label="Current affiliations">
               <li>State Key Laboratory of Climate System Prediction and Risk Management</li>
               <li>Key Laboratory of Virtual Geographic Environment, Ministry of Education of PRC</li>
               <li class="affiliation-institution">Nanjing Normal University</li>
             </ul>
-            <div class="about-profile-details">
-              <a href="mailto:kai@njnu.edu.cn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> kai@njnu.edu.cn</a>
-              <a href="mailto:renkaigis@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> renkaigis@gmail.com</a>
-              <span><i class="fa-solid fa-id-badge" aria-hidden="true"></i> Lecturer</span>
-              <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Nanjing, China</span>
-              <span><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Curtin University, 2023.03 - 2025.03</span>
+            <dl class="about-meta-grid" aria-label="Contact and academic details">
+              <div class="about-meta-item about-meta-emails">
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:kai@njnu.edu.cn">kai@njnu.edu.cn</a>
+                  <span class="about-meta-sep" aria-hidden="true">/</span>
+                  <a href="mailto:renkaigis@gmail.com">renkaigis@gmail.com</a>
+                </dd>
+              </div>
+              <div class="about-meta-item">
+                <dt>Location</dt>
+                <dd>Nanjing, China</dd>
+              </div>
+              <div class="about-meta-item">
+                <dt>Previous</dt>
+                <dd>Curtin University <em>(2023.03 – 2025.03)</em></dd>
+              </div>
+            </dl>
+            <div class="about-social-bar">
+              <span class="about-social-label">Profiles</span>
               <nav class="about-profile-links profile-links icon-links" aria-label="Academic profiles and social links">
                 <a href="https://scholar.google.ca/citations?hl=en&amp;user=0HgAH2IAAAAJ" target="_blank" rel="noreferrer"
                   aria-label="Google Scholar" title="Google Scholar">
@@ -107,13 +126,13 @@
         </div>
       </section>
 
-      <section class="section section-muted">
+      <section class="section section-muted about-bio-section">
         <div class="shell two-column">
-        <div>
-          <p class="section-kicker">Biography</p>
-          <h2 class="about-section-title">Academic Background</h2>
+        <div class="about-bio-head">
+          <p class="about-kicker">Biography</p>
+          <h2 class="about-editorial-title">Academic Background</h2>
         </div>
-        <div class="body-copy">
+        <div class="body-copy about-bio-copy">
           <p>
             I am a postdoctoral researcher at Nanjing Normal University. My work focuses on
             geospatial analysis, climate change and agriculture, spatial interpolation prediction of
@@ -129,10 +148,13 @@
         </div>
       </section>
 
-      <section class="section shell">
-        <div class="section-heading">
-          <p class="section-kicker">Academic Gallery</p>
-          <h2>Selected Group Photos with Leading Scholars</h2>
+      <section class="section shell about-gallery-section">
+        <div class="about-section-head">
+          <div>
+            <p class="about-kicker">Academic Gallery</p>
+            <h2 class="about-editorial-title">Selected Group Photos with Leading Scholars</h2>
+          </div>
+          <span class="about-section-note">10 Moments &middot; Click to preview</span>
         </div>
         <div class="gallery-masonry" aria-label="Group photos with academic leaders">
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_001.jpg" data-gallery-alt="With Academician Deren Li in 2024">
@@ -179,22 +201,33 @@
       </section>
 
       <section class="section shell cv-layout">
-        <aside class="cv-sidebar">
-          <p class="section-kicker">At a glance</p>
-          <h2 class="about-section-title">Research Profile</h2>
-          <p>
-            Geospatial analysis | Geospatial intelligence | Spatial prediction | GIS modeling |
-            Climate change | Agriculture | Green space
-          </p>
-          <a class="cv-sidebar-link" href="../cv/">
-            <span>View full CV</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <aside class="cv-sidebar" aria-label="Research profile">
+          <p class="about-kicker">At a Glance</p>
+          <h2 class="cv-sidebar-title">Research Profile</h2>
+          <div class="cv-focus-tags" aria-label="Research areas">
+            <span>Geospatial analysis</span>
+            <span>Geospatial intelligence</span>
+            <span>Spatial prediction</span>
+            <span>GIS modeling</span>
+            <span>Climate change</span>
+            <span>Agriculture</span>
+            <span>Green space</span>
+          </div>
+          <a class="cv-sidebar-link" href="../cv/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>View Full CV</span>
+            <i class="fa-solid fa-arrow-up-right-from-square cv-sidebar-link-arrow" aria-hidden="true"></i>
           </a>
         </aside>
 
         <div class="cv-content">
-          <section>
-            <h2 class="about-section-title">Appointments</h2>
+          <section id="cv-appointments">
+            <h2 class="about-section-title cv-decorated-title">
+              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+              <span class="cv-title-text">Appointments</span>
+              <span class="cv-title-rule" aria-hidden="true"></span>
+              <span class="cv-title-index" aria-hidden="true">01</span>
+            </h2>
             <article class="cv-item">
               <span class="timeline-date">2025 - Present</span>
               <h3>Postdoctoral Researcher and Lecturer, Nanjing Normal University</h3>
@@ -207,8 +240,13 @@
             </article>
           </section>
 
-          <section>
-            <h2 class="about-section-title">Education</h2>
+          <section id="cv-education">
+            <h2 class="about-section-title cv-decorated-title">
+              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+              <span class="cv-title-text">Education</span>
+              <span class="cv-title-rule" aria-hidden="true"></span>
+              <span class="cv-title-index" aria-hidden="true">02</span>
+            </h2>
             <article class="cv-item">
               <h3>Ph.D. Researcher, Northwest A&amp;F University</h3>
               <p>Land Resources and Spatial Information Technology; spatial prediction and climate change research.</p>
@@ -222,8 +260,13 @@
             </article>
           </section>
 
-          <section>
-            <h2 class="about-section-title">Selected Publications</h2>
+          <section id="cv-publications">
+            <h2 class="about-section-title cv-decorated-title">
+              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+              <span class="cv-title-text">Selected Publications</span>
+              <span class="cv-title-rule" aria-hidden="true"></span>
+              <span class="cv-title-index" aria-hidden="true">03</span>
+            </h2>
             <ol class="cv-publications">
               <li><strong>Ren, K.</strong>*, Song, Y.*, Yang, X., Wang, X., Chen, M.,
                 &amp; Yu, Q., 2026. Spatial outliers as a pattern determinant for explaining heterogeneity.
@@ -252,27 +295,224 @@
             </ol>
           </section>
 
-          <section>
-            <h2 class="about-section-title">Skills</h2>
-            <p>
-              ArcGIS, ERDAS, ENVI, R, Python, Java, C++, C#, HTML/CSS/JavaScript,
-              Vue, Spring Boot, GIS modeling, remote sensing, geospatial machine learning,
-              and software development.
-            </p>
+          <section id="cv-projects">
+            <h2 class="about-section-title cv-decorated-title">
+              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span>
+              <span class="cv-title-text">Research Projects</span>
+              <span class="cv-title-rule" aria-hidden="true"></span>
+              <span class="cv-title-index" aria-hidden="true">04</span>
+            </h2>
+            <div class="cv-project-list">
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">江苏省卓越博士后计划</span>
+                  <span class="cv-proj-type-en">Jiangsu Funding Program for Excellent Postdoctoral Talent</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-pi">主持 &middot; Principal Investigator</span>
+                    <span class="cv-proj-no">No. 2026ZB574</span>
+                    <span class="cv-proj-date">2027.01 &ndash; 2028.12</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">极端气候扰动下稻麦生产空间韧性的地理空间智能诊断与模拟研究</h3>
+                  <p class="cv-proj-title-en">
+                    Geospatial-intelligence diagnosis and simulation of the spatial resilience of rice&ndash;wheat
+                    production under extreme climate disturbance.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">陕西省“挑战杯”竞赛</span>
+                  <span class="cv-proj-type-en">Shaanxi “Challenge Cup” Competition</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-member">参与 &middot; Participant</span>
+                    <span class="cv-proj-no">Provincial-Level Bronze Award</span>
+                    <span class="cv-proj-date">2022 &ndash; 2023</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">
+                    <a class="cv-proj-title-link" href="https://you.renkaigis.cn/" target="_blank" rel="noopener noreferrer">
+                      <span>大油作为：含油污泥生态修复专家</span>
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                  </h3>
+                  <p class="cv-proj-title-en">
+                    Dayou Zuowei: Oily Sludge Remediation Expert.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">陕西省“三秦创新团队”项目</span>
+                  <span class="cv-proj-type-en">Shaanxi “Sanqin Innovation Team” Project</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-member">参与 &middot; Participant</span>
+                    <span class="cv-proj-date">2021.09 &ndash; 2025.09</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">陕西智慧农业决策系统与大数据分析平台</h3>
+                  <p class="cv-proj-title-en">
+                    Shaanxi Smart Agricultural Decision-Making System and Big Data Analysis Platform.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">新疆智慧农业项目</span>
+                  <span class="cv-proj-type-en">Xinjiang Smart Agriculture Project</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-member">参与 &middot; Participant</span>
+                    <span class="cv-proj-date">2020.09 &ndash; 2023.03</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">新疆棉花生产决策管理支持系统</h3>
+                  <p class="cv-proj-title-en">
+                    Xinjiang Cotton Decision Management Support System.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">昆明市环境监测中心项目</span>
+                  <span class="cv-proj-type-en">Kunming Environmental Monitoring Center Project</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-lead">参与（主要负责人） &middot; Key Co-Lead</span>
+                    <span class="cv-proj-date">2017.04 &ndash; 2018.05</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">滇池蓝藻水华遥感监测及预警体系研究</h3>
+                  <p class="cv-proj-title-en">
+                    Remote Sensing Monitoring and Early Warning System for Cyanobacteria Blooms in Dianchi Lake.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">邳州市水利局项目</span>
+                  <span class="cv-proj-type-en">Pizhou Water Resources Bureau Project</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-lead">参与（主要负责人） &middot; Key Co-Lead</span>
+                    <span class="cv-proj-date">2017.04 &ndash; 2018.05</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">邳州市地下水脆弱性评价</h3>
+                  <p class="cv-proj-title-en">
+                    Groundwater Vulnerability Assessment in Pizhou City.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">国家级科创项目</span>
+                  <span class="cv-proj-type-en">National Science &amp; Technology Innovation Project</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-pi">主持 &middot; Principal Investigator</span>
+                    <span class="cv-proj-no">Excellence Award</span>
+                    <span class="cv-proj-date">2013.12 &ndash; 2015.06</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">黄土坡耕地微地形数值模拟及其机理研究</h3>
+                  <p class="cv-proj-title-en">
+                    Numerical Simulation and Mechanism Research of Loess Slope Cultivated Land Microtopography.
+                  </p>
+                </div>
+              </article>
+
+              <article class="cv-project-row">
+                <div class="cv-proj-type">
+                  <span class="cv-proj-type-zh" lang="zh-Hans">校级“三下乡”社会实践</span>
+                  <span class="cv-proj-type-en">University-Level “Three Visits to the Countryside” Social Practice</span>
+                </div>
+                <div class="cv-proj-main">
+                  <div class="cv-proj-role-line">
+                    <span class="cv-proj-role is-pi">队长、负责人 &middot; Team Leader</span>
+                    <span class="cv-proj-no">University-Level Excellent Award</span>
+                    <span class="cv-proj-date">2014.07</span>
+                  </div>
+                  <h3 class="cv-proj-title-zh" lang="zh-Hans">资环学院赴安塞水土保持试验站水土保持调研服务队</h3>
+                  <p class="cv-proj-title-en">
+                    Soil and Water Conservation Field Survey Team at Ansai Soil and Water Conservation Experimental
+                    Station.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="cv-skills">
+            <h2 class="about-section-title cv-decorated-title">
+              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+              <span class="cv-title-text">Skills</span>
+              <span class="cv-title-rule" aria-hidden="true"></span>
+              <span class="cv-title-index" aria-hidden="true">05</span>
+            </h2>
+            <div class="about-skills-grid">
+              <div class="about-skill-group">
+                <span class="about-skill-label">GIS &amp; GeoAI</span>
+                <div class="about-skill-tags">
+                  <span>ArcGIS</span>
+                  <span>ERDAS</span>
+                  <span>ENVI</span>
+                  <span>GIS Modeling</span>
+                  <span>Remote Sensing</span>
+                  <span>Geospatial Machine Learning</span>
+                </div>
+              </div>
+              <div class="about-skill-group">
+                <span class="about-skill-label">Programming</span>
+                <div class="about-skill-tags">
+                  <span>R</span>
+                  <span>Python</span>
+                  <span>Java</span>
+                  <span>C++</span>
+                  <span>C#</span>
+                  <span>HTML / CSS / JavaScript</span>
+                </div>
+              </div>
+              <div class="about-skill-group">
+                <span class="about-skill-label">Engineering</span>
+                <div class="about-skill-tags">
+                  <span>Vue</span>
+                  <span>Spring Boot</span>
+                  <span>Software Development</span>
+                </div>
+              </div>
+            </div>
           </section>
         </div>
       </section>
 
       <section class="section compact-section awards-section">
         <div class="shell">
-          <div class="section-heading">
-            <p class="section-kicker">Academic Activity</p>
-            <h2>Experience and Awards</h2>
+          <div class="about-section-head">
+            <div>
+              <p class="about-kicker">Academic Activity</p>
+              <h2 class="about-editorial-title">Experience and Awards</h2>
+            </div>
+            <span class="about-section-note">Click underlined entries to view certificates</span>
           </div>
-          <div class="info-strip">
-            <article>
-              <h3>Experience</h3>
-              <ul class="plain-list compact-list">
+          <div class="info-strip about-activity-grid">
+            <article class="about-activity-card">
+              <h3 class="cv-decorated-title about-activity-title">
+                <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+                <span class="cv-title-text">Experience</span>
+                <span class="cv-title-rule" aria-hidden="true"></span>
+                <span class="cv-title-index" aria-hidden="true">12</span>
+              </h3>
+              <ul class="plain-list compact-list about-ledger-list">
                 <li><strong>2026</strong> <strong>Participated in</strong> the 33<sup>rd</sup> International Conference on Geoinformatics (<strong>Geoinformatics 2026</strong>) and the <strong>CPGIS 2026</strong> Annual Conference, July 19-22, 2026, Singapore.</li>
                 <li>
                   <strong>2026</strong> <strong>Invited to attend</strong> the Forum on AI-Empowered Crop Modelling and Innovation in Modern Smart Agriculture and the 5<sup>th</sup> “Vegetation Dynamics” Summer School, July 14-17, 2026, Inner Mongolia Agricultural University, China.
@@ -290,9 +530,14 @@
                 <li><strong>2014</strong> <a class="award-preview-link" href="../image/awards/2014_Volunteer_Activities_for_the_Country_People.jpg" data-preview-src="../image/awards/2014_Volunteer_Activities_for_the_Country_People.jpg" data-preview-alt="Three Visits to the Countryside award"><strong>Organized</strong> the “Three Visits to the Countryside” investigation service at the Ansai Comprehensive Test Station of Soil and Water Conservation and <strong>won the University-Level Excellent Award</strong>.</a></li>
               </ul>
             </article>
-            <article>
-              <h3>Awards</h3>
-              <ul class="plain-list compact-list">
+            <article class="about-activity-card about-activity-card-warm">
+              <h3 class="cv-decorated-title about-activity-title">
+                <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+                <span class="cv-title-text">Awards</span>
+                <span class="cv-title-rule" aria-hidden="true"></span>
+                <span class="cv-title-index" aria-hidden="true">10</span>
+              </h3>
+              <ul class="plain-list compact-list about-ledger-list">
                 <li><strong>2022</strong> <a class="award-preview-link" href="../image/awards/2022_Provincial_Bronze_Award.jpg" data-preview-src="../image/awards/2022_Provincial_Bronze_Award.jpg" data-preview-alt="Provincial-Level Bronze Award certificate"><strong>Provincial-Level Bronze Award</strong>, the 11<sup>th</sup> “Challenger Cup” Shaanxi University Student Entrepreneurship Plan Competition.</a></li>
                 <li><strong>2022</strong> <a class="award-preview-link" href="../image/awards/2022_School_Silver_Award.jpg" data-preview-src="../image/awards/2022_School_Silver_Award.jpg" data-preview-alt="School-Level Silver Award certificate"><strong>Silver Award</strong> in the final of the 10<sup>th</sup> Challenge Cup College Student Entrepreneurship Plan Competition of Northwest A&amp;F University.</a></li>
                 <li><strong>2021</strong> <strong>First-Class Scholarship</strong>, Northwest A&amp;F University.</li>

@@ -4,17 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Projects | Kai Ren</title>
-    <meta name="description" content="Research and software projects by Kai Ren in smart agriculture, agricultural GIS, lake hydrodynamic modeling, and environmental GIS." />
+    <meta
+      name="description"
+      content="Research and software projects by Kai Ren in geospatial intelligence, smart agriculture, agricultural GIS, lake hydrodynamic modeling, and environmental GIS."
+    />
     <link rel="icon" href="../image/mine/favicon.ico" type="image/x-icon" />
     <script>
       (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {} })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&display=swap"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../css/styles.css?v=logo-row-20261026" />
-    <script defer src="../js/main.js?v=footer-2025-now"></script>
+    <link rel="stylesheet" href="../css/styles.css?v=projects-editorial-20261208b" />
+    <script defer src="../js/main.js?v=projects-20261208"></script>
     <script defer src="../js/footer.js?v=20261206"></script>
   </head>
   <body class="projects-page">
@@ -38,151 +47,238 @@
     </header>
 
     <main id="main">
-      <section class="page-hero compact-page-hero shell">
-        <p class="eyebrow">Research Portfolio</p>
-        <h1>Projects</h1>
+      <section class="projects-hero shell">
+        <div class="projects-hero-copy">
+          <p class="about-kicker">Research Portfolio</p>
+          <h1 class="projects-hero-title">Projects</h1>
+          <p class="projects-hero-lead">
+            Geospatial intelligence, climate&ndash;agriculture resilience, and applied environmental GIS systems.
+          </p>
+        </div>
       </section>
 
-      <section class="section shell page-content-section projects-portfolio" aria-label="Research project portfolio">
-        <section class="project-stage project-stage-current" aria-labelledby="current-projects-title">
-          <header class="project-stage-heading">
-            <span class="project-stage-number" aria-hidden="true">01</span>
-            <div class="project-stage-copy">
-              <p class="project-stage-label">Current Research</p>
-              <h2 id="current-projects-title">Flagship Project</h2>
-            </div>
-            <span class="project-stage-period">2027.01–2028.12</span>
+      <section class="projects-portfolio shell" aria-label="Research project portfolio">
+        <section class="projects-stage" aria-labelledby="current-projects-title">
+          <header class="projects-stage-head">
+            <h2 class="cv-decorated-title projects-stage-title" id="current-projects-title">
+              <span class="cv-title-icon is-warm" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+              <span class="cv-title-text">Flagship Project</span>
+              <span class="cv-title-rule is-warm" aria-hidden="true"></span>
+              <span class="projects-stage-date">2027.01 &ndash; 2028.12</span>
+              <span class="cv-title-index" aria-hidden="true">01</span>
+            </h2>
           </header>
 
-          <button class="project-card interactive-card featured-project-card" type="button" data-project="jiangsu-excellence-postdoctoral">
-            <span class="featured-project-level">省级项目 · Provincial</span>
-            <span class="featured-project-visual">
-              <img src="../image/project/2027-jiangsu-excellence-postdoctoral.jpg" alt="Research framework for geospatial-intelligence diagnosis and simulation of rice–wheat production resilience" />
-            </span>
-            <span class="card-body featured-project-body">
-              <strong>江苏省卓越博士后计划</strong>
-              <span class="featured-project-title-en">Jiangsu Funding Program for Excellent Postdoctoral Talent</span>
-              <span class="featured-project-topic-label">课题名称 · Research Topic</span>
-              <span class="featured-project-topic">
-                极端气候扰动下稻麦生产空间韧性的地理空间智能诊断与模拟研究
-              </span>
-              <span class="featured-project-topic-en">
-                Geospatial-intelligence diagnosis and simulation of the spatial resilience of
-                rice–wheat production under extreme climate disturbance
+          <button class="proj-feature-card interactive-card" type="button" data-project="jiangsu-excellence-postdoctoral">
+            <span class="proj-feature-badge">省级项目 &middot; Provincial</span>
+            <span class="proj-feature-media">
+              <span class="proj-feature-frame">
+                <img
+                  src="../image/project/2027-jiangsu-excellence-postdoctoral.jpg"
+                  alt="Research framework for geospatial-intelligence diagnosis and simulation of rice–wheat production resilience"
+                />
               </span>
             </span>
-            <span class="featured-project-footer">
-              <span class="featured-project-number">
-                <span class="featured-project-number-label">Project No.</span>
-                <span class="featured-project-number-value">2026ZB574</span>
+            <span class="proj-feature-body">
+              <span class="proj-feature-meta">
+                <span class="cv-proj-role is-pi">主持 &middot; Principal Investigator</span>
+                <span class="proj-feature-code">No. 2026ZB574</span>
               </span>
-              <span class="featured-project-action">查看项目详情 · View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              <strong class="proj-feature-zh" lang="zh-Hans">江苏省卓越博士后计划</strong>
+              <span class="proj-feature-en">Jiangsu Funding Program for Excellent Postdoctoral Talent</span>
+              <span class="proj-feature-topic-block">
+                <span class="proj-feature-topic-kicker">Research Topic &middot; 课题名称</span>
+                <span class="proj-feature-topic-zh" lang="zh-Hans">
+                  极端气候扰动下稻麦生产空间韧性的地理空间智能诊断与模拟研究
+                </span>
+                <span class="proj-feature-topic-en">
+                  Geospatial-intelligence diagnosis and simulation of the spatial resilience of rice&ndash;wheat
+                  production under extreme climate disturbance.
+                </span>
+              </span>
+              <span class="proj-feature-foot">
+                <span>View project details &middot; 查看项目详情</span>
+                <span class="proj-feature-arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </span>
           </button>
         </section>
 
-        <div class="project-stage-transition" aria-hidden="true">
-          <span></span>
-          <span>Research Continuum</span>
-          <span></span>
-        </div>
-
-        <section class="project-stage project-stage-foundation" aria-labelledby="foundation-projects-title">
-          <header class="project-stage-heading">
-            <span class="project-stage-number" aria-hidden="true">02</span>
-            <div class="project-stage-copy">
-              <p class="project-stage-label">Established Research Foundation</p>
-              <h2 id="foundation-projects-title">Representative Prior Research</h2>
-              <p class="project-stage-description">
-                Representative work in smart agriculture, environmental GIS, remote sensing, and
-                spatial modeling forms the methodological foundation for the current research stage.
-              </p>
-            </div>
-            <span class="project-stage-period">2017–Present</span>
+        <section class="projects-stage projects-stage-archive" aria-labelledby="foundation-projects-title">
+          <header class="projects-stage-head">
+            <h2 class="cv-decorated-title projects-stage-title" id="foundation-projects-title">
+              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+              <span class="cv-title-text">Representative Prior Research</span>
+              <span class="cv-title-rule" aria-hidden="true"></span>
+              <span class="projects-stage-date">2017 &ndash; 2025</span>
+              <span class="cv-title-index" aria-hidden="true">02</span>
+            </h2>
+            <p class="projects-stage-lead">
+              Representative work in smart agriculture, environmental GIS, remote sensing, and 3D spatial modeling forming the methodological foundation for current research.
+            </p>
           </header>
 
-          <div class="card-grid existing-project-grid">
-          <button class="project-card interactive-card" type="button" data-project="dayou-zuowei">
-            <img src="../image/project/2022-project-oil-s.jpg" alt="Graphic for Dayou Zuowei oily sludge remediation project" />
-            <span class="card-body">
-              <span class="card-meta">2022 - 2023</span>
-              <strong>大油作为: Oily Sludge Remediation Expert</strong>
-              <span>
-                Oily sludge remediation services combining hot-washing equipment, biosurfactants, and microbial agents.
+          <div class="proj-archive-grid">
+            <button class="proj-archive-card interactive-card" type="button" data-project="dayou-zuowei">
+              <span class="proj-archive-media">
+                <img src="../image/project/2022-project-oil-s.jpg" alt="Graphic for Dayou Zuowei oily sludge remediation project" />
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="smart-agriculture">
-            <img src="../image/project/2021-project-smart-agriculture-s.jpg" alt="Abstract map graphic for urban dynamics project" />
-            <span class="card-body">
-              <span class="card-meta">2021.09 - Present</span>
-              <strong>Shaanxi Smart Agricultural Decision-Making System and Big Data Analysis Platform</strong>
-              <span>
-                Big-data analysis and decision support for dryland agriculture and smart orchards.
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2022 &ndash; 2023</span>
+                  <span class="proj-archive-cat">Remediation</span>
+                </span>
+                <strong class="proj-archive-title">Dayou Zuowei: Oily Sludge Remediation Expert</strong>
+                <span class="proj-archive-desc">
+                  Oily sludge remediation services combining hot-washing equipment, biosurfactants, and microbial agents.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="xinjiang-cotton">
-            <img src="../image/project/2020-project-xinjiang-cotton-s.jpg" alt="Abstract model layers for GeoAI project" />
-            <span class="card-body">
-              <span class="card-meta">2020.09 - Present</span>
-              <strong>Xinjiang Cotton Decision Management Support System</strong>
-              <span>
-                GIS-based support for cotton production, plot management, field tasks, and agronomic decisions.
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="smart-agriculture">
+              <span class="proj-archive-media">
+                <img src="../image/project/2021-project-smart-agriculture-s.jpg" alt="Graphic for Shaanxi smart agriculture platform" />
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="dianchi-cyanobacteria">
-            <img src="../image/project/2017-project-dianchi-cyanobacteria-s.jpg" alt="Abstract Earth observation graphic" />
-            <span class="card-body">
-              <span class="card-meta">2017.04 - 2018.05</span>
-              <strong>Remote Sensing Monitoring and Early Warning System of Cyanobacteria Bloom in Dianchi Lake</strong>
-              <span>
-                Remote sensing retrieval, hydrodynamic modeling, and visual simulation of cyanobacteria bloom drift.
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2021.09 &ndash; 2025.09</span>
+                  <span class="proj-archive-cat">Smart Ag</span>
+                </span>
+                <strong class="proj-archive-title">Shaanxi Smart Agricultural Decision-Making System and Big Data Analysis Platform</strong>
+                <span class="proj-archive-desc">
+                  Big-data analysis and decision support for dryland agriculture and smart orchards.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="dianchi-chla">
-            <img src="../image/project/2017-project-dianchi-chla-s.jpg" alt="Graphic for Chl-a concentration visualization in Dianchi Lake" />
-            <span class="card-body">
-              <span class="card-meta">2017.04 - 2018.05</span>
-              <strong>Visualization of Chl-a Concentration in Dianchi Lake</strong>
-              <span>
-                Grid-based Chl-a concentration simulation and VTK visualization under hydrodynamic conditions.
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="xinjiang-cotton">
+              <span class="proj-archive-media">
+                <img src="../image/project/2020-project-xinjiang-cotton-s.jpg" alt="Graphic for Xinjiang cotton management GIS platform" />
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="dianchi-flow">
-            <img src="../image/project/2017-project-dianchi-flow-s.jpg" alt="Graphic for flow field visualization in Dianchi Lake" />
-            <span class="card-body">
-              <span class="card-meta">2017.04 - 2018.05</span>
-              <strong>Visualization of Flow Field in Dianchi Lake</strong>
-              <span>
-                Vector-arrow visualization of simulated lake flow direction and velocity.
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2020.09 &ndash; 2023.03</span>
+                  <span class="proj-archive-cat">Ag GIS</span>
+                </span>
+                <strong class="proj-archive-title">Xinjiang Cotton Decision Management Support System</strong>
+                <span class="proj-archive-desc">
+                  GIS-based support for cotton production, plot management, field tasks, and agronomic decisions.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="underground-space">
-            <img src="../image/project/2017-project-underground-space-s.jpg" alt="Graphic for underground space 3D modeling system" />
-            <span class="card-body">
-              <span class="card-meta">Software Copyright</span>
-              <strong>3D Modeling and Analysis System of Underground Space</strong>
-              <span>
-                Urban underground 3D modeling, mesh generation, borehole data management, and spatial analysis.
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="dianchi-cyanobacteria">
+              <span class="proj-archive-media">
+                <img src="../image/project/2017-project-dianchi-cyanobacteria-s.jpg" alt="Graphic for Dianchi Lake cyanobacteria bloom monitoring" />
               </span>
-            </span>
-          </button>
-          <button class="project-card interactive-card" type="button" data-project="groundwater-vulnerability">
-            <img src="../image/project/2017-project-pizhou-groundwater-s.jpg" alt="Abstract map graphic for groundwater vulnerability project" />
-            <span class="card-body">
-              <span class="card-meta">2017.04 - 2018.05</span>
-              <strong>Groundwater Vulnerability Assessment in Pizhou City</strong>
-              <span>
-                Groundwater vulnerability assessment and mapping based on ArcGIS, C#, and expert-weighted evaluation.
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
+                  <span class="proj-archive-cat">Remote Sensing</span>
+                </span>
+                <strong class="proj-archive-title">Remote Sensing Monitoring and Early Warning System of Cyanobacteria Bloom in Dianchi Lake</strong>
+                <span class="proj-archive-desc">
+                  Remote sensing retrieval, hydrodynamic modeling, and visual simulation of cyanobacteria bloom drift.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
               </span>
-            </span>
-          </button>
-        </div>
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="dianchi-chla">
+              <span class="proj-archive-media">
+                <img src="../image/project/2017-project-dianchi-chla-s.jpg" alt="Graphic for Chl-a concentration visualization in Dianchi Lake" />
+              </span>
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
+                  <span class="proj-archive-cat">Visualization</span>
+                </span>
+                <strong class="proj-archive-title">Visualization of Chl-a Concentration in Dianchi Lake</strong>
+                <span class="proj-archive-desc">
+                  Grid-based Chl-a concentration simulation and VTK visualization under hydrodynamic conditions.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="dianchi-flow">
+              <span class="proj-archive-media">
+                <img src="../image/project/2017-project-dianchi-flow-s.jpg" alt="Graphic for flow field visualization in Dianchi Lake" />
+              </span>
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
+                  <span class="proj-archive-cat">Hydrodynamics</span>
+                </span>
+                <strong class="proj-archive-title">Visualization of Flow Field in Dianchi Lake</strong>
+                <span class="proj-archive-desc">
+                  Vector-arrow visualization of simulated lake flow direction and velocity.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="underground-space">
+              <span class="proj-archive-media">
+                <img src="../image/project/2017-project-underground-space-s.jpg" alt="Graphic for underground space 3D modeling system" />
+              </span>
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
+                  <span class="proj-archive-cat">Software</span>
+                </span>
+                <strong class="proj-archive-title">3D Modeling and Analysis System of Underground Space</strong>
+                <span class="proj-archive-desc">
+                  Urban underground 3D modeling, mesh generation, borehole data management, and spatial analysis.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="proj-archive-card interactive-card" type="button" data-project="groundwater-vulnerability">
+              <span class="proj-archive-media">
+                <img src="../image/project/2017-project-pizhou-groundwater-s.jpg" alt="Graphic for Pizhou City groundwater vulnerability assessment" />
+              </span>
+              <span class="proj-archive-body">
+                <span class="proj-archive-meta">
+                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
+                  <span class="proj-archive-cat">Hydrology GIS</span>
+                </span>
+                <strong class="proj-archive-title">Groundwater Vulnerability Assessment in Pizhou City</strong>
+                <span class="proj-archive-desc">
+                  Groundwater vulnerability assessment and mapping based on ArcGIS, C#, and expert-weighted evaluation.
+                </span>
+                <span class="proj-archive-foot">
+                  <span>View details</span>
+                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </span>
+            </button>
+          </div>
         </section>
       </section>
     </main>
