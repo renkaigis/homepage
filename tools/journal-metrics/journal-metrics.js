@@ -372,8 +372,20 @@
     });
   }
 
+  function handleSortCol(col) {
+    if (col === "if25") {
+      state.sort = state.sort === "if25-desc" ? "if25-asc" : "if25-desc";
+    } else if (col === "if24") {
+      state.sort = state.sort === "if24-desc" ? "if24-asc" : "if24-desc";
+    } else if (col === "name") {
+      state.sort = state.sort === "name-asc" ? "name-desc" : "name-asc";
+    }
+    els.sort.value = state.sort;
+    render();
+  }
+
   function syncSortHeaders() {
-    els.sortButtons.forEach((btn) => {
+    document.querySelectorAll(".jm-sort-btn").forEach((btn) => {
       const col = btn.dataset.sortCol;
       const icon = btn.querySelector(".jm-sort-icon");
       let active = false;
@@ -553,6 +565,8 @@
         closePopover();
       }
     }
+
+    scheduleStickyHeadSync(true);
   }
 
   function resetAll() {
@@ -684,18 +698,7 @@
   });
 
   els.sortButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const col = btn.dataset.sortCol;
-      if (col === "if25") {
-        state.sort = state.sort === "if25-desc" ? "if25-asc" : "if25-desc";
-      } else if (col === "if24") {
-        state.sort = state.sort === "if24-desc" ? "if24-asc" : "if24-desc";
-      } else if (col === "name") {
-        state.sort = state.sort === "name-asc" ? "name-desc" : "name-asc";
-      }
-      els.sort.value = state.sort;
-      render();
-    });
+    btn.addEventListener("click", () => handleSortCol(btn.dataset.sortCol));
   });
 
   els.activeChips.addEventListener("click", (event) => {
@@ -977,11 +980,136 @@
     }
   });
 
-  window.addEventListener("scroll", scheduleReposition, { passive: true });
-  window.addEventListener("resize", scheduleReposition, { passive: true });
+  const siteHeader = document.querySelector(".site-header");
   const scrollWrap = document.querySelector(".jm-table-scroll");
+  const realTable = document.querySelector(".jm-table");
+  const realThead = realTable ? realTable.querySelector("thead") : null;
+  let stickyHeadWrap = null;
+  let stickyHeadTable = null;
+  let stickyHeadRaf = 0;
+  let stickyNeedsMeasure = true;
+
+  function ensureStickyHead() {
+    if (stickyHeadWrap || !realTable || !realThead || !scrollWrap) return;
+    stickyHeadWrap = document.createElement("div");
+    stickyHeadWrap.className = "jm-sticky-head-wrap";
+    stickyHeadWrap.hidden = true;
+    stickyHeadWrap.setAttribute("aria-hidden", "true");
+
+    stickyHeadTable = document.createElement("table");
+    stickyHeadTable.className = "jm-table jm-sticky-head-table";
+    const clonedHead = realThead.cloneNode(true);
+    clonedHead.querySelectorAll(".jm-sort-btn").forEach((btn) => {
+      btn.setAttribute("tabindex", "-1");
+      btn.addEventListener("click", () => handleSortCol(btn.dataset.sortCol));
+    });
+    stickyHeadTable.appendChild(clonedHead);
+    stickyHeadWrap.appendChild(stickyHeadTable);
+    (document.querySelector(".jm-page") || document.body).appendChild(stickyHeadWrap);
+
+    stickyHeadWrap.addEventListener(
+      "scroll",
+      () => {
+        if (scrollWrap.scrollLeft !== stickyHeadWrap.scrollLeft) {
+          scrollWrap.scrollLeft = stickyHeadWrap.scrollLeft;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  function syncStickyHeadColumns() {
+    if (!stickyHeadTable || !realTable || !realThead) return;
+    const realThs = realThead.querySelectorAll("th");
+    const clonedThs = stickyHeadTable.querySelectorAll("th");
+    if (realThs.length !== clonedThs.length) return;
+    const tableW = realTable.getBoundingClientRect().width;
+    if (tableW <= 0) return;
+    stickyHeadTable.style.width = `${tableW.toFixed(2)}px`;
+    realThs.forEach((th, idx) => {
+      const w = th.getBoundingClientRect().width;
+      clonedThs[idx].style.width = `${w.toFixed(2)}px`;
+    });
+    stickyNeedsMeasure = false;
+  }
+
+  function updateStickyHead() {
+    if (!scrollWrap || !realTable || !realThead) return;
+    if (window.innerWidth > 960) {
+      if (stickyHeadWrap) stickyHeadWrap.hidden = true;
+      return;
+    }
+
+    ensureStickyHead();
+    if (!stickyHeadWrap) return;
+
+    const headerBottom = siteHeader ? Math.max(0, Math.round(siteHeader.getBoundingClientRect().bottom)) : 69;
+    const theadRect = realThead.getBoundingClientRect();
+    const tableRect = realTable.getBoundingClientRect();
+    const scrollRect = scrollWrap.getBoundingClientRect();
+
+    const shouldShow =
+      theadRect.height > 0 &&
+      theadRect.top < headerBottom &&
+      tableRect.bottom > headerBottom + theadRect.height + 10;
+
+    if (!shouldShow) {
+      stickyHeadWrap.hidden = true;
+      return;
+    }
+
+    const wasHidden = stickyHeadWrap.hidden;
+    if (wasHidden || stickyNeedsMeasure) {
+      syncStickyHeadColumns();
+      syncSortHeaders();
+    }
+
+    stickyHeadWrap.style.top = `${headerBottom}px`;
+    stickyHeadWrap.style.left = `${scrollRect.left.toFixed(2)}px`;
+    stickyHeadWrap.style.width = `${scrollRect.width.toFixed(2)}px`;
+    stickyHeadWrap.hidden = false;
+
+    if (stickyHeadWrap.scrollLeft !== scrollWrap.scrollLeft) {
+      stickyHeadWrap.scrollLeft = scrollWrap.scrollLeft;
+    }
+  }
+
+  function scheduleStickyHeadSync(forceMeasure) {
+    if (forceMeasure) stickyNeedsMeasure = true;
+    if (stickyHeadRaf) return;
+    stickyHeadRaf = requestAnimationFrame(() => {
+      stickyHeadRaf = 0;
+      updateStickyHead();
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      scheduleReposition();
+      scheduleStickyHeadSync(false);
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    "resize",
+    () => {
+      scheduleReposition();
+      scheduleStickyHeadSync(true);
+    },
+    { passive: true }
+  );
   if (scrollWrap) {
-    scrollWrap.addEventListener("scroll", scheduleReposition, { passive: true });
+    scrollWrap.addEventListener(
+      "scroll",
+      () => {
+        scheduleReposition();
+        if (stickyHeadWrap && !stickyHeadWrap.hidden && stickyHeadWrap.scrollLeft !== scrollWrap.scrollLeft) {
+          stickyHeadWrap.scrollLeft = scrollWrap.scrollLeft;
+        }
+      },
+      { passive: true }
+    );
   }
 
   populateSubjects();
