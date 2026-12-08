@@ -7,6 +7,7 @@
   --tier-one: #b73220;
   --tier-two: #46657a;
   --tier-three: #736579;
+  --tier-four: #7d8683;
   --top-text: #75460a;
   --top-fill: #ffe4a6;
   --top-edge: #dfb563;
@@ -886,6 +887,11 @@
   font-weight: 600;
 }
 
+.tier-4 {
+  color: var(--tier-four);
+  font-weight: 550;
+}
+
 .tier-none {
   color: var(--muted);
 }
@@ -1045,6 +1051,7 @@
   --tier-one: #ff997b;
   --tier-two: #a7bdca;
   --tier-three: #b8afbc;
+  --tier-four: #9aa4a0;
   --top-text: #ffe2a1;
   --top-fill: #493515;
   --top-edge: #89682f;
@@ -1366,6 +1373,7 @@
   --tier-one: #b73220;
   --tier-two: #46657a;
   --tier-three: #736579;
+  --tier-four: #7d8683;
   --top-text: #75460a;
   --top-fill: #ffe4a6;
   --top-edge: #dfb563;
@@ -1732,6 +1740,7 @@
   --tier-one: #ff997b;
   --tier-two: #a7bdca;
   --tier-three: #b8afbc;
+  --tier-four: #9aa4a0;
   --top-text: #ffe2a1;
   --top-fill: #493515;
   --top-edge: #89682f;

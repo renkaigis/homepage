@@ -1218,5 +1218,92 @@ window.JOURNAL_METRICS_DATA = [
     "aliases": [
       "Nat Cities"
     ]
+  },
+  {
+    "id": 75,
+    "group": "main",
+    "name": "Science Bulletin",
+    "subject": "综合",
+    "if25": 20.7,
+    "if24": 21.1,
+    "cas": "1 区 Top",
+    "xinrui": "1 区 Top",
+    "oa": "Hybrid",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "Sci Bull",
+      "SB"
+    ]
+  },
+  {
+    "id": 76,
+    "group": "main",
+    "name": "Journal of Environmental Management",
+    "subject": "环科与生态",
+    "if25": 9.2,
+    "if24": 8.4,
+    "cas": "2 区 Top",
+    "xinrui": "2 区 Top",
+    "oa": "Hybrid",
+    "indexes": [
+      "SCIE",
+      "EI"
+    ],
+    "aliases": [
+      "JEM"
+    ]
+  },
+  {
+    "id": 77,
+    "group": "main",
+    "name": "ISPRS International Journal of Geo-Information",
+    "subject": "地球科学",
+    "if25": 3.2,
+    "if24": 2.8,
+    "cas": "3 区",
+    "xinrui": "3 区",
+    "oa": "OA",
+    "indexes": [
+      "SCIE"
+    ],
+    "aliases": [
+      "IJGI",
+      "ISPRS IJGI"
+    ]
+  },
+  {
+    "id": 78,
+    "group": "main",
+    "name": "Chinese Geographical Science",
+    "subject": "地球科学",
+    "if25": 4.0,
+    "if24": 3.1,
+    "cas": "2 区",
+    "xinrui": "2 区",
+    "oa": "Hybrid",
+    "indexes": [
+      "SCIE"
+    ],
+    "aliases": [
+      "CGS"
+    ]
+  },
+  {
+    "id": 79,
+    "group": "main",
+    "name": "Journal of Maps",
+    "subject": "地球科学",
+    "if25": 2.1,
+    "if24": 2.1,
+    "cas": "4 区",
+    "xinrui": "3 区",
+    "oa": "OA",
+    "indexes": [
+      "SCIE",
+      "SSCI"
+    ]
   }
 ];

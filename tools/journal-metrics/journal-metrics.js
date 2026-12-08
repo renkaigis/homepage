@@ -102,6 +102,8 @@
         return text.startsWith("2 区") && isTop;
       case "3-all":
         return text.startsWith("3 区");
+      case "4-all":
+        return text.startsWith("4 区");
       case "top":
         return isTop;
       case "none":
@@ -196,7 +198,9 @@
       ? "tier-1"
       : tierBase.startsWith("2")
         ? "tier-2"
-        : "tier-3";
+        : tierBase.startsWith("3")
+          ? "tier-3"
+          : "tier-4";
     return `<span class="${tierCls}">${escapeHtml(tierBase)}</span>${isTop ? ' <strong class="journal-top" lang="en">Top</strong>' : ""}`;
   }
 
