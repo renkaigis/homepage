@@ -210,6 +210,9 @@
         : "";
       return `<span class="journal-oa" lang="en">OA</span>${noteHtml}`;
     }
+    if (item.oa === "Hybrid") {
+      return '<span class="journal-hybrid" lang="en">Hybrid</span>';
+    }
     return escapeHtml(item.oa);
   }
 
