@@ -7623,13 +7623,15 @@ code {
 }
 
 /* Experience & Awards Ultra-Compact Editorial Dossier Cards */
-.about-page .awards-section {
+.about-page .awards-section,
+.home-page .awards-section {
   background: var(--soft-band-warm);
   border-top: 1px solid rgba(154, 91, 63, 0.1);
   padding-block: clamp(1rem, 2vw, 1.45rem) clamp(1.45rem, 2.8vw, 2.2rem);
 }
 
-.about-page .awards-section .about-section-head {
+.about-page .awards-section .about-section-head,
+.home-page .awards-section .about-section-head {
   margin-bottom: 0.72rem;
   padding-bottom: 0.5rem;
 }
@@ -7769,7 +7771,8 @@ code {
   background: rgba(255, 255, 255, 0.045);
 }
 
-:root[data-theme="dark"] .about-page .awards-section {
+:root[data-theme="dark"] .about-page .awards-section,
+:root[data-theme="dark"] .home-page .awards-section {
   background: rgba(255, 255, 255, 0.015);
   border-top-color: rgba(255, 255, 255, 0.06);
 }
