@@ -291,15 +291,43 @@ const projectDetails = {
     category: "University-Level “Three Visits to the Countryside” Social Practice",
     period: "2014.07",
     periodLabel: "Period",
-    image: "image/project/2014-Three_visits1.jpg",
+    image: "image/project/2014-Three-visits-01.jpg",
     images: [
       {
-        src: "image/project/2014-Three_visits1.jpg",
-        alt: "Group photo of the Soil and Water Conservation Field Survey Team at Ansai Experimental Station"
+        src: "image/project/2014-Three-visits-01.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (1/9)"
       },
       {
-        src: "image/project/2014-Three_visits2.jpg",
-        alt: "University-Level Excellent Award certificate for the 2014 summer social practice team"
+        src: "image/project/2014-Three-visits-02.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (2/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-03.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (3/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-04.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (4/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-05.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (5/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-06.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (6/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-07.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (7/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-08.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (8/9)"
+      },
+      {
+        src: "image/project/2014-Three-visits-09.jpg",
+        alt: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station (9/9)"
       }
     ],
     link: "#",
