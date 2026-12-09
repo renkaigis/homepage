@@ -258,8 +258,25 @@ const projectDetails = {
     category: "National Science & Technology Innovation Project",
     period: "2013.12 – 2015.06",
     periodLabel: "Period",
-    image: "image/project/2015-National-Science.jpg",
-    imageFit: "contain",
+    image: "image/project/2015-National-Science-01.jpg",
+    images: [
+      {
+        src: "image/project/2015-National-Science-01.jpg",
+        alt: "Project team discussion and data analysis for loess slope microtopography research"
+      },
+      {
+        src: "image/project/2015-National-Science-02.jpg",
+        alt: "Loess slope experimental soil plots for rainfall and microtopography observation"
+      },
+      {
+        src: "image/project/2015-National-Science-03.gif",
+        alt: "3D numerical simulation of loess slope microtopography before rainfall"
+      },
+      {
+        src: "image/project/2015-National-Science-04.jpg",
+        alt: "Honor certificate for the National Science and Technology Innovation Project"
+      }
+    ],
     link: "#",
     summary:
       "Principal Investigator of the National Undergraduate Training Program for Innovation and Entrepreneurship at Northwest A&F University, evaluated with an Excellence Award upon completion.",
@@ -691,7 +708,7 @@ function renderProjectDialogMedia(project) {
         (img, idx) => `
           <figure class="dialog-carousel-slide" data-slide-index="${idx}">
             <div class="dialog-carousel-stage">
-              <img src="${sitePath(img.src)}" alt="${img.alt || ""}" loading="${idx === 0 ? "eager" : "lazy"}" />
+              <img src="${sitePath(img.src)}" alt="${img.alt || ""}" loading="eager" />
             </div>
             ${img.caption ? `<figcaption class="dialog-carousel-caption">${img.caption}</figcaption>` : ""}
           </figure>
