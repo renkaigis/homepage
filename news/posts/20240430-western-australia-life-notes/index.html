@@ -10,11 +10,11 @@
       (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {} })();
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="../../../assets/css/styles.css?v=logo-row-20261026" />
-    <script defer src="../../../assets/js/main.js"></script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210f" />
+    <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210e"></script>
     <script defer src="../../../assets/js/footer.js?v=20261206"></script>
   </head>
-  <body>
+  <body class="note-showcase-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation">
@@ -36,11 +36,23 @@
 
     <main id="main">
       <article class="note-article shell">
-        <a class="back-link" href="../../">Back to news</a>
+        <div class="paper-topbar">
+          <a class="paper-back-crumb" href="../../">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to news</span>
+          </a>
+          <span class="paper-venue-stamp">Study Life</span>
+        </div>
         <header class="note-article-header">
           <div class="note-article-hero">
             <div class="note-article-hero-copy">
-              <p class="eyebrow">Study Life</p>
+              <div class="paper-hero-dateline">
+                <p class="about-kicker">Study Life</p>
+                <time class="paper-post-date" datetime="2024-04-30">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  <span>30 April 2024</span>
+                </time>
+              </div>
               <h1>Study and Daily Life Fragments from Western Australia</h1>
               <p class="lead narrow">
                 A study-life note from Western Australia, collecting routines, landscapes, and small moments around research life.
@@ -51,7 +63,6 @@
             </figure>
           </div>
           <dl class="note-meta">
-            <div><dt>Date</dt><dd><time datetime="2024-04-30">30 April 2024</time></dd></div>
             <div><dt>Location</dt><dd>Western Australia</dd></div>
             <div><dt>Type</dt><dd>Study life</dd></div>
             <div><dt>Record</dt><dd>Study-life note</dd></div>

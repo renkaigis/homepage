@@ -948,100 +948,61 @@ function setupDetailDialog() {
 }
 
 function setupGalleryLightbox() {
-  const dialog = document.querySelector("#gallery-lightbox");
-  const image = document.querySelector("#gallery-lightbox-image");
-  const caption = document.querySelector("#gallery-lightbox-caption");
-  const closeButton = document.querySelector(".gallery-lightbox-close");
-  const cards = document.querySelectorAll(".gallery-card[data-gallery-src]");
-  const awardLinks = document.querySelectorAll(".award-preview-link[data-preview-src]");
+  const cards = Array.from(document.querySelectorAll(".gallery-card[data-gallery-src]"));
+  const awardLinks = Array.from(document.querySelectorAll(".award-preview-link[data-preview-src]"));
 
-  if (!dialog || !image || !caption || (!cards.length && !awardLinks.length)) {
+  if (!cards.length && !awardLinks.length) {
     return;
   }
 
-  const closeLightbox = () => {
-    if (dialog.open && typeof dialog.close === "function") {
-      dialog.close();
-    } else {
-      dialog.removeAttribute("open");
-    }
+  const resolveMediaSrc = (raw) => {
+    if (!raw) return "";
+    if (raw.startsWith("./") || raw.startsWith("../")) return raw;
+    return sitePath(raw);
   };
 
-  const openLightbox = (card) => {
-    const src = card.dataset.gallerySrc;
-    const alt = card.dataset.galleryAlt || "";
-    const figcaption = card.querySelector("figcaption");
+  const zh = isChinesePage();
 
-    if (!src) {
-      return;
-    }
-
-    image.src = sitePath(src);
-    image.alt = alt;
-    caption.innerHTML = figcaption ? figcaption.innerHTML : "";
-
-    if (typeof dialog.showModal === "function") {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
-  };
-
-  cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      openLightbox(card);
+  if (cards.length) {
+    const galleryItems = cards.map((card, idx) => {
+      const figcaption = card.querySelector("figcaption");
+      return {
+        src: () => resolveMediaSrc(card.dataset.gallerySrc || ""),
+        alt: card.dataset.galleryAlt || "",
+        label: zh ? `合影 ${String(idx + 1).padStart(2, "0")}` : `Photo ${String(idx + 1).padStart(2, "0")}`,
+        captionHtml: figcaption ? figcaption.innerHTML : ""
+      };
     });
 
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        openStudioFigureViewer(galleryItems, idx);
+      });
+
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openStudioFigureViewer(galleryItems, idx);
+        }
+      });
+    });
+  }
+
+  if (awardLinks.length) {
+    const awardItems = awardLinks.map((link, idx) => ({
+      src: () => resolveMediaSrc(link.dataset.previewSrc || link.getAttribute("href") || ""),
+      alt: link.dataset.previewAlt || "",
+      label: zh ? `荣誉证书 ${String(idx + 1).padStart(2, "0")}` : `Award ${String(idx + 1).padStart(2, "0")}`,
+      captionHtml: `<span>${link.innerHTML}</span>`
+    }));
+
+    awardLinks.forEach((link, idx) => {
+      link.addEventListener("click", (event) => {
         event.preventDefault();
-        openLightbox(card);
-      }
+        openStudioFigureViewer(awardItems, idx);
+      });
     });
-  });
-
-  awardLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-
-      const src = link.dataset.previewSrc;
-      const alt = link.dataset.previewAlt || "";
-      if (!src) {
-        return;
-      }
-
-      image.src = sitePath(src);
-      image.alt = alt;
-      caption.innerHTML = `<span>${link.innerHTML}</span>`;
-
-      if (typeof dialog.showModal === "function") {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
-    });
-  });
-
-  closeButton?.addEventListener("click", closeLightbox);
-
-  dialog.addEventListener("click", (event) => {
-    const rect = dialog.getBoundingClientRect();
-    const clickedOutside =
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom;
-
-    if (clickedOutside) {
-      closeLightbox();
-    }
-  });
-
-  dialog.addEventListener("close", () => {
-    image.removeAttribute("src");
-    image.removeAttribute("alt");
-    caption.innerHTML = "";
-  });
+  }
 }
 
 function setupNewsPagination() {
@@ -1321,6 +1282,398 @@ function setupSelectableNewsCards() {
   });
 }
 
+function setupPaperBibtexCopy() {
+  const buttons = document.querySelectorAll("[data-copy-bibtex]");
+  const bibNode = document.getElementById("paper-bibtex");
+  if (!buttons.length || !bibNode) return;
+
+  const textToCopy = bibNode.textContent.trim();
+
+  const flashCopied = (btn) => {
+    const label = btn.querySelector("span");
+    const icon = btn.querySelector("i");
+    const origText = label ? label.textContent : "";
+    const origIcon = icon ? icon.className : "";
+    btn.classList.add("is-copied");
+    if (label) label.textContent = "Copied";
+    if (icon) icon.className = "fa-solid fa-check";
+    setTimeout(() => {
+      btn.classList.remove("is-copied");
+      if (label) label.textContent = origText;
+      if (icon) icon.className = origIcon;
+    }, 1800);
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(textToCopy);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = textToCopy;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+        flashCopied(btn);
+      } catch {
+        // Ignore clipboard errors in restricted environments.
+      }
+    });
+  });
+}
+
+function setupPaperTocSpy() {
+  const nav = document.querySelector("[data-paper-toc], .note-showcase-page .note-toc");
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const targets = links
+    .map((link) => ({
+      link,
+      section: document.getElementById(link.getAttribute("href").slice(1))
+    }))
+    .filter((item) => item.section);
+
+  if (!targets.length) return;
+
+  const setActive = (id) => {
+    targets.forEach(({ link, section }) => {
+      link.classList.toggle("is-active", section.id === id);
+    });
+  };
+
+  setActive(targets[0].section.id);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-90px 0px -65% 0px", threshold: 0 }
+    );
+    targets.forEach(({ section }) => observer.observe(section));
+  }
+}
+
+function ensurePaperFigureViewerDialog() {
+  let dialog = document.getElementById("paper-figure-viewer");
+  if (dialog) return dialog;
+
+  dialog = document.createElement("dialog");
+  dialog.className = "paper-figure-viewer";
+  dialog.id = "paper-figure-viewer";
+  dialog.setAttribute("aria-labelledby", "pfv-label");
+  dialog.innerHTML = `
+    <div class="pfv-shell">
+      <div class="pfv-bar">
+        <div class="pfv-bar-left">
+          <span class="pfv-badge" id="pfv-label">Photo 01</span>
+          <span class="pfv-counter" id="pfv-counter">1 / 1</span>
+        </div>
+        <div class="pfv-bar-actions">
+          <button class="pfv-btn" type="button" id="pfv-zoom" aria-pressed="false" title="Toggle 100% zoom">
+            <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+            <span>Zoom</span>
+          </button>
+          <a class="pfv-btn" id="pfv-open-raw" href="#" target="_blank" rel="noreferrer" title="Open original image">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span>Original</span>
+          </a>
+          <button class="pfv-btn is-icon" type="button" id="pfv-prev" aria-label="Previous image">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="pfv-btn is-icon" type="button" id="pfv-next" aria-label="Next image">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button class="pfv-btn is-icon is-close" type="button" id="pfv-close" aria-label="Close image viewer">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="pfv-stage" id="pfv-stage">
+        <button class="pfv-side-nav is-prev" type="button" id="pfv-side-prev" aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <img id="pfv-image" src="" alt="" />
+        <button class="pfv-side-nav is-next" type="button" id="pfv-side-next" aria-label="Next image">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="pfv-caption" id="pfv-caption"></div>
+    </div>
+  `;
+  document.body.appendChild(dialog);
+  return dialog;
+}
+
+let studioViewerController = null;
+
+function getStudioFigureViewer() {
+  if (studioViewerController) return studioViewerController;
+
+  const dialog = ensurePaperFigureViewerDialog();
+  const img = document.getElementById("pfv-image");
+  const stage = document.getElementById("pfv-stage");
+  const labelNode = document.getElementById("pfv-label");
+  const counterNode = document.getElementById("pfv-counter");
+  const captionNode = document.getElementById("pfv-caption");
+  const zoomBtn = document.getElementById("pfv-zoom");
+  const openRaw = document.getElementById("pfv-open-raw");
+  const prevBtn = document.getElementById("pfv-prev");
+  const nextBtn = document.getElementById("pfv-next");
+  const sidePrev = document.getElementById("pfv-side-prev");
+  const sideNext = document.getElementById("pfv-side-next");
+  const closeBtn = document.getElementById("pfv-close");
+
+  let activeItems = [];
+  let activeIndex = 0;
+  let zoomed = false;
+
+  const setZoom = (state) => {
+    zoomed = Boolean(state);
+    stage?.classList.toggle("is-zoomed", zoomed);
+    if (zoomBtn) {
+      zoomBtn.setAttribute("aria-pressed", zoomed ? "true" : "false");
+      const icon = zoomBtn.querySelector("i");
+      const text = zoomBtn.querySelector("span");
+      if (icon) icon.className = zoomed ? "fa-solid fa-magnifying-glass-minus" : "fa-solid fa-magnifying-glass-plus";
+      if (text) text.textContent = zoomed ? "Fit" : "Zoom";
+    }
+    if (stage && !zoomed) {
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    }
+  };
+
+  const renderSlide = (idx) => {
+    if (!activeItems.length) return;
+    activeIndex = Math.max(0, Math.min(activeItems.length - 1, idx));
+    const item = activeItems[activeIndex];
+    const src = item.src();
+    const alt = item.alt || "";
+
+    setZoom(false);
+    if (img) {
+      img.src = src;
+      img.alt = alt;
+    }
+    if (openRaw) openRaw.href = src;
+    if (labelNode) labelNode.textContent = item.label || `Photo ${activeIndex + 1}`;
+    if (counterNode) counterNode.textContent = `${activeIndex + 1} / ${activeItems.length}`;
+    if (captionNode) {
+      if (item.captionHtml) {
+        captionNode.innerHTML = item.captionHtml;
+        captionNode.hidden = false;
+      } else {
+        captionNode.innerHTML = alt ? `<span>${alt}</span>` : "";
+        captionNode.hidden = !alt;
+      }
+      captionNode.scrollTop = 0;
+    }
+
+    const atStart = activeIndex === 0;
+    const atEnd = activeIndex === activeItems.length - 1;
+    [prevBtn, sidePrev].forEach((b) => { if (b) b.disabled = atStart; });
+    [nextBtn, sideNext].forEach((b) => { if (b) b.disabled = atEnd; });
+  };
+
+  const open = (items, idx = 0) => {
+    if (!items || !items.length) return;
+    activeItems = items;
+    renderSlide(idx);
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  };
+
+  const closeViewer = () => {
+    setZoom(false);
+    if (dialog.open && typeof dialog.close === "function") {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  };
+
+  [prevBtn, sidePrev].forEach((b) => b?.addEventListener("click", () => renderSlide(activeIndex - 1)));
+  [nextBtn, sideNext].forEach((b) => b?.addEventListener("click", () => renderSlide(activeIndex + 1)));
+  zoomBtn?.addEventListener("click", () => setZoom(!zoomed));
+  img?.addEventListener("click", () => setZoom(!zoomed));
+  closeBtn?.addEventListener("click", closeViewer);
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      closeViewer();
+    }
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" && activeIndex > 0) {
+      event.preventDefault();
+      renderSlide(activeIndex - 1);
+    } else if (event.key === "ArrowRight" && activeIndex < activeItems.length - 1) {
+      event.preventDefault();
+      renderSlide(activeIndex + 1);
+    }
+  });
+
+  studioViewerController = { open, close: closeViewer };
+  return studioViewerController;
+}
+
+function openStudioFigureViewer(items, startIndex = 0) {
+  getStudioFigureViewer().open(items, startIndex);
+}
+
+function setupPaperFigureViewer() {
+  let items = Array.from(document.querySelectorAll("[data-fig-src]")).map((el, idx) => {
+    const figcap = el.querySelector("figcaption");
+    return {
+      el,
+      src: () => sitePath(el.dataset.figSrc || ""),
+      alt: el.dataset.figAlt || "",
+      label: el.dataset.figLabel || `Figure ${idx + 1}`,
+      captionHtml: figcap && !figcap.classList.contains("paper-hero-visual-bar") ? figcap.innerHTML : ""
+    };
+  });
+
+  if (!items.length && document.querySelector(".note-article")) {
+    const noteFigures = Array.from(
+      document.querySelectorAll(".note-article .note-article-cover, .note-article .note-photo-card, .note-article .tutorial-figure")
+    ).filter((fig) => {
+      const image = fig.querySelector("img");
+      return image && !image.closest("a");
+    });
+
+    let photoCounter = 0;
+    items = noteFigures.map((fig) => {
+      const image = fig.querySelector("img");
+      const figcap = fig.querySelector("figcaption");
+      const isCover = fig.classList.contains("note-article-cover");
+      const label = isCover ? "Cover" : `Photo ${String((photoCounter += 1)).padStart(2, "0")}`;
+      if (!fig.hasAttribute("tabindex")) {
+        fig.setAttribute("tabindex", "0");
+        fig.setAttribute("role", "button");
+      }
+      return {
+        el: fig,
+        src: () => image.currentSrc || image.getAttribute("src") || "",
+        alt: image.getAttribute("alt") || "",
+        label,
+        captionHtml: figcap ? figcap.innerHTML : ""
+      };
+    });
+  }
+
+  if (!items.length) return;
+
+  items.forEach(({ el }, idx) => {
+    el.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
+      openStudioFigureViewer(items, idx);
+    });
+    el.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openStudioFigureViewer(items, idx);
+      }
+    });
+  });
+}
+
+function setupJustifiedPhotoGrids() {
+  const grids = document.querySelectorAll(".note-showcase-page .conference-photo-grid, .note-showcase-page .note-photo-grid");
+  if (!grids.length) return;
+
+  const fallbackRatio = (card) => {
+    const frame = card.querySelector(".conference-photo-frame");
+    if (frame?.classList.contains("conference-photo-frame-portrait") || card.classList.contains("note-photo-card-portrait")) {
+      return 0.75;
+    }
+    if (frame?.classList.contains("conference-photo-frame-wide")) {
+      return 16 / 9;
+    }
+    return 4 / 3;
+  };
+
+  const applyRatio = (card, img) => {
+    let ratio = fallbackRatio(card);
+    if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      ratio = Math.max(0.55, Math.min(2.2, img.naturalWidth / img.naturalHeight));
+    }
+    const rStr = ratio.toFixed(4);
+    card.style.flex = `${rStr} 1 0%`;
+    const frame = card.querySelector(".conference-photo-frame");
+    if (frame) {
+      frame.style.aspectRatio = rStr;
+    } else if (img) {
+      img.style.aspectRatio = rStr;
+    }
+  };
+
+  grids.forEach((grid) => {
+    if (grid.classList.contains("note-photo-grid-large") || grid.classList.contains("note-photo-grid-narrow")) {
+      return;
+    }
+
+    const cards = Array.from(grid.children).filter((el) => el.classList.contains("note-photo-card"));
+    if (cards.length < 2) return;
+
+    const maxCols = grid.classList.contains("conference-photo-grid-three") ? 3 : 2;
+    const rows = [];
+    let currentRow = [];
+
+    cards.forEach((card) => {
+      const isWide = card.classList.contains("conference-photo-wide") || card.classList.contains("note-photo-card-wide");
+      if (isWide) {
+        if (currentRow.length) {
+          rows.push(currentRow);
+          currentRow = [];
+        }
+        rows.push([card]);
+      } else {
+        currentRow.push(card);
+        if (currentRow.length >= maxCols) {
+          rows.push(currentRow);
+          currentRow = [];
+        }
+      }
+    });
+    if (currentRow.length) {
+      rows.push(currentRow);
+    }
+
+    rows.forEach((rowCards) => {
+      if (rowCards.length < 2) return;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "note-justified-row";
+      grid.insertBefore(wrapper, rowCards[0]);
+
+      rowCards.forEach((card) => {
+        wrapper.appendChild(card);
+        const img = card.querySelector("img");
+        applyRatio(card, img);
+        if (img && !(img.complete && img.naturalWidth > 0)) {
+          img.addEventListener("load", () => applyRatio(card, img), { once: true });
+        }
+      });
+    });
+  });
+}
+
 normalizeReversedOrderedLists();
 setCurrentYear();
 setupThemeToggle();
@@ -1330,3 +1683,7 @@ setupGalleryLightbox();
 setupPaperAssetSizing();
 setupNewsPagination();
 setupSelectableNewsCards();
+setupPaperBibtexCopy();
+setupPaperTocSpy();
+setupPaperFigureViewer();
+setupJustifiedPhotoGrids();

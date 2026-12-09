@@ -12,12 +12,12 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=logo-row-20261026" />
-  <script defer src="../../../assets/js/main.js"></script>
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210f" />
+  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210e"></script>
   <script defer src="../../../assets/js/footer.js?v=20261206"></script>
 </head>
 
-<body>
+<body class="note-showcase-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation">
@@ -45,11 +45,23 @@
 
   <main id="main">
     <article class="note-article shell tutorial-article">
-      <a class="back-link" href="../../">Back to news</a>
+      <div class="paper-topbar">
+          <a class="paper-back-crumb" href="../../">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to news</span>
+          </a>
+          <span class="paper-venue-stamp">R Package Tutorial</span>
+        </div>
       <header class="note-article-header">
         <div class="note-article-hero">
           <div class="note-article-hero-copy">
-            <p class="eyebrow">R Package Tutorial</p>
+            <div class="paper-hero-dateline">
+                <p class="about-kicker">R Package Tutorial</p>
+                <time class="paper-post-date" datetime="2026-08-20">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  <span>20 August 2026</span>
+                </time>
+              </div>
             <h1>SingRegKrig: A Complete R Tutorial for Singularity Regression Kriging</h1>
             <p class="lead narrow">
               From data preparation and model fitting to spatial cross-validation, uncertainty mapping, and
@@ -62,10 +74,6 @@
           </figure>
         </div>
         <dl class="note-meta">
-          <div>
-            <dt>Date</dt>
-            <dd><time datetime="2026-08-20">20 August 2026</time></dd>
-          </div>
           <div>
             <dt>Package</dt>
             <dd>SingRegKrig 0.1.0</dd>

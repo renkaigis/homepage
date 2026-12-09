@@ -10,11 +10,11 @@
       (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {} })();
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="../../../assets/css/styles.css?v=logo-row-20261026" />
-    <script defer src="../../../assets/js/main.js"></script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210f" />
+    <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210e"></script>
     <script defer src="../../../assets/js/footer.js?v=20261206"></script>
   </head>
-  <body>
+  <body class="note-showcase-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation">
@@ -36,11 +36,23 @@
 
     <main id="main">
       <article class="note-article shell">
-        <a class="back-link" href="../../">Back to news</a>
+        <div class="paper-topbar">
+          <a class="paper-back-crumb" href="../../">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to news</span>
+          </a>
+          <span class="paper-venue-stamp">Academic Visit</span>
+        </div>
         <header class="note-article-header">
           <div class="note-article-hero">
             <div class="note-article-hero-copy">
-              <p class="eyebrow">Academic Visit</p>
+              <div class="paper-hero-dateline">
+                <p class="about-kicker">Academic Visit</p>
+                <time class="paper-post-date" datetime="2023-03-25">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  <span>25 March 2023</span>
+                </time>
+              </div>
               <h1>Academic Visit to Curtin University under Associate Professor Yongze Song</h1>
               <p class="lead narrow">
                 An academic visit record at Curtin University under the supervision of Associate Professor Yongze Song.
@@ -51,7 +63,6 @@
             </figure>
           </div>
           <dl class="note-meta">
-            <div><dt>Date</dt><dd><time datetime="2023-03-25">25 March 2023</time></dd></div>
             <div><dt>Location</dt><dd>Curtin University, Australia</dd></div>
             <div><dt>Type</dt><dd>Academic visit</dd></div>
             <div><dt>Host</dt><dd>Associate Professor Yongze Song</dd></div>

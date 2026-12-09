@@ -11,7 +11,7 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=logo-row-20261026" />
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210f" />
   <script>
     window.MathJax = {
       tex: {
@@ -22,11 +22,11 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script defer src="../../../assets/js/main.js"></script>
+  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210e"></script>
   <script defer src="../../../assets/js/footer.js?v=20261206"></script>
 </head>
 
-<body>
+<body class="paper-showcase-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation">
@@ -52,396 +52,648 @@
   </header>
 
   <main id="main">
-    <article class="paper-detail shell">
-      <a class="back-link" href="../../../publications/">Back to publications</a>
-      <header class="paper-detail-header">
-        <p class="eyebrow">Journal Article</p>
-        <h1>A singularity regression kriging for spatial prediction</h1>
-        <div class="paper-detail-meta">
-          <p class="paper-authors"><span>Authors</span><strong><span class="author-primary">Kai Ren</span>, Yongze
-              Song*, Min Chen, Qiang Yu</strong></p>
-          <p class="paper-journal"><span>Journal</span><cite>GIScience &amp; Remote Sensing</cite>, <time
-              datetime="2026">2026</time></p>
+    <article class="paper-detail paper-monograph shell">
+      <div class="paper-topbar">
+        <a class="paper-back-crumb" href="../../../publications/">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to publications</span>
+        </a>
+        <span class="paper-venue-stamp">GIScience &amp; Remote Sensing</span>
+      </div>
+
+      <header class="paper-hero-grid">
+        <div class="paper-hero-main">
+          <div class="paper-hero-dateline">
+            <p class="about-kicker">Journal Article &middot; First Author</p>
+            <time class="paper-post-date" datetime="2026-07-24">
+              <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+              <span>24 July 2026</span>
+            </time>
+          </div>
+          <h1>A singularity regression kriging for spatial prediction</h1>
+
+          <div class="paper-byline">
+            <p class="paper-byline-authors">
+              <strong class="author-primary">Kai Ren</strong>, Yongze Song*, Min Chen, Qiang Yu
+            </p>
+            <p class="paper-byline-venue">
+              <cite>GIScience &amp; Remote Sensing</cite>, 63(1), 2690341 (<time datetime="2026">2026</time>)
+            </p>
+          </div>
+
+          <div class="paper-keyword-tags" aria-label="Paper keywords">
+            <span class="paper-keyword-label">Keywords</span>
+            <span>Spatial prediction</span>
+            <span>Kriging</span>
+            <span>Singularity</span>
+            <span>Spatial block cross-validation</span>
+            <span>Geochemical mapping</span>
+          </div>
+
+          <div class="paper-action-bar" aria-label="Paper resources and actions">
+            <a class="paper-action-btn is-primary" href="https://doi.org/10.1080/15481603.2026.2690341" target="_blank"
+              rel="noreferrer">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span>Read Paper</span>
+            </a>
+            <a class="paper-action-btn" href="https://github.com/renkaigis/Singularity_Regression_Kriging"
+              target="_blank" rel="noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a class="paper-action-btn" href="https://doi.org/10.6084/m9.figshare.31073173" target="_blank"
+              rel="noreferrer">
+              <i class="fa-solid fa-database" aria-hidden="true"></i>
+              <span>Figshare</span>
+            </a>
+            <a class="paper-action-btn is-warm" href="../../../news/posts/20260820-singregkrig-tutorial/">
+              <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+              <span>R Tutorial</span>
+            </a>
+            <button class="paper-action-btn" type="button" data-copy-bibtex>
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy BibTeX</span>
+            </button>
+          </div>
         </div>
-        <div class="paper-keyword-tags" aria-label="Paper keywords">
-          <span class="paper-keyword-label">Keywords</span>
-          <span>Spatial prediction</span>
-          <span>Kriging</span>
-          <span>Singularity</span>
-          <span>Spatial block cross-validation</span>
-          <span>Geochemical mapping</span>
-        </div>
-        <div class="paper-resource-links" aria-label="Paper resources">
-          <a class="doi-link" href="https://doi.org/10.1080/15481603.2026.2690341" target="_blank" rel="noreferrer">
-            <i class="fa-solid fa-link" aria-hidden="true"></i>
-            https://doi.org/10.1080/15481603.2026.2690341
-          </a>
-        </div>
+
+        <figure class="paper-hero-visual" role="button" tabindex="0"
+          data-fig-src="image/paper/2026-grs-srk/2026-grs-srk-m.jpg"
+          data-fig-label="Graphical Abstract"
+          data-fig-alt="Graphical abstract for Singularity Regression Kriging (SRK)">
+          <div class="paper-hero-visual-stage">
+            <img src="../../../image/paper/2026-grs-srk/2026-grs-srk-m.jpg"
+              alt="Graphical abstract for Singularity Regression Kriging (SRK)" />
+          </div>
+          <figcaption class="paper-hero-visual-bar">
+            <span>Graphical Abstract</span>
+            <span class="paper-zoom-cue" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </figcaption>
+        </figure>
       </header>
 
-      <section class="detail-section">
-        <h2>Overview</h2>
-        <p class="paper-summary">
-          This paper develops singularity regression kriging (SRK) for spatial prediction in
-          heterogeneous environments. SRK derives multi-scale singularity features from
-          environmental covariates, incorporates them into random forest trend estimation, and
-          applies ordinary kriging to the residuals. The model is evaluated through simulations
-          and trace-element mapping of zinc and cobalt in a mineralised region of Western
-          Australia.
-        </p>
-      </section>
+      <div class="paper-body-layout">
+        <aside class="paper-toc-rail" aria-label="Paper navigation and quick facts">
+          <div class="paper-toc-card">
+            <p class="paper-rail-kicker">Contents</p>
+            <nav class="paper-toc-nav" data-paper-toc aria-label="On this page">
+              <a class="is-active" href="#paper-overview"><span>Overview</span><small>01</small></a>
+              <a href="#paper-abstract"><span>Abstract</span><small>02</small></a>
+              <a href="#paper-method"><span>Method</span><small>03</small></a>
+              <a href="#paper-figures"><span>Figures (11)</span><small>04</small></a>
+              <a href="#paper-resources"><span>Data &amp; Funding</span><small>05</small></a>
+            </nav>
 
-      <section class="detail-section">
-        <h2>Abstract</h2>
-        <p class="paper-summary">
-          Accurate spatial prediction remains challenging in heterogeneous environments where
-          environmental variables exhibit nonlinear, multiscale, and non-Gaussian
-          characteristics. Traditional kriging methods rely on simple trend models that cannot
-          adequately capture nonlinear and multiscale spatial structures, leading to degraded
-          prediction performance under complex conditions. This study proposes a singularity
-          regression kriging (SRK) model that explicitly incorporates singularity-based anomaly
-          features derived from environmental covariates into random forest trend estimation,
-          followed by ordinary kriging of the resulting residuals. By computing covariate
-          singularity indices at multiple spatial scales, SRK captures local multiscale
-          heterogeneity without requiring response observations at prediction locations,
-          ensuring robust generalisation under spatial block cross-validation. Simulation
-          experiments demonstrate that SRK consistently improves prediction accuracy relative
-          to ordinary kriging, with particularly significant improvements under skewed and
-          long-tailed distributions. The SRK model is implemented in trace-element mapping of Zn
-          and Co in a mineralised region of Western Australia and evaluated using spatial block
-          cross-validation and parameter sensitivity analysis. Compared with ordinary kriging,
-          regression-based methods, and machine-learning approaches, SRK produces more coherent
-          spatial patterns and reduced prediction uncertainty. These results indicate that
-          explicitly incorporating covariate singularity features into trend estimation enhances
-          both the accuracy and reliability of spatial predictions in heterogeneous
-          environments.
-        </p>
-      </section>
+            <dl class="paper-facts-list">
+              <div>
+                <dt>Date</dt>
+                <dd><time datetime="2026-07-24">24 July 2026</time></dd>
+              </div>
+              <div>
+                <dt>Venue</dt>
+                <dd>GRS (2026) &middot; IF 6.8</dd>
+              </div>
+              <div>
+                <dt>Ranking</dt>
+                <dd>JCR Q1 &middot; CAS 1 区 Top</dd>
+              </div>
+              <div>
+                <dt>Case Study</dt>
+                <dd>Zn &amp; Co, Western Australia</dd>
+              </div>
+              <div>
+                <dt>Validation</dt>
+                <dd>5-fold Spatial Block CV</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
 
-      <section class="detail-section method-section">
-        <h2>Method Implementation</h2>
-        <p class="paper-summary">
-          SRK keeps the regression-kriging decomposition, but changes the trend model by adding
-          singularity information derived from environmental covariates. The singularity indices
-          are calculated from \(X_k\), not from the response \(Z\) and not from random-forest
-          residuals, so they can be evaluated both at sampled locations and at unsampled
-          prediction locations.
-        </p>
-        <div class="method-equation">
-          \[
-          \hat{Z}(\mathbf{s}_0)
-          =
-          \hat{\mu}(\mathbf{s}_0)
-          +
-          \hat{\varepsilon}(\mathbf{s}_0),
-          \qquad
-          \hat{\mu}(\mathbf{s}_0)
-          =
-          g\!\left(\mathcal{F}(\mathbf{s}_0)\right)
-          \]
-        </div>
-
-        <ol class="method-steps">
-          <li class="method-step">
-            <h3>Construct singularity features from environmental covariates</h3>
-            <p>
-              For each environmental covariate \(X_k(\mathbf{s})\), local covariate intensity is
-              measured within neighbourhoods \(A(\mathbf{s},r)\) across multiple spatial scales.
-              In the paper, this intensity is estimated as the mean absolute covariate value in a
-              square window:
-            </p>
-            <div class="method-equation">
-              \[
-              \widehat{C}_k\!\left(A(\mathbf{s},r)\right)
-              =
-              \frac{1}{\left|A(\mathbf{s},r)\right|}
-              \sum_{\mathbf{s}' \in A(\mathbf{s},r)}
-              \left|X_k(\mathbf{s}')\right|
-              \]
+        <div class="paper-main-column">
+          <section class="paper-block paper-overview-card" id="paper-overview">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">01</span>
+              <h2>Overview</h2>
             </div>
-            <p>
-              Repeating this over scales \(r_1 < r_2 < \cdots < r_J\) gives a local log-log relationship: </p>
-                <div class="method-equation">
-                  \[
-                  \log \widehat{C}_k\!\left(A(\mathbf{s},r)\right)
-                  =
-                  \left(\alpha_k(\mathbf{s}) - 2\right)\log r
-                  +
-                  c_k(\mathbf{s})
-                  +
-                  e_{k,r}
-                  \]
-                </div>
-                <p>
-                  The singularity index is then estimated as
-                  \(\alpha_k(\mathbf{s}) = \hat{\beta}_{1,k}(\mathbf{s}) + 2\). A value near 2
-                  represents a locally uniform field, \(\alpha_k(\mathbf{s}) < 2\) indicates local enrichment, and
-                    \(\alpha_k(\mathbf{s})> 2\) indicates local depletion. In the case
-                    study, singularity indices were computed from 2 to 20 km at 2-km intervals. Each
-                    scale required at least three valid neighbouring samples, at least two valid scales
-                    were required for estimation, and near-constant singularity features were removed
-                    using a standard-deviation threshold of 0.5.
-                </p>
-          </li>
-
-          <li class="method-step">
-            <h3>Build the augmented feature matrix</h3>
-            <p>
-              The original covariates and the retained singularity features are combined into one
-              predictor set. If \(q\) singularity features pass the filtering step, the feature
-              vector at location \(\mathbf{s}\) is:
+            <p class="paper-summary">
+              This paper develops <strong>singularity regression kriging (SRK)</strong> for spatial prediction in
+              heterogeneous environments. SRK derives multi-scale singularity features from
+              environmental covariates, incorporates them into random forest trend estimation, and
+              applies ordinary kriging to the residuals. The model is evaluated through simulations
+              and trace-element mapping of zinc and cobalt in a mineralised region of Western
+              Australia.
             </p>
-            <div class="method-equation">
-              \[
-              \mathcal{F}(\mathbf{s})
-              =
-              \left\{
-              X_1(\mathbf{s}),\ldots,X_p(\mathbf{s}),
-              \alpha_{k_1}(\mathbf{s}),\ldots,\alpha_{k_q}(\mathbf{s})
-              \right\}
-              \]
+          </section>
+
+          <section class="paper-block" id="paper-abstract">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">02</span>
+              <h2>Abstract</h2>
             </div>
-            <p>
-              This is the central distinction of SRK: the random forest receives both the original
-              environmental variables and their covariate-based multiscale anomaly descriptors.
+            <p class="paper-summary paper-abstract-copy">
+              Accurate spatial prediction remains challenging in heterogeneous environments where
+              environmental variables exhibit nonlinear, multiscale, and non-Gaussian
+              characteristics. Traditional kriging methods rely on simple trend models that cannot
+              adequately capture nonlinear and multiscale spatial structures, leading to degraded
+              prediction performance under complex conditions. This study proposes a singularity
+              regression kriging (SRK) model that explicitly incorporates singularity-based anomaly
+              features derived from environmental covariates into random forest trend estimation,
+              followed by ordinary kriging of the resulting residuals. By computing covariate
+              singularity indices at multiple spatial scales, SRK captures local multiscale
+              heterogeneity without requiring response observations at prediction locations,
+              ensuring robust generalisation under spatial block cross-validation. Simulation
+              experiments demonstrate that SRK consistently improves prediction accuracy relative
+              to ordinary kriging, with particularly significant improvements under skewed and
+              long-tailed distributions. The SRK model is implemented in trace-element mapping of Zn
+              and Co in a mineralised region of Western Australia and evaluated using spatial block
+              cross-validation and parameter sensitivity analysis. Compared with ordinary kriging,
+              regression-based methods, and machine-learning approaches, SRK produces more coherent
+              spatial patterns and reduced prediction uncertainty. These results indicate that
+              explicitly incorporating covariate singularity features into trend estimation enhances
+              both the accuracy and reliability of spatial predictions in heterogeneous
+              environments.
             </p>
-          </li>
+          </section>
 
-          <li class="method-step">
-            <h3>Estimate the nonlinear trend with random forest</h3>
-            <p>
-              A random forest model \(g(\cdot)\) is trained on the augmented feature matrix to
-              estimate the deterministic trend:
-            </p>
-            <div class="method-equation">
-              \[
-              \hat{\mu}(\mathbf{s}_i)
-              =
-              g\!\left(\mathcal{F}(\mathbf{s}_i)\right)
-              \]
+          <section class="paper-block" id="paper-method">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">03</span>
+              <h2>Method Implementation</h2>
             </div>
-            <p>
-              Because the singularity variables describe local multiscale heterogeneity, the RF
-              trend component can absorb more structured variation before kriging is applied. The
-              real-data implementation used a random forest with 500 trees.
-            </p>
-          </li>
-
-          <li class="method-step">
-            <h3>Calculate residuals at sampled locations</h3>
-            <p>
-              The residual at each observed sample is computed by subtracting the
-              singularity-augmented RF trend from the observed target value:
-            </p>
-            <div class="method-equation">
-              \[
-              \varepsilon(\mathbf{s}_i)
-              =
-              Z(\mathbf{s}_i)
-              -
-              \hat{\mu}(\mathbf{s}_i)
-              \]
-            </div>
-            <p>
-              These residuals are expected to be more concentrated around zero and closer to
-              stationarity than residuals from a model using only the original covariates.
-            </p>
-          </li>
-
-          <li class="method-step">
-            <h3>Interpolate the residuals using ordinary kriging</h3>
-            <p>
-              A variogram is fitted to the residuals, and ordinary kriging estimates the residual
-              component at an unsampled location:
-            </p>
-            <div class="method-equation">
-              \[
-              \hat{\varepsilon}(\mathbf{s}_0)
-              =
-              \sum_{i=1}^{n}
-              \lambda_i\,\varepsilon(\mathbf{s}_i),
-              \qquad
-              \sum_{i=1}^{n}\lambda_i = 1
-              \]
-            </div>
-            <p>
-              In the case study, variogram fitting and residual kriging were implemented with
-              <code>autoKrige</code> from the R package <code>automap</code>, using an isotropic
-              ordinary-kriging setup.
-            </p>
-          </li>
-
-          <li class="method-step">
-            <h3>Combine RF trend and kriged residuals</h3>
-            <p>
-              The final prediction is obtained by adding the random-forest trend and the
-              ordinary-kriging residual estimate:
+            <p class="paper-summary">
+              SRK keeps the regression-kriging decomposition, but changes the trend model by adding
+              singularity information derived from environmental covariates. The singularity indices
+              are calculated from \(X_k\), not from the response \(Z\) and not from random-forest
+              residuals, so they can be evaluated both at sampled locations and at unsampled
+              prediction locations.
             </p>
             <div class="method-equation">
               \[
               \hat{Z}(\mathbf{s}_0)
               =
-              \hat{\mu}_{\mathrm{RF+singularity}}(\mathbf{s}_0)
+              \hat{\mu}(\mathbf{s}_0)
               +
-              \hat{\varepsilon}_{\mathrm{OK}}(\mathbf{s}_0)
+              \hat{\varepsilon}(\mathbf{s}_0),
+              \qquad
+              \hat{\mu}(\mathbf{s}_0)
+              =
+              g\!\left(\mathcal{F}(\mathbf{s}_0)\right)
               \]
             </div>
-            <p>
-              The kriging variance from the residual interpolation also provides a kriging-based
-              uncertainty measure, \(\delta(\mathbf{s}_0)=\sqrt{\sigma_K^2(\mathbf{s}_0)}\).
-              Model performance in the paper was evaluated with 5-fold spatial block
-              cross-validation using a 15 km block size.
-            </p>
-          </li>
-        </ol>
-      </section>
 
-      <section class="detail-section">
-        <h2>Figures and Tables</h2>
-        <div class="detail-gallery paper-asset-grid">
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-01.jpg"
-              alt="Figure 1. Simulated spatial fields with normal, skewed, and long-tailed distributions." />
-            <figcaption>
-              <span>Figure 1. Spatial distributions and histograms of the three simulated datasets: (a) normal, (b)
-                skewed, and (c) long-tailed.</span>
-              <span class="caption-zh">图 1. 正态、偏态和长尾情景下的模拟空间场及数值分布。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-02.jpg"
-              alt="Figure 2. Singularity features, random forest importance, and prediction comparisons in simulation experiments." />
-            <figcaption>
-              <span>Figure 2. Illustration of the SRK modelling process using three simulated datasets, including the
-                normal (a–d), skewed (e–h), and long-tailed (i–l) cases, showing the spatial distribution of the
-                covariate singularity index (a, e, i), the relationship between the singularity index and the response
-                variable for training samples (b, f, j), the random forest variable importance comparing original
-                covariate and singularity features (c, g, k), and comparisons between SRK and ordinary kriging
-                predictions (d, h, l).</span>
-              <span class="caption-zh">图 2. 模拟情景中的协变量奇异性特征、响应关系、随机森林重要性及普通克里金与奇异回归克里金（SRK）预测对比。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-03.jpg"
-              alt="Figure 3. Study area, geology, and zinc and cobalt observations in Western Australia." />
-            <figcaption>
-              <span>Figure 3. Study area in Western Australia (b), lithological distribution (a), and spatial
-                distributions of Zn (c) and Co (d) samples within the study area.</span>
-              <span class="caption-zh">图 3. 西澳大利亚研究区的位置、地质背景以及 Zn 和 Co 观测值的空间分布。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card is-expanded-figure">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-04.jpg"
-              alt="Figure 4. Workflow of singularity regression kriging modelling and validation." />
-            <figcaption>
-              <span>Figure 4. Workflow of the singularity regression kriging (SRK) model for trace element prediction in
-                a mining region.</span>
-              <span class="caption-zh">图 4. 矿区微量元素预测的奇异回归克里金（SRK）模型工作流程。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-05.jpg"
-              alt="Figure 5. Spearman correlations among trace elements and environmental covariates." />
-            <figcaption>
-              <span>Figure 5. Spearman correlation matrices between trace elements and explanatory variables for (a) Zn
-                and (b) Co.</span>
-              <span class="caption-zh">图 5. Zn、Co、岩性变量、高程、坡度和坡向之间的 Spearman 相关矩阵。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-06.jpg"
-              alt="Figure 6. Covariate singularity maps, feature importance, residual distributions, and relationships with observations." />
-            <figcaption>
-              <span>Figure 6. Analysis of covariate singularity features and residual improvement in the SRK model for
-                Zn (a–d) and Co (e–h). (a, e) Spatial distributions of the selected covariate singularity feature,
-                <em>sv(hm)</em>. (b, f) Random forest variable importance, showing the relative contribution of original
-                covariates and singularity features. (c, g) Residual density distributions for RF and SRK, illustrating
-                the effect of singularity feature augmentation on residual concentration and spread. (d, h)
-                Relationships between the singularity feature <em>sv_hm</em> and the observed element concentration,
-                with the fitted trend line and correlation coefficient shown.</span>
-              <span class="caption-zh">图 6. Zn 和 Co 的协变量奇异性特征、随机森林重要性、残差分布及奇异性值与观测值的关系。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card is-expanded-figure">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-07.jpg"
-              alt="Figure 7. Sensitivity analysis of singularity scale and threshold parameters." />
-            <figcaption>
-              <span>Figure 7. Sensitivity analysis of the SRK model under different parameter combinations for Zn and
-                Co. (a, c) Heatmaps of mean R<sup>2</sup> for Zn and Co, respectively, across combinations of maximum
-                singularity scale and singularity feature selection threshold. (b, d) Heatmaps of mean RMSE for Zn and
-                Co, respectively, under the same parameter settings. (e) Relative changes in R<sup>2</sup> and RMSE with
-                respect to the baseline parameter settings with the maximum singularity scale of 20 km and singularity
-                selection threshold of 0.5 for Zn and Co, with dashed lines indicating the ±5% range used to assess
-                model robustness.</span>
-              <span class="caption-zh">图 7. Zn 和 Co 预测性能对最大奇异性尺度与奇异性阈值参数的敏感性。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-08.jpg"
-              alt="Figure 8. Observed versus predicted zinc and cobalt values for six spatial prediction methods." />
-            <figcaption>
-              <span>Figure 8. Comparisons between observations and predictions of Zn and Co concentrations for the
-                validation data under spatial block cross-validation of the SRK and benchmark models (OK, IDW, LM, RF,
-                and RFK).</span>
-              <span class="caption-zh">图 8. 普通克里金、反距离加权、线性模型、随机森林、随机森林克里金与 SRK 的 Zn 和 Co 观测值与预测值对比。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-09.jpg"
-              alt="Figure 9. Spatial prediction maps of zinc and cobalt from six methods." />
-            <figcaption>
-              <span>Figure 9. Spatial predictions of trace elements, Zn (a) and Co (b), in the study area using the SRK
-                model and benchmark methods (OK, IDW, LM, RF, and RFK). For each element, the six prediction maps are
-                displayed using a unified colour scale to ensure direct visual comparability across models.</span>
-              <span class="caption-zh">图 9. SRK 与五种对比方法生成的 Zn 和 Co 空间预测图。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-10.jpg"
-              alt="Figure 10. Cross-section comparison of zinc and cobalt predictions." />
-            <figcaption>
-              <span>Figure 10. Comparisons of predicted Zn and Co concentrations derived from SRK and benchmark models
-                along a horizontal cross-section at <em>y</em> = −3733945 m in the study area.</span>
-              <span class="caption-zh">图 10. 六种空间预测方法得到的 Zn 和 Co 预测结果剖面对比。</span>
-            </figcaption>
-          </figure>
-          <figure class="paper-asset-card">
-            <img class="paper-asset-image" src="../../../image/paper/2026-grs-srk/Fig-11.jpg"
-              alt="Figure 11. Prediction uncertainty comparison between random forest kriging and singularity regression kriging." />
-            <figcaption>
-              <span>Figure 11. Uncertainty analysis and comparison between the SRK and RFK models for Zn and Co
-                prediction. (a, d) Spatial distributions of prediction uncertainty derived from the RFK and SRK models
-                for Zn and Co, respectively. (b, e) Probability density distributions of uncertainty values for RFK and
-                SRK, with dashed lines indicating mean uncertainty levels. (c, f) Spatial differences in uncertainty,
-                defined as Δ = δ<sub>RFK</sub> − δ<sub>SRK</sub>, where positive values indicate lower uncertainty for
-                SRK than for RFK.</span>
-              <span class="caption-zh">图 11. Zn 和 Co 预测中随机森林克里金与 SRK 不确定性的空间分布及统计分布对比。</span>
-            </figcaption>
-          </figure>
+            <ol class="paper-method-ledger">
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">01</span>
+                <div class="paper-step-body">
+                  <h3>Construct singularity features from environmental covariates</h3>
+                  <p>
+                    For each environmental covariate \(X_k(\mathbf{s})\), local covariate intensity is
+                    measured within neighbourhoods \(A(\mathbf{s},r)\) across multiple spatial scales.
+                    In the paper, this intensity is estimated as the mean absolute covariate value in a
+                    square window:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \widehat{C}_k\!\left(A(\mathbf{s},r)\right)
+                    =
+                    \frac{1}{\left|A(\mathbf{s},r)\right|}
+                    \sum_{\mathbf{s}' \in A(\mathbf{s},r)}
+                    \left|X_k(\mathbf{s}')\right|
+                    \]
+                  </div>
+                  <p>
+                    Repeating this over scales \(r_1 &lt; r_2 &lt; \cdots &lt; r_J\) gives a local log-log relationship:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \log \widehat{C}_k\!\left(A(\mathbf{s},r)\right)
+                    =
+                    \left(\alpha_k(\mathbf{s}) - 2\right)\log r
+                    +
+                    c_k(\mathbf{s})
+                    +
+                    e_{k,r}
+                    \]
+                  </div>
+                  <p>
+                    The singularity index is then estimated as
+                    \(\alpha_k(\mathbf{s}) = \hat{\beta}_{1,k}(\mathbf{s}) + 2\). A value near 2
+                    represents a locally uniform field, \(\alpha_k(\mathbf{s}) &lt; 2\) indicates local enrichment, and
+                    \(\alpha_k(\mathbf{s}) &gt; 2\) indicates local depletion. In the case
+                    study, singularity indices were computed from 2 to 20 km at 2-km intervals. Each
+                    scale required at least three valid neighbouring samples, at least two valid scales
+                    were required for estimation, and near-constant singularity features were removed
+                    using a standard-deviation threshold of 0.5.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">02</span>
+                <div class="paper-step-body">
+                  <h3>Build the augmented feature matrix</h3>
+                  <p>
+                    The original covariates and the retained singularity features are combined into one
+                    predictor set. If \(q\) singularity features pass the filtering step, the feature
+                    vector at location \(\mathbf{s}\) is:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \mathcal{F}(\mathbf{s})
+                    =
+                    \left\{
+                    X_1(\mathbf{s}),\ldots,X_p(\mathbf{s}),
+                    \alpha_{k_1}(\mathbf{s}),\ldots,\alpha_{k_q}(\mathbf{s})
+                    \right\}
+                    \]
+                  </div>
+                  <p>
+                    This is the central distinction of SRK: the random forest receives both the original
+                    environmental variables and their covariate-based multiscale anomaly descriptors.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">03</span>
+                <div class="paper-step-body">
+                  <h3>Estimate the nonlinear trend with random forest</h3>
+                  <p>
+                    A random forest model \(g(\cdot)\) is trained on the augmented feature matrix to
+                    estimate the deterministic trend:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \hat{\mu}(\mathbf{s}_i)
+                    =
+                    g\!\left(\mathcal{F}(\mathbf{s}_i)\right)
+                    \]
+                  </div>
+                  <p>
+                    Because the singularity variables describe local multiscale heterogeneity, the RF
+                    trend component can absorb more structured variation before kriging is applied. The
+                    real-data implementation used a random forest with 500 trees.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">04</span>
+                <div class="paper-step-body">
+                  <h3>Calculate residuals at sampled locations</h3>
+                  <p>
+                    The residual at each observed sample is computed by subtracting the
+                    singularity-augmented RF trend from the observed target value:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \varepsilon(\mathbf{s}_i)
+                    =
+                    Z(\mathbf{s}_i)
+                    -
+                    \hat{\mu}(\mathbf{s}_i)
+                    \]
+                  </div>
+                  <p>
+                    These residuals are expected to be more concentrated around zero and closer to
+                    stationarity than residuals from a model using only the original covariates.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">05</span>
+                <div class="paper-step-body">
+                  <h3>Interpolate the residuals using ordinary kriging</h3>
+                  <p>
+                    A variogram is fitted to the residuals, and ordinary kriging estimates the residual
+                    component at an unsampled location:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \hat{\varepsilon}(\mathbf{s}_0)
+                    =
+                    \sum_{i=1}^{n}
+                    \lambda_i\,\varepsilon(\mathbf{s}_i),
+                    \qquad
+                    \sum_{i=1}^{n}\lambda_i = 1
+                    \]
+                  </div>
+                  <p>
+                    In the case study, variogram fitting and residual kriging were implemented with
+                    <code>autoKrige</code> from the R package <code>automap</code>, using an isotropic
+                    ordinary-kriging setup.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">06</span>
+                <div class="paper-step-body">
+                  <h3>Combine RF trend and kriged residuals</h3>
+                  <p>
+                    The final prediction is obtained by adding the random-forest trend and the
+                    ordinary-kriging residual estimate:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \hat{Z}(\mathbf{s}_0)
+                    =
+                    \hat{\mu}_{\mathrm{RF+singularity}}(\mathbf{s}_0)
+                    +
+                    \hat{\varepsilon}_{\mathrm{OK}}(\mathbf{s}_0)
+                    \]
+                  </div>
+                  <p>
+                    The kriging variance from the residual interpolation also provides a kriging-based
+                    uncertainty measure, \(\delta(\mathbf{s}_0)=\sqrt{\sigma_K^2(\mathbf{s}_0)}\).
+                    Model performance in the paper was evaluated with 5-fold spatial block
+                    cross-validation using a 15 km block size.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="paper-block" id="paper-figures">
+            <div class="paper-block-head paper-block-head-split">
+              <div class="paper-block-head-left">
+                <span class="paper-block-num" aria-hidden="true">04</span>
+                <h2>Figures</h2>
+              </div>
+            </div>
+
+            <div class="paper-fig-grid">
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-01.jpg"
+                data-fig-label="Fig. 01"
+                data-fig-alt="Figure 1. Simulated spatial fields with normal, skewed, and long-tailed distributions.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-01.jpg" loading="lazy"
+                    alt="Figure 1. Simulated spatial fields with normal, skewed, and long-tailed distributions." />
+                  <span class="paper-fig-badge">Fig. 01</span>
+                </div>
+                <figcaption>
+                  <span>Figure 1. Spatial distributions and histograms of the three simulated datasets: (a) normal, (b) skewed, and (c) long-tailed.</span>
+                  <span class="caption-zh">图 1. 正态、偏态和长尾情景下的模拟空间场及数值分布。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-02.jpg"
+                data-fig-label="Fig. 02"
+                data-fig-alt="Figure 2. Singularity features, random forest importance, and prediction comparisons in simulation experiments.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-02.jpg" loading="lazy"
+                    alt="Figure 2. Singularity features, random forest importance, and prediction comparisons in simulation experiments." />
+                  <span class="paper-fig-badge">Fig. 02</span>
+                </div>
+                <figcaption>
+                  <span>Figure 2. Illustration of the SRK modelling process using three simulated datasets, including the normal (a–d), skewed (e–h), and long-tailed (i–l) cases, showing the spatial distribution of the covariate singularity index (a, e, i), the relationship between the singularity index and the response variable for training samples (b, f, j), the random forest variable importance comparing original covariate and singularity features (c, g, k), and comparisons between SRK and ordinary kriging predictions (d, h, l).</span>
+                  <span class="caption-zh">图 2. 模拟情景中的协变量奇异性特征、响应关系、随机森林重要性及普通克里金与奇异回归克里金（SRK）预测对比。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-03.jpg"
+                data-fig-label="Fig. 03"
+                data-fig-alt="Figure 3. Study area, geology, and zinc and cobalt observations in Western Australia.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-03.jpg" loading="lazy"
+                    alt="Figure 3. Study area, geology, and zinc and cobalt observations in Western Australia." />
+                  <span class="paper-fig-badge">Fig. 03</span>
+                </div>
+                <figcaption>
+                  <span>Figure 3. Study area in Western Australia (b), lithological distribution (a), and spatial distributions of Zn (c) and Co (d) samples within the study area.</span>
+                  <span class="caption-zh">图 3. 西澳大利亚研究区的位置、地质背景以及 Zn 和 Co 观测值的空间分布。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-04.jpg"
+                data-fig-label="Fig. 04"
+                data-fig-alt="Figure 4. Workflow of singularity regression kriging modelling and validation.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-04.jpg" loading="lazy"
+                    alt="Figure 4. Workflow of singularity regression kriging modelling and validation." />
+                  <span class="paper-fig-badge">Fig. 04</span>
+                </div>
+                <figcaption>
+                  <span>Figure 4. Workflow of the singularity regression kriging (SRK) model for trace element prediction in a mining region.</span>
+                  <span class="caption-zh">图 4. 矿区微量元素预测的奇异回归克里金（SRK）模型工作流程。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-05.jpg"
+                data-fig-label="Fig. 05"
+                data-fig-alt="Figure 5. Spearman correlations among trace elements and environmental covariates.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-05.jpg" loading="lazy"
+                    alt="Figure 5. Spearman correlations among trace elements and environmental covariates." />
+                  <span class="paper-fig-badge">Fig. 05</span>
+                </div>
+                <figcaption>
+                  <span>Figure 5. Spearman correlation matrices between trace elements and explanatory variables for (a) Zn and (b) Co.</span>
+                  <span class="caption-zh">图 5. Zn、Co、岩性变量、高程、坡度和坡向之间的 Spearman 相关矩阵。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-06.jpg"
+                data-fig-label="Fig. 06"
+                data-fig-alt="Figure 6. Covariate singularity maps, feature importance, residual distributions, and relationships with observations.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-06.jpg" loading="lazy"
+                    alt="Figure 6. Covariate singularity maps, feature importance, residual distributions, and relationships with observations." />
+                  <span class="paper-fig-badge">Fig. 06</span>
+                </div>
+                <figcaption>
+                  <span>Figure 6. Analysis of covariate singularity features and residual improvement in the SRK model for Zn (a–d) and Co (e–h). (a, e) Spatial distributions of the selected covariate singularity feature, <em>sv(hm)</em>. (b, f) Random forest variable importance, showing the relative contribution of original covariates and singularity features. (c, g) Residual density distributions for RF and SRK, illustrating the effect of singularity feature augmentation on residual concentration and spread. (d, h) Relationships between the singularity feature <em>sv_hm</em> and the observed element concentration, with the fitted trend line and correlation coefficient shown.</span>
+                  <span class="caption-zh">图 6. Zn 和 Co 的协变量奇异性特征、随机森林重要性、残差分布及奇异性值与观测值的关系。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-07.jpg"
+                data-fig-label="Fig. 07"
+                data-fig-alt="Figure 7. Sensitivity analysis of singularity scale and threshold parameters.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-07.jpg" loading="lazy"
+                    alt="Figure 7. Sensitivity analysis of singularity scale and threshold parameters." />
+                  <span class="paper-fig-badge">Fig. 07</span>
+                </div>
+                <figcaption>
+                  <span>Figure 7. Sensitivity analysis of the SRK model under different parameter combinations for Zn and Co. (a, c) Heatmaps of mean R<sup>2</sup> for Zn and Co, respectively, across combinations of maximum singularity scale and singularity feature selection threshold. (b, d) Heatmaps of mean RMSE for Zn and Co, respectively, under the same parameter settings. (e) Relative changes in R<sup>2</sup> and RMSE with respect to the baseline parameter settings with the maximum singularity scale of 20 km and singularity selection threshold of 0.5 for Zn and Co, with dashed lines indicating the ±5% range used to assess model robustness.</span>
+                  <span class="caption-zh">图 7. Zn 和 Co 预测性能对最大奇异性尺度与奇异性阈值参数的敏感性。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-08.jpg"
+                data-fig-label="Fig. 08"
+                data-fig-alt="Figure 8. Observed versus predicted zinc and cobalt values for six spatial prediction methods.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-08.jpg" loading="lazy"
+                    alt="Figure 8. Observed versus predicted zinc and cobalt values for six spatial prediction methods." />
+                  <span class="paper-fig-badge">Fig. 08</span>
+                </div>
+                <figcaption>
+                  <span>Figure 8. Comparisons between observations and predictions of Zn and Co concentrations for the validation data under spatial block cross-validation of the SRK and benchmark models (OK, IDW, LM, RF, and RFK).</span>
+                  <span class="caption-zh">图 8. 普通克里金、反距离加权、线性模型、随机森林、随机森林克里金与 SRK 的 Zn 和 Co 观测值与预测值对比。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-09.jpg"
+                data-fig-label="Fig. 09"
+                data-fig-alt="Figure 9. Spatial prediction maps of zinc and cobalt from six methods.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-09.jpg" loading="lazy"
+                    alt="Figure 9. Spatial prediction maps of zinc and cobalt from six methods." />
+                  <span class="paper-fig-badge">Fig. 09</span>
+                </div>
+                <figcaption>
+                  <span>Figure 9. Spatial predictions of trace elements, Zn (a) and Co (b), in the study area using the SRK model and benchmark methods (OK, IDW, LM, RF, and RFK). For each element, the six prediction maps are displayed using a unified colour scale to ensure direct visual comparability across models.</span>
+                  <span class="caption-zh">图 9. SRK 与五种对比方法生成的 Zn 和 Co 空间预测图。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-10.jpg"
+                data-fig-label="Fig. 10"
+                data-fig-alt="Figure 10. Cross-section comparison of zinc and cobalt predictions.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-10.jpg" loading="lazy"
+                    alt="Figure 10. Cross-section comparison of zinc and cobalt predictions." />
+                  <span class="paper-fig-badge">Fig. 10</span>
+                </div>
+                <figcaption>
+                  <span>Figure 10. Comparisons of predicted Zn and Co concentrations derived from SRK and benchmark models along a horizontal cross-section at <em>y</em> = −3733945 m in the study area.</span>
+                  <span class="caption-zh">图 10. 六种空间预测方法得到的 Zn 和 Co 预测结果剖面对比。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card is-wide-figure" role="button" tabindex="0"
+                data-fig-src="image/paper/2026-grs-srk/Fig-11.jpg"
+                data-fig-label="Fig. 11"
+                data-fig-alt="Figure 11. Prediction uncertainty comparison between random forest kriging and singularity regression kriging.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2026-grs-srk/Fig-11.jpg" loading="lazy"
+                    alt="Figure 11. Prediction uncertainty comparison between random forest kriging and singularity regression kriging." />
+                  <span class="paper-fig-badge">Fig. 11</span>
+                </div>
+                <figcaption>
+                  <span>Figure 11. Uncertainty analysis and comparison between the SRK and RFK models for Zn and Co prediction. (a, d) Spatial distributions of prediction uncertainty derived from the RFK and SRK models for Zn and Co, respectively. (b, e) Probability density distributions of uncertainty values for RFK and SRK, with dashed lines indicating mean uncertainty levels. (c, f) Spatial differences in uncertainty, defined as Δ = δ<sub>RFK</sub> − δ<sub>SRK</sub>, where positive values indicate lower uncertainty for SRK than for RFK.</span>
+                  <span class="caption-zh">图 11. Zn 和 Co 预测中随机森林克里金与 SRK 不确定性的空间分布及统计分布对比。</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="paper-block" id="paper-resources">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">05</span>
+              <h2>Data, Code &amp; Funding</h2>
+            </div>
+
+            <div class="paper-end-grid">
+              <div class="paper-end-card">
+                <p class="paper-end-kicker">Open Science</p>
+                <h3>Data &amp; Code Availability</h3>
+                <p class="paper-end-desc">
+                  All datasets, simulation scripts, and the SingRegKrig workflow supporting this study are openly available.
+                </p>
+                <div class="paper-end-links">
+                  <a class="paper-end-link" href="https://github.com/renkaigis/Singularity_Regression_Kriging"
+                    target="_blank" rel="noreferrer">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span><strong>GitHub Repository</strong><small>renkaigis/Singularity_Regression_Kriging</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square paper-end-arrow" aria-hidden="true"></i>
+                  </a>
+                  <a class="paper-end-link" href="https://doi.org/10.6084/m9.figshare.31073173"
+                    target="_blank" rel="noreferrer">
+                    <i class="fa-solid fa-database" aria-hidden="true"></i>
+                    <span><strong>Figshare Archive</strong><small>10.6084/m9.figshare.31073173</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square paper-end-arrow" aria-hidden="true"></i>
+                  </a>
+                  <a class="paper-end-link" href="../../../news/posts/20260820-singregkrig-tutorial/">
+                    <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                    <span><strong>SingRegKrig R Tutorial</strong><small>End-to-end R package guide</small></span>
+                    <i class="fa-solid fa-arrow-right paper-end-arrow" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="paper-end-card">
+                <p class="paper-end-kicker">Support &amp; Citation</p>
+                <h3>Funding &amp; BibTeX</h3>
+                <p class="paper-end-desc">
+                  Supported by the National Natural Science Foundation of China (Grant No. <strong>42325107</strong>)
+                  and the Natural Science Foundation of Inner Mongolia Autonomous Region of China
+                  (<strong>2024QN03070</strong>).
+                </p>
+                <pre class="paper-bibtex-block" id="paper-bibtex"><code>@article{ren2026srk,
+  author  = {Ren, Kai and Song, Yongze and Chen, Min and Yu, Qiang},
+  title   = {A singularity regression kriging for spatial prediction},
+  journal = {GIScience \&amp; Remote Sensing},
+  year    = {2026},
+  volume  = {63},
+  number  = {1},
+  pages   = {2690341},
+  doi     = {10.1080/15481603.2026.2690341}
+}</code></pre>
+                <button class="paper-action-btn paper-bibtex-copy-btn" type="button" data-copy-bibtex>
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  <span>Copy BibTeX</span>
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
-      <section class="detail-section">
-        <h2>Data and Code Availability</h2>
-        <p class="paper-summary">
-          The data and code supporting this study are publicly available through both Figshare and GitHub.
-        </p>
-        <ul class="plain-list paper-resource-list">
-          <li><strong>Figshare:</strong> <a href="https://doi.org/10.6084/m9.figshare.31073173" target="_blank"
-              rel="noreferrer">https://doi.org/10.6084/m9.figshare.31073173</a></li>
-          <li><strong>GitHub:</strong> <a href="https://github.com/renkaigis/Singularity_Regression_Kriging"
-              target="_blank" rel="noreferrer">https://github.com/renkaigis/Singularity_Regression_Kriging</a></li>
-        </ul>
-      </section>
+      <dialog class="paper-figure-viewer" id="paper-figure-viewer" aria-labelledby="pfv-label">
+        <div class="pfv-shell">
+          <div class="pfv-bar">
+            <div class="pfv-bar-left">
+              <span class="pfv-badge" id="pfv-label">Fig. 01</span>
+              <span class="pfv-counter" id="pfv-counter">1 / 12</span>
+            </div>
+            <div class="pfv-bar-actions">
+              <button class="pfv-btn" type="button" id="pfv-zoom" aria-pressed="false" title="Toggle 100% zoom">
+                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                <span>Zoom</span>
+              </button>
+              <a class="pfv-btn" id="pfv-open-raw" href="#" target="_blank" rel="noreferrer" title="Open original image">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span>Original</span>
+              </a>
+              <button class="pfv-btn is-icon" type="button" id="pfv-prev" aria-label="Previous figure">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button class="pfv-btn is-icon" type="button" id="pfv-next" aria-label="Next figure">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+              <button class="pfv-btn is-icon is-close" type="button" id="pfv-close" aria-label="Close figure viewer">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
 
-      <section class="detail-section">
-        <h2>Funding</h2>
-        <p class="paper-summary">
-          This work was supported by the National Natural Science Foundation of China
-          (Grant No. 42325107) and the Natural Science
-          Foundation of Inner Mongolia Autonomous Region of China (2024QN03070).
-        </p>
-      </section>
+          <div class="pfv-stage" id="pfv-stage">
+            <button class="pfv-side-nav is-prev" type="button" id="pfv-side-prev" aria-label="Previous figure">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <img id="pfv-image" src="" alt="" />
+            <button class="pfv-side-nav is-next" type="button" id="pfv-side-next" aria-label="Next figure">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="pfv-caption" id="pfv-caption"></div>
+        </div>
+      </dialog>
     </article>
   </main>
 

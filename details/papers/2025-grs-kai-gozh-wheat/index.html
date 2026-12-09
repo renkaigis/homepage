@@ -1,61 +1,87 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wheat Production Disparities | Kai Ren</title>
-    <meta name="description" content="Paper detail page for geospatial machine learning analysis of wheat production disparities." />
-    <link rel="icon" href="../../../image/mine/favicon.ico" type="image/x-icon" />
-    <script>
-      (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {} })();
-    </script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../../../assets/css/styles.css?v=logo-row-20261026" />
-    <script>
-      window.MathJax = {
-        tex: {
-          inlineMath: [["\\(", "\\)"], ["$", "$"]],
-          displayMath: [["\\[", "\\]"]]
-        },
-        svg: { fontCache: "global" }
-      };
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-    <script defer src="../../../assets/js/main.js"></script>
-    <script defer src="../../../assets/js/footer.js?v=20261206"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav shell" aria-label="Main navigation">
-        <a class="brand" href="../../../" aria-label="Homepage"><img class="brand-logo brand-logo-day" src="../../../image/mine/logo_day.png" alt="" /><img class="brand-logo brand-logo-night" src="../../../image/mine/logo_night.png" alt="" /><span class="brand-name">Kai Ren</span></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
-        <div class="nav-links" id="site-menu">
-          <a href="../../../"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
-          <a href="../../../about/"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About</span></a>
-          <a href="../../../publications/" aria-current="page"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Publications</span></a>
-          <a href="../../../projects/"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
-          <a href="../../../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
-        </div>
-      </nav>
-    </header>
-    <main id="main">
-      <article class="paper-detail shell">
-        <a class="back-link" href="../../../publications/">Back to publications</a>
-        <header class="paper-detail-header">
-          <p class="eyebrow">Journal Article</p>
-          <h1>Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model</h1>
-          <div class="paper-detail-meta">
-            <p class="paper-authors"><span>Authors</span><strong><span class="author-primary">Kai Ren</span>, Yongze Song*, Linchao Li, Francesco Mancini, Zhuoyao Xiao, Xueyuan Zhang, Rui Qu, Qiang Yu*</strong></p>
-            <p class="paper-journal"><span>Journal</span><cite>GIScience &amp; Remote Sensing</cite>, <time>2025</time></p>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wheat Production Disparities | Kai Ren</title>
+  <meta name="description"
+    content="Paper detail page for geospatial machine learning analysis of wheat production disparities." />
+  <link rel="icon" href="../../../image/mine/favicon.ico" type="image/x-icon" />
+  <script>
+    (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210f" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"], ["$", "$"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210e"></script>
+  <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+</head>
+
+<body class="paper-showcase-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="../../../" aria-label="Homepage"><img class="brand-logo brand-logo-day"
+          src="../../../image/mine/logo_day.png" alt="" /><img class="brand-logo brand-logo-night"
+          src="../../../image/mine/logo_night.png" alt="" /><span class="brand-name">Kai Ren</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <div class="nav-links" id="site-menu">
+        <a href="../../../"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="../../../about/"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About</span></a>
+        <a href="../../../publications/" aria-current="page"><i class="fa-solid fa-book-open"
+            aria-hidden="true"></i><span>Publications</span></a>
+        <a href="../../../projects/"><i class="fa-solid fa-diagram-project"
+            aria-hidden="true"></i><span>Projects</span></a>
+        <a href="../../../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
+          title="Toggle dark mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="paper-detail paper-monograph shell">
+      <div class="paper-topbar">
+        <a class="paper-back-crumb" href="../../../publications/">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to publications</span>
+        </a>
+        <span class="paper-venue-stamp">GIScience &amp; Remote Sensing</span>
+      </div>
+
+      <header class="paper-hero-grid">
+        <div class="paper-hero-main">
+          <div class="paper-hero-dateline">
+            <p class="about-kicker">Journal Article &middot; First Author</p>
+            <time class="paper-post-date" datetime="2025-07-14">
+              <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+              <span>14 July 2025</span>
+            </time>
           </div>
+          <h1>Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model</h1>
+
+          <div class="paper-byline">
+            <p class="paper-byline-authors">
+              <strong class="author-primary">Kai Ren</strong>, Yongze Song*, Linchao Li, Francesco Mancini, Zhuoyao Xiao, Xueyuan Zhang, Rui Qu, Qiang Yu*
+            </p>
+            <p class="paper-byline-venue">
+              <cite>GIScience &amp; Remote Sensing</cite>, 62(1), 2533487 (<time datetime="2025">2025</time>)
+            </p>
+          </div>
+
           <div class="paper-keyword-tags" aria-label="Paper keywords">
             <span class="paper-keyword-label">Keywords</span>
             <span>Agricultural remote sensing</span>
@@ -64,291 +90,578 @@
             <span>Geographical detector</span>
             <span>Geospatial intelligence</span>
           </div>
-          <a class="doi-link" href="https://doi.org/10.1080/15481603.2025.2533487" target="_blank" rel="noreferrer">
-            <i class="fa-solid fa-link" aria-hidden="true"></i>
-            https://doi.org/10.1080/15481603.2025.2533487
-          </a>
-        </header>
 
-        <section class="detail-section">
-          <h2>Overview</h2>
-          <p class="paper-summary">
-            This paper builds a geospatial machine learning workflow that combines hotspot
-            detection, geographically optimal zones-based heterogeneity (GOZH), and determinant
-            interaction analysis to explain why wheat production varies across Australia and how
-            the dominant controls changed between 2016 and 2021.
-          </p>
-        </section>
-
-        <section class="detail-section">
-          <h2>Abstract</h2>
-          <p class="paper-summary">
-            Wheat production is crucial in global food security and sustainable development,
-            especially under severe global climate change, frequent extreme weather events, and
-            significant population growth worldwide. A deeper understanding of spatial variation in
-            wheat production and its determining factors is essential for implementing different
-            cultivation practices, water and fertilizer management, and adaptive variety selection
-            across different regions. However, existing methods primarily focus on identifying
-            single-variable factors while lacking geographical spatial characteristics, which may
-            lead to an incomplete exploration of spatial disparities in wheat production,
-            predictions, and responses to changes in determining factors. This study develops a
-            geospatial machine learning model by integrating spatial autocorrelation, spatial
-            stratified heterogeneity, and decision tree learning to identify spatial disparities of
-            wheat production and their determinants. The model is applied to wheat production
-            analysis in Australia, the world's fifth wheat-producing country in 2022. First, a
-            spatial autocorrelation method is employed to identify hotspot areas of wheat production
-            in Australia. Next, the geographically optimal zones-based heterogeneity (GOZH) model,
-            which integrates spatial stratified heterogeneity and decision tree learning, is used
-            to identify determinants and their interactions that drive spatial disparities in wheat
-            production. Finally, the developed geospatial machine learning model is evaluated by
-            comparing its effectiveness with the commonly used geographical detector model. The
-            results demonstrate pronounced spatial heterogeneity in Australian wheat production
-            driven by environmental, climatic, and soil factors and their interactions. Identifying
-            these spatial determinants enables more efficient crop management - such as targeted
-            sub-regional practices, climate-adaptive variety selection, and soil health strategies
-            - thereby supporting food security and sustainable agricultural systems.
-          </p>
-        </section>
-
-        <section class="detail-section method-section">
-          <h2>Method Implementation</h2>
-          <p class="paper-summary">
-            The implementation combines spatial autocorrelation diagnostics, geographically optimal
-            zones-based heterogeneity (GOZH), and a geographical detector comparison to explain
-            spatial disparities in Australian wheat production.
-          </p>
-          <ol class="method-steps">
-            <li class="method-step">
-              <strong>Preprocess wheat production and explanatory variables.</strong>
-              Wheat production and 20 explanatory variables are aligned to Local Government Areas
-              (LGAs). Climate, soil, geographic, and environmental variables are standardized by LGA
-              means; temperature is converted from Kelvin to Celsius; soil outliers are removed using
-              a 2.5 standard deviation threshold; and PCA is used to reduce layered soil attributes.
-            </li>
-            <li class="method-step">
-              <strong>Identify spatial clustering in the response variable.</strong>
-              Global Moran's I is used to test whether wheat production is spatially clustered, while
-              LISA/local Moran's I identifies hotspot, cold spot, and non-significant regions:
-              <div class="method-equation">
-                \[
-                I =
-                \frac{
-                  n\sum_{i=1}^{n}\sum_{j=1}^{n}w_{ij}(x_i-\bar{x})(x_j-\bar{x})
-                }{
-                  \sum_{i=1}^{n}\sum_{j=1}^{n}w_{ij}\sum_{i=1}^{n}(x_i-\bar{x})^2
-                }
-                \]
-              </div>
-              <div class="method-equation">
-                \[
-                I_i =
-                \frac{x_i-\bar{x}}{s^2}
-                \sum_{j=1}^{n}w_{ij}(x_j-\bar{x})
-                \]
-              </div>
-            </li>
-            <li class="method-step">
-              <strong>Measure the explanatory power of individual determinants.</strong>
-              The geographical detector framework evaluates how strongly each stratified
-              explanatory variable explains wheat production using the power of determinants (PD):
-              <div class="method-equation">
-                \[
-                PD =
-                1 -
-                \frac{\sum_{z=1}^{h}N_z\sigma_z^2}{N\sigma^2}
-                =
-                1 - \frac{SSW}{SST}
-                \]
-              </div>
-              A larger PD indicates stronger explanatory power for the spatial heterogeneity of
-              wheat production.
-            </li>
-            <li class="method-step">
-              <strong>Delineate geographically optimal zones with GOZH.</strong>
-              GOZH uses decision-tree-based spatial discretization to search for zones that maximize
-              between-zone differences while minimizing within-zone variation. Its optimal power of
-              determinants is written as:
-              <div class="method-equation">
-                \[
-                \Omega =
-                \max(PD) =
-                \gamma(X,D) =
-                1 - \frac{\min(SSW_{X,D})}{SST}
-                \]
-              </div>
-              <div class="method-equation">
-                \[
-                \min(SSW_{X,D}) =
-                \min\left\{
-                \sum_{z=1}^{h}\sum_{j=1}^{N_z}(y_{zj}-\bar{c}_z)^2
-                \right\}
-                \]
-              </div>
-              In the wheat case study, LGAs are recursively split with the 20 explanatory variables,
-              using a minimum node size of 10 LGAs to avoid excessive partitioning.
-            </li>
-            <li class="method-step">
-              <strong>Evaluate interaction effects at multiple spatial scales.</strong>
-              The GOZH model is run for Australia as a whole, hotspot and non-hotspot regions, and
-              individual states. The resulting \(\Omega\) values quantify the combined influence of
-              geographic, climatic, soil, and environmental determinants under different spatial
-              contexts.
-            </li>
-            <li class="method-step">
-              <strong>Validate the model against OPGD.</strong>
-              The same response and explanatory variables are analyzed with the optimal
-              parameters-based geographical detector (OPGD). GOZH and OPGD are compared through
-              individual-variable PD values, principal-variable stratification curves, and overall PD
-              values to assess whether GOZH better explains wheat-production disparities.
-            </li>
-          </ol>
-        </section>
-
-        <section class="detail-section">
-          <h2>Figures and Tables</h2>
-          <div class="detail-gallery paper-asset-grid">
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-01.jpg" alt="Figure 1. Distribution of Australian total wheat production and mean wheat production in 2016 and 2021." />
-              <figcaption>
-                <span>Figure 1. Distribution of Australian total wheat production and mean wheat production in 2016 and 2021.</span>
-                <span class="caption-zh">图 1. 2016 年和 2021 年澳大利亚小麦总产量与平均小麦产量分布。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Table-01.jpg" alt="Table 1. The wheat growing seasons in various states of Australia." />
-              <figcaption>
-                <span>Table 1. The wheat growing seasons in various states of Australia.</span>
-                <span class="caption-zh">表 1. 澳大利亚各州的小麦生长季。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-02.jpg" alt="Figure 2. Spatial distributions of explanatory variables in 2021. (a)-(c) geographical variable, (d)-(g) climate variables, (h)-(p) soil attributes, (q)-(t) environmental variables." />
-              <figcaption>
-                <span>Figure 2. Spatial distributions of explanatory variables in 2021. (a)-(c) geographical variable, (d)-(g) climate variables, (h)-(p) soil attributes, (q)-(t) environmental variables.</span>
-                <span class="caption-zh">图 2. 2021 年解释变量的空间分布。(a)-(c) 为地理变量，(d)-(g) 为气候变量，(h)-(p) 为土壤属性，(q)-(t) 为环境变量。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Table-02.jpg" alt="Table 2. A summary of explanatory variables that potentially affect spatial disparities of wheat production." />
-              <figcaption>
-                <span>Table 2. A summary of explanatory variables that potentially affect spatial disparities of wheat production.</span>
-                <span class="caption-zh">表 2. 可能影响小麦产量空间差异的解释变量汇总。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-03.jpg" alt="Figure 3. Schematic overview of identifying the spatial disparities and determinants of wheat production in Australia based on the geospatial machine learning model." />
-              <figcaption>
-                <span>Figure 3. Schematic overview of identifying the spatial disparities and determinants of wheat production in Australia based on the geospatial machine learning model.</span>
-                <span class="caption-zh">图 3. 基于地理空间机器学习模型识别澳大利亚小麦产量空间差异及其决定因素的示意图。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Table-03.jpg" alt="Table 3. Methods and procedures for pre-processing explanatory variables." />
-              <figcaption>
-                <span>Table 3. Methods and procedures for pre-processing explanatory variables.</span>
-                <span class="caption-zh">表 3. 解释变量预处理的方法与流程。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-04.jpg" alt="Figure 4. Results of Moran's I and LISA analysis. Value of Moran's I in 2016 (a) and 2021 (d), hotspot analysis based on LISA in 2016 (b) and 2021 (e), significance analysis based on LISA in 2016 (c) and 2021 (f)." />
-              <figcaption>
-                <span>Figure 4. Results of Moran's I and LISA analysis. Value of Moran's I in 2016 (a) and 2021 (d), hotspot analysis based on LISA in 2016 (b) and 2021 (e), significance analysis based on LISA in 2016 (c) and 2021 (f).</span>
-                <span class="caption-zh">图 4. Moran's I 和 LISA 分析结果。2016 年（a）和 2021 年（d）的 Moran's I 值，2016 年（b）和 2021 年（e）基于 LISA 的热点分析，以及 2016 年（c）和 2021 年（f）基于 LISA 的显著性分析。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-05.jpg" alt="Figure 5. Mean wheat production of hotspot and non-hotspot areas based on the results of LISA analysis." />
-              <figcaption>
-                <span>Figure 5. Mean wheat production of hotspot and non-hotspot areas based on the results of LISA analysis.</span>
-                <span class="caption-zh">图 5. 基于 LISA 分析结果的热点区与非热点区平均小麦产量。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Table-04.jpg" alt="Table 4. Statistical details on the number of LGAs, total average production, and average production characteristics across hotspots, cold spots, and other regions." />
-              <figcaption>
-                <span>Table 4. Statistical details on the number of LGAs, total average production, and average production characteristics across hotspots, cold spots, and other regions.</span>
-                <span class="caption-zh">表 4. 热点区、冷点区及其他区域在 LGA 数量、总平均产量和平均产量特征方面的统计信息。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-06.jpg" alt="Figure 6. Results of the geographical optimal zones-based heterogeneity (GOZH) model for assessing power of determinants (PD) of wheat production." />
-              <figcaption>
-                <span>Figure 6. Results of the geographical optimal zones-based heterogeneity (GOZH) model for assessing power of determinants (PD) of wheat production.</span>
-                <span class="caption-zh">图 6. 用于评估小麦产量决定因素解释力（PD）的地理最优分区异质性（GOZH）模型结果。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-07.jpg" alt="Figure 7. Changes in the top three determinants affecting spatial disparities in wheat production from 2016 to 2021, as well as their change rates and coefficients of variation." />
-              <figcaption>
-                <span>Figure 7. Changes in the top three determinants affecting spatial disparities in wheat production from 2016 to 2021, as well as their change rates and coefficients of variation.</span>
-                <span class="caption-zh">图 7. 2016 年至 2021 年影响小麦产量空间差异的前三位决定因素及其变化率和变异系数变化。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-08.jpg" alt="Figure 8. Decision tree of identifying optimal zones (a, d), geographically optimal zones of wheat production at the LGAs identified using the GOZH model (b, e), and statistical summaries of explanatory variables within zones for explaining characteristics of zones (c, f)." />
-              <figcaption>
-                <span>Figure 8. Decision tree of identifying optimal zones (a, d), geographically optimal zones of wheat production at the LGAs identified using the GOZH model (b, e), and statistical summaries of explanatory variables within zones for explaining characteristics of zones (c, f).</span>
-                <span class="caption-zh">图 8. 最优分区识别决策树（a, d）、利用 GOZH 模型识别的 LGA 尺度小麦产量地理最优分区（b, e），以及用于解释各分区特征的分区内解释变量统计汇总（c, f）。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-09.jpg" alt="Figure 9. Contributions of explanatory variables for each pair of geographically optimal zones of mean wheat production in 2016 (a) and 2021 (b)." />
-              <figcaption>
-                <span>Figure 9. Contributions of explanatory variables for each pair of geographically optimal zones of mean wheat production in 2016 (a) and 2021 (b).</span>
-                <span class="caption-zh">图 9. 2016 年（a）和 2021 年（b）平均小麦产量各对地理最优分区之间解释变量的贡献。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Table-05.jpg" alt="Table 5. Contributions of explanatory variables to dividing optimal zones." />
-              <figcaption>
-                <span>Table 5. Contributions of explanatory variables to dividing optimal zones.</span>
-                <span class="caption-zh">表 5. 解释变量对最优分区划分的贡献。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-10.jpg" alt="Figure 10. Omega values in Australia, hotspot and non-hotspot regions, and across individual states using the GOZH model." />
-              <figcaption>
-                <span>Figure 10. &Omega; values in Australia, hotspot and non-hotspot regions, and across individual states using the GOZH model.</span>
-                <span class="caption-zh">图 10. 基于 GOZH 模型得到的澳大利亚整体、热点区与非热点区以及各州的 &Omega; 值。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-11.jpg" alt="Figure 11. PD values of individual explanatory variables in the OPGD model in 2016 (a) and 2021 (c), differences in individual variable PD values between the OPGD and GOZH models in 2016 (b) and 2021 (d)." />
-              <figcaption>
-                <span>Figure 11. PD values of individual explanatory variables in the OPGD model in 2016 (a) and 2021 (c), differences in individual variable PD values between the OPGD and GOZH models in 2016 (b) and 2021 (d).</span>
-                <span class="caption-zh">图 11. 2016 年（a）和 2021 年（c）OPGD 模型中各解释变量的 PD 值，以及 2016 年（b）和 2021 年（d）OPGD 与 GOZH 模型之间各变量 PD 值的差异。</span>
-              </figcaption>
-            </figure>
-            <figure class="paper-asset-card">
-              <img class="paper-asset-image" src="../../../image/paper/2025-grs-gozh/Fig-12.jpg" alt="Figure 12. Variation of PD values for the four principal variables across different strata in the GOZH and OPGD models in 2016 ((a) AWC, (b) Nto, (c) ASP, (d) PTO) and 2021 ((e) EVI, (f) TP, (g) SLT, (h) NTO)." />
-              <figcaption>
-                <span>Figure 12. Variation of PD values for the four principal variables across different strata in the GOZH and OPGD models in 2016 ((a) AWC, (b) Nto, (c) ASP, (d) PTO) and 2021 ((e) EVI, (f) TP, (g) SLT, (h) NTO).</span>
-                <span class="caption-zh">图 12. 2016 年与 2021 年 GOZH 和 OPGD 模型中四个主要变量在不同分层下的 PD 值变化：2016 年为 (a) AWC、(b) Nto、(c) ASP、(d) PTO，2021 年为 (e) EVI、(f) TP、(g) SLT、(h) NTO。</span>
-              </figcaption>
-            </figure>
+          <div class="paper-action-bar" aria-label="Paper resources and actions">
+            <a class="paper-action-btn is-primary" href="https://doi.org/10.1080/15481603.2025.2533487" target="_blank"
+              rel="noreferrer">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span>Read Paper</span>
+            </a>
+            <a class="paper-action-btn" href="https://doi.org/10.6084/m9.figshare.28644923" target="_blank"
+              rel="noreferrer">
+              <i class="fa-solid fa-database" aria-hidden="true"></i>
+              <span>Figshare</span>
+            </a>
+            <button class="paper-action-btn" type="button" data-copy-bibtex>
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy BibTeX</span>
+            </button>
           </div>
-        </section>
+        </div>
 
-        <section class="detail-section">
-          <h2>Data Availability Statement</h2>
-          <p class="paper-summary">
-            Data and codes supporting the findings of this study are available on Figshare.
-          </p>
-          <ul class="plain-list paper-resource-list">
-            <li><strong>Figshare:</strong> <a href="https://doi.org/10.6084/m9.figshare.28644923" target="_blank" rel="noreferrer">https://doi.org/10.6084/m9.figshare.28644923</a></li>
-          </ul>
-        </section>
+        <figure class="paper-hero-visual" role="button" tabindex="0"
+          data-fig-src="image/paper/2025-grs-gozh/2025-grs-gozh-wheat-m.jpg"
+          data-fig-label="Graphical Abstract"
+          data-fig-alt="Graphical abstract for identifying climate and environmental determinants of spatial disparities in wheat production">
+          <div class="paper-hero-visual-stage">
+            <img src="../../../image/paper/2025-grs-gozh/2025-grs-gozh-wheat-m.jpg"
+              alt="Graphical abstract for identifying climate and environmental determinants of spatial disparities in wheat production" />
+          </div>
+          <figcaption class="paper-hero-visual-bar">
+            <span>Graphical Abstract</span>
+            <span class="paper-zoom-cue" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </figcaption>
+        </figure>
+      </header>
 
-        <section class="detail-section">
-          <h2>Funding</h2>
-          <p class="paper-summary">
-            This research was funded by the National Key Research and Development Program of China
-            (2023YFB3907403) and supported by the China Scholarship Council
-            (Grant No. 202206300058).
-          </p>
-        </section>
-      </article>
-    </main>
-    <footer class="site-footer" data-site-footer></footer>
-  </body>
+      <div class="paper-body-layout">
+        <aside class="paper-toc-rail" aria-label="Paper navigation and quick facts">
+          <div class="paper-toc-card">
+            <p class="paper-rail-kicker">Contents</p>
+            <nav class="paper-toc-nav" data-paper-toc aria-label="On this page">
+              <a class="is-active" href="#paper-overview"><span>Overview</span><small>01</small></a>
+              <a href="#paper-abstract"><span>Abstract</span><small>02</small></a>
+              <a href="#paper-method"><span>Method</span><small>03</small></a>
+              <a href="#paper-figures"><span>Figures &amp; Tables (17)</span><small>04</small></a>
+              <a href="#paper-resources"><span>Data &amp; Funding</span><small>05</small></a>
+            </nav>
+
+            <dl class="paper-facts-list">
+              <div>
+                <dt>Date</dt>
+                <dd><time datetime="2025-07-14">14 July 2025</time></dd>
+              </div>
+              <div>
+                <dt>Venue</dt>
+                <dd>GRS (2025) &middot; IF 6.8</dd>
+              </div>
+              <div>
+                <dt>Ranking</dt>
+                <dd>JCR Q1 &middot; CAS 1 区 Top</dd>
+              </div>
+              <div>
+                <dt>Case Study</dt>
+                <dd>Australian Wheat, 2016–2021</dd>
+              </div>
+              <div>
+                <dt>Benchmark</dt>
+                <dd>GOZH vs. OPGD</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <div class="paper-main-column">
+          <section class="paper-block paper-overview-card" id="paper-overview">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">01</span>
+              <h2>Overview</h2>
+            </div>
+            <p class="paper-summary">
+              This paper builds a <strong>geospatial machine learning</strong> workflow that combines hotspot
+              detection, geographically optimal zones-based heterogeneity (GOZH), and determinant
+              interaction analysis to explain why wheat production varies across Australia and how
+              the dominant controls changed between 2016 and 2021.
+            </p>
+          </section>
+
+          <section class="paper-block" id="paper-abstract">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">02</span>
+              <h2>Abstract</h2>
+            </div>
+            <p class="paper-summary paper-abstract-copy">
+              Wheat production is crucial in global food security and sustainable development,
+              especially under severe global climate change, frequent extreme weather events, and
+              significant population growth worldwide. A deeper understanding of spatial variation in
+              wheat production and its determining factors is essential for implementing different
+              cultivation practices, water and fertilizer management, and adaptive variety selection
+              across different regions. However, existing methods primarily focus on identifying
+              single-variable factors while lacking geographical spatial characteristics, which may
+              lead to an incomplete exploration of spatial disparities in wheat production,
+              predictions, and responses to changes in determining factors. This study develops a
+              geospatial machine learning model by integrating spatial autocorrelation, spatial
+              stratified heterogeneity, and decision tree learning to identify spatial disparities of
+              wheat production and their determinants. The model is applied to wheat production
+              analysis in Australia, the world's fifth wheat-producing country in 2022. First, a
+              spatial autocorrelation method is employed to identify hotspot areas of wheat production
+              in Australia. Next, the geographically optimal zones-based heterogeneity (GOZH) model,
+              which integrates spatial stratified heterogeneity and decision tree learning, is used
+              to identify determinants and their interactions that drive spatial disparities in wheat
+              production. Finally, the developed geospatial machine learning model is evaluated by
+              comparing its effectiveness with the commonly used geographical detector model. The
+              results demonstrate pronounced spatial heterogeneity in Australian wheat production
+              driven by environmental, climatic, and soil factors and their interactions. Identifying
+              these spatial determinants enables more efficient crop management - such as targeted
+              sub-regional practices, climate-adaptive variety selection, and soil health strategies
+              - thereby supporting food security and sustainable agricultural systems.
+            </p>
+          </section>
+
+          <section class="paper-block" id="paper-method">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">03</span>
+              <h2>Method Implementation</h2>
+            </div>
+            <p class="paper-summary">
+              The implementation combines spatial autocorrelation diagnostics, geographically optimal
+              zones-based heterogeneity (GOZH), and a geographical detector comparison to explain
+              spatial disparities in Australian wheat production.
+            </p>
+
+            <ol class="paper-method-ledger">
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">01</span>
+                <div class="paper-step-body">
+                  <h3>Preprocess wheat production and explanatory variables</h3>
+                  <p>
+                    Wheat production and 20 explanatory variables are aligned to Local Government Areas
+                    (LGAs). Climate, soil, geographic, and environmental variables are standardized by LGA
+                    means; temperature is converted from Kelvin to Celsius; soil outliers are removed using
+                    a 2.5 standard deviation threshold; and PCA is used to reduce layered soil attributes.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">02</span>
+                <div class="paper-step-body">
+                  <h3>Identify spatial clustering in the response variable</h3>
+                  <p>
+                    Global Moran's I is used to test whether wheat production is spatially clustered, while
+                    LISA/local Moran's I identifies hotspot, cold spot, and non-significant regions:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    I =
+                    \frac{
+                      n\sum_{i=1}^{n}\sum_{j=1}^{n}w_{ij}(x_i-\bar{x})(x_j-\bar{x})
+                    }{
+                      \sum_{i=1}^{n}\sum_{j=1}^{n}w_{ij}\sum_{i=1}^{n}(x_i-\bar{x})^2
+                    }
+                    \]
+                  </div>
+                  <div class="method-equation">
+                    \[
+                    I_i =
+                    \frac{x_i-\bar{x}}{s^2}
+                    \sum_{j=1}^{n}w_{ij}(x_j-\bar{x})
+                    \]
+                  </div>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">03</span>
+                <div class="paper-step-body">
+                  <h3>Measure the explanatory power of individual determinants</h3>
+                  <p>
+                    The geographical detector framework evaluates how strongly each stratified
+                    explanatory variable explains wheat production using the power of determinants (PD):
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    PD =
+                    1 -
+                    \frac{\sum_{z=1}^{h}N_z\sigma_z^2}{N\sigma^2}
+                    =
+                    1 - \frac{SSW}{SST}
+                    \]
+                  </div>
+                  <p>
+                    A larger PD indicates stronger explanatory power for the spatial heterogeneity of
+                    wheat production.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">04</span>
+                <div class="paper-step-body">
+                  <h3>Delineate geographically optimal zones with GOZH</h3>
+                  <p>
+                    GOZH uses decision-tree-based spatial discretization to search for zones that maximize
+                    between-zone differences while minimizing within-zone variation. Its optimal power of
+                    determinants is written as:
+                  </p>
+                  <div class="method-equation">
+                    \[
+                    \Omega =
+                    \max(PD) =
+                    \gamma(X,D) =
+                    1 - \frac{\min(SSW_{X,D})}{SST}
+                    \]
+                  </div>
+                  <div class="method-equation">
+                    \[
+                    \min(SSW_{X,D}) =
+                    \min\left\{
+                    \sum_{z=1}^{h}\sum_{j=1}^{N_z}(y_{zj}-\bar{c}_z)^2
+                    \right\}
+                    \]
+                  </div>
+                  <p>
+                    In the wheat case study, LGAs are recursively split with the 20 explanatory variables,
+                    using a minimum node size of 10 LGAs to avoid excessive partitioning.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">05</span>
+                <div class="paper-step-body">
+                  <h3>Evaluate interaction effects at multiple spatial scales</h3>
+                  <p>
+                    The GOZH model is run for Australia as a whole, hotspot and non-hotspot regions, and
+                    individual states. The resulting \(\Omega\) values quantify the combined influence of
+                    geographic, climatic, soil, and environmental determinants under different spatial
+                    contexts.
+                  </p>
+                </div>
+              </li>
+
+              <li class="paper-method-row">
+                <span class="paper-step-index" aria-hidden="true">06</span>
+                <div class="paper-step-body">
+                  <h3>Validate the model against OPGD</h3>
+                  <p>
+                    The same response and explanatory variables are analyzed with the optimal
+                    parameters-based geographical detector (OPGD). GOZH and OPGD are compared through
+                    individual-variable PD values, principal-variable stratification curves, and overall PD
+                    values to assess whether GOZH better explains wheat-production disparities.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="paper-block" id="paper-figures">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">04</span>
+              <h2>Figures &amp; Tables</h2>
+            </div>
+
+            <div class="paper-fig-grid">
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-01.jpg"
+                data-fig-label="Fig. 01"
+                data-fig-alt="Figure 1. Distribution of Australian total wheat production and mean wheat production in 2016 and 2021.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-01.jpg" loading="lazy"
+                    alt="Figure 1. Distribution of Australian total wheat production and mean wheat production in 2016 and 2021." />
+                  <span class="paper-fig-badge">Fig. 01</span>
+                </div>
+                <figcaption>
+                  <span>Figure 1. Distribution of Australian total wheat production and mean wheat production in 2016 and 2021.</span>
+                  <span class="caption-zh">图 1. 2016 年和 2021 年澳大利亚小麦总产量与平均小麦产量分布。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Table-01.jpg"
+                data-fig-label="Tab. 01"
+                data-fig-alt="Table 1. The wheat growing seasons in various states of Australia.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Table-01.jpg" loading="lazy"
+                    alt="Table 1. The wheat growing seasons in various states of Australia." />
+                  <span class="paper-fig-badge">Tab. 01</span>
+                </div>
+                <figcaption>
+                  <span>Table 1. The wheat growing seasons in various states of Australia.</span>
+                  <span class="caption-zh">表 1. 澳大利亚各州的小麦生长季。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-02.jpg"
+                data-fig-label="Fig. 02"
+                data-fig-alt="Figure 2. Spatial distributions of explanatory variables in 2021.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-02.jpg" loading="lazy"
+                    alt="Figure 2. Spatial distributions of explanatory variables in 2021." />
+                  <span class="paper-fig-badge">Fig. 02</span>
+                </div>
+                <figcaption>
+                  <span>Figure 2. Spatial distributions of explanatory variables in 2021. (a)-(c) geographical variable, (d)-(g) climate variables, (h)-(p) soil attributes, (q)-(t) environmental variables.</span>
+                  <span class="caption-zh">图 2. 2021 年解释变量的空间分布。(a)-(c) 为地理变量，(d)-(g) 为气候变量，(h)-(p) 为土壤属性，(q)-(t) 为环境变量。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Table-02.jpg"
+                data-fig-label="Tab. 02"
+                data-fig-alt="Table 2. A summary of explanatory variables that potentially affect spatial disparities of wheat production.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Table-02.jpg" loading="lazy"
+                    alt="Table 2. A summary of explanatory variables that potentially affect spatial disparities of wheat production." />
+                  <span class="paper-fig-badge">Tab. 02</span>
+                </div>
+                <figcaption>
+                  <span>Table 2. A summary of explanatory variables that potentially affect spatial disparities of wheat production.</span>
+                  <span class="caption-zh">表 2. 可能影响小麦产量空间差异的解释变量汇总。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-03.jpg"
+                data-fig-label="Fig. 03"
+                data-fig-alt="Figure 3. Schematic overview of identifying the spatial disparities and determinants of wheat production in Australia based on the geospatial machine learning model.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-03.jpg" loading="lazy"
+                    alt="Figure 3. Schematic overview of identifying the spatial disparities and determinants of wheat production in Australia based on the geospatial machine learning model." />
+                  <span class="paper-fig-badge">Fig. 03</span>
+                </div>
+                <figcaption>
+                  <span>Figure 3. Schematic overview of identifying the spatial disparities and determinants of wheat production in Australia based on the geospatial machine learning model.</span>
+                  <span class="caption-zh">图 3. 基于地理空间机器学习模型识别澳大利亚小麦产量空间差异及其决定因素的示意图。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Table-03.jpg"
+                data-fig-label="Tab. 03"
+                data-fig-alt="Table 3. Methods and procedures for pre-processing explanatory variables.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Table-03.jpg" loading="lazy"
+                    alt="Table 3. Methods and procedures for pre-processing explanatory variables." />
+                  <span class="paper-fig-badge">Tab. 03</span>
+                </div>
+                <figcaption>
+                  <span>Table 3. Methods and procedures for pre-processing explanatory variables.</span>
+                  <span class="caption-zh">表 3. 解释变量预处理的方法与流程。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-04.jpg"
+                data-fig-label="Fig. 04"
+                data-fig-alt="Figure 4. Results of Moran's I and LISA analysis.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-04.jpg" loading="lazy"
+                    alt="Figure 4. Results of Moran's I and LISA analysis." />
+                  <span class="paper-fig-badge">Fig. 04</span>
+                </div>
+                <figcaption>
+                  <span>Figure 4. Results of Moran's I and LISA analysis. Value of Moran's I in 2016 (a) and 2021 (d), hotspot analysis based on LISA in 2016 (b) and 2021 (e), significance analysis based on LISA in 2016 (c) and 2021 (f).</span>
+                  <span class="caption-zh">图 4. Moran's I 和 LISA 分析结果。2016 年（a）和 2021 年（d）的 Moran's I 值，2016 年（b）和 2021 年（e）基于 LISA 的热点分析，以及 2016 年（c）和 2021 年（f）基于 LISA 的显著性分析。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-05.jpg"
+                data-fig-label="Fig. 05"
+                data-fig-alt="Figure 5. Mean wheat production of hotspot and non-hotspot areas based on the results of LISA analysis.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-05.jpg" loading="lazy"
+                    alt="Figure 5. Mean wheat production of hotspot and non-hotspot areas based on the results of LISA analysis." />
+                  <span class="paper-fig-badge">Fig. 05</span>
+                </div>
+                <figcaption>
+                  <span>Figure 5. Mean wheat production of hotspot and non-hotspot areas based on the results of LISA analysis.</span>
+                  <span class="caption-zh">图 5. 基于 LISA 分析结果的热点区与非热点区平均小麦产量。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Table-04.jpg"
+                data-fig-label="Tab. 04"
+                data-fig-alt="Table 4. Statistical details on the number of LGAs, total average production, and average production characteristics across hotspots, cold spots, and other regions.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Table-04.jpg" loading="lazy"
+                    alt="Table 4. Statistical details on the number of LGAs, total average production, and average production characteristics across hotspots, cold spots, and other regions." />
+                  <span class="paper-fig-badge">Tab. 04</span>
+                </div>
+                <figcaption>
+                  <span>Table 4. Statistical details on the number of LGAs, total average production, and average production characteristics across hotspots, cold spots, and other regions.</span>
+                  <span class="caption-zh">表 4. 热点区、冷点区及其他区域在 LGA 数量、总平均产量和平均产量特征方面的统计信息。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-06.jpg"
+                data-fig-label="Fig. 06"
+                data-fig-alt="Figure 6. Results of the geographical optimal zones-based heterogeneity (GOZH) model for assessing power of determinants (PD) of wheat production.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-06.jpg" loading="lazy"
+                    alt="Figure 6. Results of the geographical optimal zones-based heterogeneity (GOZH) model for assessing power of determinants (PD) of wheat production." />
+                  <span class="paper-fig-badge">Fig. 06</span>
+                </div>
+                <figcaption>
+                  <span>Figure 6. Results of the geographical optimal zones-based heterogeneity (GOZH) model for assessing power of determinants (PD) of wheat production.</span>
+                  <span class="caption-zh">图 6. 用于评估小麦产量决定因素解释力（PD）的地理最优分区异质性（GOZH）模型结果。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-07.jpg"
+                data-fig-label="Fig. 07"
+                data-fig-alt="Figure 7. Changes in the top three determinants affecting spatial disparities in wheat production from 2016 to 2021.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-07.jpg" loading="lazy"
+                    alt="Figure 7. Changes in the top three determinants affecting spatial disparities in wheat production from 2016 to 2021." />
+                  <span class="paper-fig-badge">Fig. 07</span>
+                </div>
+                <figcaption>
+                  <span>Figure 7. Changes in the top three determinants affecting spatial disparities in wheat production from 2016 to 2021, as well as their change rates and coefficients of variation.</span>
+                  <span class="caption-zh">图 7. 2016 年至 2021 年影响小麦产量空间差异的前三位决定因素及其变化率和变异系数变化。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-08.jpg"
+                data-fig-label="Fig. 08"
+                data-fig-alt="Figure 8. Decision tree of identifying optimal zones, geographically optimal zones of wheat production at LGAs, and statistical summaries within zones.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-08.jpg" loading="lazy"
+                    alt="Figure 8. Decision tree of identifying optimal zones, geographically optimal zones of wheat production at LGAs, and statistical summaries within zones." />
+                  <span class="paper-fig-badge">Fig. 08</span>
+                </div>
+                <figcaption>
+                  <span>Figure 8. Decision tree of identifying optimal zones (a, d), geographically optimal zones of wheat production at the LGAs identified using the GOZH model (b, e), and statistical summaries of explanatory variables within zones for explaining characteristics of zones (c, f).</span>
+                  <span class="caption-zh">图 8. 最优分区识别决策树（a, d）、利用 GOZH 模型识别的 LGA 尺度小麦产量地理最优分区（b, e），以及用于解释各分区特征的分区内解释变量统计汇总（c, f）。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-09.jpg"
+                data-fig-label="Fig. 09"
+                data-fig-alt="Figure 9. Contributions of explanatory variables for each pair of geographically optimal zones of mean wheat production in 2016 and 2021.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-09.jpg" loading="lazy"
+                    alt="Figure 9. Contributions of explanatory variables for each pair of geographically optimal zones of mean wheat production in 2016 and 2021." />
+                  <span class="paper-fig-badge">Fig. 09</span>
+                </div>
+                <figcaption>
+                  <span>Figure 9. Contributions of explanatory variables for each pair of geographically optimal zones of mean wheat production in 2016 (a) and 2021 (b).</span>
+                  <span class="caption-zh">图 9. 2016 年（a）和 2021 年（b）平均小麦产量各对地理最优分区之间解释变量的贡献。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Table-05.jpg"
+                data-fig-label="Tab. 05"
+                data-fig-alt="Table 5. Contributions of explanatory variables to dividing optimal zones.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Table-05.jpg" loading="lazy"
+                    alt="Table 5. Contributions of explanatory variables to dividing optimal zones." />
+                  <span class="paper-fig-badge">Tab. 05</span>
+                </div>
+                <figcaption>
+                  <span>Table 5. Contributions of explanatory variables to dividing optimal zones.</span>
+                  <span class="caption-zh">表 5. 解释变量对最优分区划分的贡献。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-10.jpg"
+                data-fig-label="Fig. 10"
+                data-fig-alt="Figure 10. Omega values in Australia, hotspot and non-hotspot regions, and across individual states using the GOZH model.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-10.jpg" loading="lazy"
+                    alt="Figure 10. Omega values in Australia, hotspot and non-hotspot regions, and across individual states using the GOZH model." />
+                  <span class="paper-fig-badge">Fig. 10</span>
+                </div>
+                <figcaption>
+                  <span>Figure 10. &Omega; values in Australia, hotspot and non-hotspot regions, and across individual states using the GOZH model.</span>
+                  <span class="caption-zh">图 10. 基于 GOZH 模型得到的澳大利亚整体、热点区与非热点区以及各州的 &Omega; 值。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-11.jpg"
+                data-fig-label="Fig. 11"
+                data-fig-alt="Figure 11. PD values of individual explanatory variables in the OPGD model and differences between OPGD and GOZH models.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-11.jpg" loading="lazy"
+                    alt="Figure 11. PD values of individual explanatory variables in the OPGD model and differences between OPGD and GOZH models." />
+                  <span class="paper-fig-badge">Fig. 11</span>
+                </div>
+                <figcaption>
+                  <span>Figure 11. PD values of individual explanatory variables in the OPGD model in 2016 (a) and 2021 (c), differences in individual variable PD values between the OPGD and GOZH models in 2016 (b) and 2021 (d).</span>
+                  <span class="caption-zh">图 11. 2016 年（a）和 2021 年（c）OPGD 模型中各解释变量的 PD 值，以及 2016 年（b）和 2021 年（d）OPGD 与 GOZH 模型之间各变量 PD 值的差异。</span>
+                </figcaption>
+              </figure>
+
+              <figure class="paper-fig-card is-wide-figure" role="button" tabindex="0"
+                data-fig-src="image/paper/2025-grs-gozh/Fig-12.jpg"
+                data-fig-label="Fig. 12"
+                data-fig-alt="Figure 12. Variation of PD values for the four principal variables across different strata in the GOZH and OPGD models in 2016 and 2021.">
+                <div class="paper-fig-stage">
+                  <img src="../../../image/paper/2025-grs-gozh/Fig-12.jpg" loading="lazy"
+                    alt="Figure 12. Variation of PD values for the four principal variables across different strata in the GOZH and OPGD models in 2016 and 2021." />
+                  <span class="paper-fig-badge">Fig. 12</span>
+                </div>
+                <figcaption>
+                  <span>Figure 12. Variation of PD values for the four principal variables across different strata in the GOZH and OPGD models in 2016 ((a) AWC, (b) Nto, (c) ASP, (d) PTO) and 2021 ((e) EVI, (f) TP, (g) SLT, (h) NTO).</span>
+                  <span class="caption-zh">图 12. 2016 年与 2021 年 GOZH 和 OPGD 模型中四个主要变量在不同分层下的 PD 值变化：2016 年为 (a) AWC、(b) Nto、(c) ASP、(d) PTO，2021 年为 (e) EVI、(f) TP、(g) SLT、(h) NTO。</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="paper-block" id="paper-resources">
+            <div class="paper-block-head">
+              <span class="paper-block-num" aria-hidden="true">05</span>
+              <h2>Data &amp; Funding</h2>
+            </div>
+
+            <div class="paper-end-grid">
+              <div class="paper-end-card">
+                <p class="paper-end-kicker">Open Science</p>
+                <h3>Data Availability</h3>
+                <p class="paper-end-desc">
+                  Data and codes supporting the findings of this study are publicly available on Figshare.
+                </p>
+                <div class="paper-end-links">
+                  <a class="paper-end-link" href="https://doi.org/10.6084/m9.figshare.28644923"
+                    target="_blank" rel="noreferrer">
+                    <i class="fa-solid fa-database" aria-hidden="true"></i>
+                    <span><strong>Figshare Archive</strong><small>10.6084/m9.figshare.28644923</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square paper-end-arrow" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="paper-end-card">
+                <p class="paper-end-kicker">Support &amp; Citation</p>
+                <h3>Funding &amp; BibTeX</h3>
+                <p class="paper-end-desc">
+                  Funded by the National Key Research and Development Program of China (<strong>2023YFB3907403</strong>)
+                  and the China Scholarship Council (Grant No. <strong>202206300058</strong>).
+                </p>
+                <pre class="paper-bibtex-block" id="paper-bibtex"><code>@article{ren2025wheat,
+  author  = {Ren, Kai and Song, Yongze and Li, Linchao and Mancini, Francesco and Xiao, Zhuoyao and Zhang, Xueyuan and Qu, Rui and Yu, Qiang},
+  title   = {Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model},
+  journal = {GIScience \&amp; Remote Sensing},
+  year    = {2025},
+  volume  = {62},
+  number  = {1},
+  pages   = {2533487},
+  doi     = {10.1080/15481603.2025.2533487}
+}</code></pre>
+                <button class="paper-action-btn paper-bibtex-copy-btn" type="button" data-copy-bibtex>
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  <span>Copy BibTeX</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+
 </html>
