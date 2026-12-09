@@ -227,6 +227,21 @@ const projectDetails = {
       "3D modeling, mesh generation, borehole query, linear transformation, excavation analysis, model segmentation, and GIS software development.",
     readMore: "#"
   },
+  "csc-study-abroad": {
+    title: "State-Sponsored Postgraduate Study Abroad Program",
+    category: "China Scholarship Council (CSC)",
+    period: "2023.03 – 2025.03",
+    periodLabel: "Period",
+    image: "news/posts/20241025-isprs-tc-iv-2024-perth/2024_isprs_perth_01.jpg",
+    link: "#",
+    summary:
+      "Scholarship Recipient funded by the China Scholarship Council (CSC) for a two-year state-sponsored research visit to Curtin University in Perth, Australia.",
+    summaryEn:
+      "国家建设高水平大学公派研究生项目（国家留学基金委资助），赴澳大利亚科廷大学公派访问两年。",
+    methods:
+      "Geospatial intelligence, spatial prediction, climate–agriculture analysis, and international academic collaboration.",
+    readMore: "#"
+  },
   "groundwater-vulnerability": {
     title: "Groundwater Vulnerability Assessment in Pizhou City",
     category: "Environmental GIS",
@@ -236,6 +251,47 @@ const projectDetails = {
       "A groundwater vulnerability assessment project for Pizhou City using geological, meteorological, and physical geography data.",
     methods:
       "ArcGIS analysis, C# development, DRASTIC-based fuzzy evaluation, expert weighting, groundwater vulnerability mapping.",
+    readMore: "#"
+  },
+  "national-science-innovation": {
+    title: "Numerical Simulation and Mechanism Research of Loess Slope Cultivated Land Microtopography",
+    category: "National Science & Technology Innovation Project",
+    period: "2013.12 – 2015.06",
+    periodLabel: "Period",
+    image: "image/project/2015-National-Science.jpg",
+    imageFit: "contain",
+    link: "#",
+    summary:
+      "Principal Investigator of the National Undergraduate Training Program for Innovation and Entrepreneurship at Northwest A&F University, evaluated with an Excellence Award upon completion.",
+    summaryEn:
+      "国家级大学生创新创业训练计划项目（主持，结题评审“优秀”）：黄土坡耕地微地形数值模拟及其机理研究。",
+    methods:
+      "Loess slope microtopography measurement, digital elevation modeling, numerical simulation, and soil–water erosion mechanism analysis.",
+    readMore: "#"
+  },
+  "three-visits-ansai": {
+    title: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station",
+    category: "University-Level “Three Visits to the Countryside” Social Practice",
+    period: "2014.07",
+    periodLabel: "Period",
+    image: "image/project/2014-Three_visits1.jpg",
+    images: [
+      {
+        src: "image/project/2014-Three_visits1.jpg",
+        alt: "Group photo of the Soil and Water Conservation Field Survey Team at Ansai Experimental Station"
+      },
+      {
+        src: "image/project/2014-Three_visits2.jpg",
+        alt: "University-Level Excellent Award certificate for the 2014 summer social practice team"
+      }
+    ],
+    link: "#",
+    summary:
+      "Team Leader of the College of Natural Resources and Environment summer social practice team conducting soil and water conservation field surveys at Ansai Experimental Station, receiving the University-Level Excellent Award.",
+    summaryEn:
+      "校级“三下乡”社会实践（队长、负责人，校级优秀奖）：资环学院赴安塞水土保持试验站水土保持调研服务队。",
+    methods:
+      "Field investigation, soil and water conservation monitoring, farmer interviews, and team coordination.",
     readMore: "#"
   }
 };
@@ -291,12 +347,39 @@ const projectDetailsZh = {
     summary: "面向城市地下三维空间的建模与分析系统，支持钻孔、矢量和栅格数据管理。",
     methods: "三维建模、网格剖分、钻孔查询、线性变换、挖方分析、模型切块与 GIS 软件开发。"
   },
+  "csc-study-abroad": {
+    ...projectDetails["csc-study-abroad"],
+    title: "国家建设高水平大学公派研究生项目（CSC）",
+    category: "国家留学基金委资助",
+    periodLabel: "时间",
+    summary: "国家留学基金委（CSC）资助公派访问学者/联合培养博士生，赴澳大利亚科廷大学公派访问两年。",
+    summaryEn: "Two-year state-sponsored research visit to Curtin University, Australia.",
+    methods: "地理空间智能、空间预测、气候变化与农业分析及国际学术合作。"
+  },
   "groundwater-vulnerability": {
     ...projectDetails["groundwater-vulnerability"],
     title: "邳州市地下水脆弱性评价",
     category: "环境 GIS",
     summary: "基于地质、气象和自然地理数据，对江苏省邳州市地下水脆弱性进行评价与制图。",
     methods: "ArcGIS 分析、C# 开发、DRASTIC 模糊评价、专家赋权与地下水脆弱性制图。"
+  },
+  "national-science-innovation": {
+    ...projectDetails["national-science-innovation"],
+    title: "黄土坡耕地微地形数值模拟及其机理研究",
+    category: "国家级科创项目（主持 · 结题优秀）",
+    periodLabel: "时间",
+    summary: "主持西北农林科技大学国家级大学生创新创业训练计划项目，通过结题验收并获评审“优秀”。",
+    summaryEn: "Numerical Simulation and Mechanism Research of Loess Slope Cultivated Land Microtopography.",
+    methods: "黄土坡耕地微地形观测、数字高程建模、数值模拟与水土侵蚀机理分析。"
+  },
+  "three-visits-ansai": {
+    ...projectDetails["three-visits-ansai"],
+    title: "资环学院赴安塞水土保持试验站水土保持调研服务队",
+    category: "校级“三下乡”社会实践（队长 · 优秀奖）",
+    periodLabel: "时间",
+    summary: "担任队长及负责人，带队赴安塞水土保持试验站开展暑期水土保持调研服务，获校级社会实践优秀奖。",
+    summaryEn: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station.",
+    methods: "野外调研、水土保持实地考察、团队组织与调研报告撰写。"
   }
 };
 
@@ -601,6 +684,116 @@ function projectMetadata(project) {
   `;
 }
 
+function renderProjectDialogMedia(project) {
+  if (Array.isArray(project.images) && project.images.length > 1) {
+    const slides = project.images
+      .map(
+        (img, idx) => `
+          <figure class="dialog-carousel-slide" data-slide-index="${idx}">
+            <div class="dialog-carousel-stage">
+              <img src="${sitePath(img.src)}" alt="${img.alt || ""}" loading="${idx === 0 ? "eager" : "lazy"}" />
+            </div>
+            ${img.caption ? `<figcaption class="dialog-carousel-caption">${img.caption}</figcaption>` : ""}
+          </figure>
+        `
+      )
+      .join("");
+
+    const dots = project.images
+      .map(
+        (_, idx) => `
+          <button class="dialog-carousel-dot${idx === 0 ? " is-active" : ""}" type="button" data-carousel-goto="${idx}" aria-label="Slide ${idx + 1}" aria-current="${idx === 0 ? "true" : "false"}"></button>
+        `
+      )
+      .join("");
+
+    return `
+      <div class="dialog-carousel" data-carousel tabindex="0" aria-roledescription="carousel" aria-label="Project gallery">
+        <div class="dialog-carousel-viewport">
+          <div class="dialog-carousel-track" data-carousel-track>${slides}</div>
+          <button class="dialog-carousel-nav is-prev" type="button" data-carousel-prev aria-label="Previous image">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="dialog-carousel-nav is-next" type="button" data-carousel-next aria-label="Next image">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <span class="dialog-carousel-counter" data-carousel-counter>1 / ${project.images.length}</span>
+        </div>
+        <div class="dialog-carousel-dots" role="tablist" aria-label="Choose image">${dots}</div>
+      </div>
+    `;
+  }
+
+  return `<img class="dialog-hero-image project-dialog-image${project.imageFit === "contain" ? " image-contain" : ""}" src="${sitePath(project.image)}" alt="" />`;
+}
+
+function bindDialogCarousel(container) {
+  const carousel = container.querySelector("[data-carousel]");
+  if (!carousel) return;
+
+  const track = carousel.querySelector("[data-carousel-track]");
+  const prevBtn = carousel.querySelector("[data-carousel-prev]");
+  const nextBtn = carousel.querySelector("[data-carousel-next]");
+  const counter = carousel.querySelector("[data-carousel-counter]");
+  const dots = Array.from(carousel.querySelectorAll("[data-carousel-goto]"));
+  const total = dots.length;
+  if (!track || total < 2) return;
+
+  let current = 0;
+
+  const updateIndicators = (idx) => {
+    current = Math.max(0, Math.min(total - 1, idx));
+    if (counter) counter.textContent = `${current + 1} / ${total}`;
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", active ? "true" : "false");
+    });
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current === total - 1;
+  };
+
+  const goTo = (idx) => {
+    const target = Math.max(0, Math.min(total - 1, idx));
+    const slideW = track.clientWidth || 1;
+    track.scrollTo({ left: target * slideW, behavior: "smooth" });
+    updateIndicators(target);
+  };
+
+  prevBtn?.addEventListener("click", () => goTo(current - 1));
+  nextBtn?.addEventListener("click", () => goTo(current + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => goTo(Number(dot.dataset.carouselGoto)));
+  });
+
+  let scrollRaf = 0;
+  track.addEventListener(
+    "scroll",
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const slideW = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / slideW);
+        if (idx !== current) updateIndicators(idx);
+      });
+    },
+    { passive: true }
+  );
+
+  carousel.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(current - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(current + 1);
+    }
+  });
+
+  updateIndicators(0);
+}
+
 function setupDetailDialog() {
   const dialog = document.querySelector("#paper-dialog");
   const title = document.querySelector("#paper-dialog-title");
@@ -669,7 +862,7 @@ function setupDetailDialog() {
           ${project.methods ? `<p><strong>${text.methods}:</strong> ${project.methods}</p>` : ""}
           ${optionalProjectActions(project, text)}
         ` : `
-          <img class="dialog-hero-image project-dialog-image${project.imageFit === "contain" ? " image-contain" : ""}" src="${sitePath(project.image)}" alt="" />
+          ${renderProjectDialogMedia(project)}
           <p class="card-meta">${project.category}</p>
           ${projectMetadata(project)}
           ${project.summary ? `<p>${project.summary}</p>` : ""}
@@ -679,6 +872,7 @@ function setupDetailDialog() {
         `,
         project.projectNumber ? project.category : ""
       );
+      bindDialogCarousel(content);
     });
   });
 
