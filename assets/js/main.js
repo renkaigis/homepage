@@ -1674,6 +1674,279 @@ function setupJustifiedPhotoGrids() {
   });
 }
 
+const newsTimelinePosts = [
+  {
+    path: "news/posts/20260611-papers-2026/",
+    date: "25 Dec 2026",
+    category: "Publication News · Journal Articles",
+    title: "Journal Publications in 2026",
+    thumb: "news/posts/20260611-papers-2026/2026-ijgis-soh-00.jpg"
+  },
+  {
+    path: "tools/journal-metrics/",
+    date: "21 Nov 2026",
+    category: "Research Tool · Journal Metrics",
+    title: "地理、遥感、环境与农林科学期刊指标检索",
+    thumb: "news/posts/20261121-journal-metrics/00_Journal_metrics.png",
+    thumbPos: "right center",
+    lang: "zh-Hans"
+  },
+  {
+    path: "news/posts/20260820-singregkrig-tutorial/",
+    date: "20 Aug 2026",
+    category: "Tutorial · R Package",
+    title: "SingRegKrig: A Complete R Tutorial for Singularity Regression Kriging",
+    thumb: "news/posts/20260820-singregkrig-tutorial/00-cover-singregkrig.png",
+    contain: true
+  },
+  {
+    path: "details/papers/2026-grs-kai-srk/",
+    date: "24 Jul 2026",
+    category: "Publication · GIScience & Remote Sensing",
+    title: "A singularity regression kriging for spatial prediction",
+    thumb: "image/paper/2026-grs-srk/2026-grs-srk-s.jpg",
+    contain: true
+  },
+  {
+    path: "news/posts/20260722-cpgis2026/",
+    date: "22 Jul 2026",
+    category: "Conference Report · Oral Presentation",
+    title: "Attending Geoinformatics 2026 and the CPGIS 2026 Annual Conference in Singapore",
+    thumb: "news/posts/20260722-cpgis2026/00-conference-cover.jpg"
+  },
+  {
+    path: "news/posts/20260717-summerschool-inner_mongolia/",
+    date: "17 Jul 2026",
+    category: "Academic Exchange · Invited Participant",
+    title: "Attending the AI-Empowered Crop Modelling Forum and Vegetation Dynamics Summer School",
+    thumb: "news/posts/20260717-summerschool-inner_mongolia/00-summer-school-cover.jpg"
+  },
+  {
+    path: "details/papers/2026-ijgis-kai-soh/",
+    date: "11 Jun 2026",
+    category: "Publication · IJGIS",
+    title: "Spatial outliers as a pattern determinant for explaining heterogeneity",
+    thumb: "image/paper/2026-ijgis-soh/2026-ijgis-soh-s.jpg",
+    contain: true
+  },
+  {
+    path: "news/posts/20251125-two-top-journal-papers-2025/",
+    date: "25 Nov 2025",
+    category: "Publication News · Journal Articles",
+    title: "Journal Publications in 2025",
+    thumb: "news/posts/20251125-two-top-journal-papers-2025/2025-two-papers_00.jpg"
+  },
+  {
+    path: "details/papers/2026-ijgis-kai-sdo/",
+    date: "24 Nov 2025",
+    category: "Publication · IJGIS",
+    title: "Second-dimension outliers for spatial prediction",
+    thumb: "image/paper/2025-ijgis-sdo/2025-ijgis-sdo-s.jpg",
+    contain: true
+  },
+  {
+    path: "news/posts/20250925-professor-qiang-yu-phd-supervisor/",
+    date: "25 Sep 2025",
+    category: "Academic Mentorship · PhD Supervisor in China",
+    title: "My PhD Supervisor in China: Professor Qiang Yu",
+    thumb: "news/posts/20250925-professor-qiang-yu-phd-supervisor/qiangyu_00.jpg"
+  },
+  {
+    path: "news/posts/20250809-ipc2025-perth/",
+    date: "09 Aug 2025",
+    category: "Conference Service · Oral Report",
+    title: "Organising IPC2025 and Presenting an Oral Report in Perth",
+    thumb: "news/posts/20250809-ipc2025-perth/2025_IPC2025_committee_00.jpg"
+  },
+  {
+    path: "details/papers/2025-grs-kai-gozh-wheat/",
+    date: "14 Jul 2025",
+    category: "Publication · GIScience & Remote Sensing",
+    title: "Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model",
+    thumb: "image/paper/2025-grs-gozh/2025-grs-gozh-wheat-s.jpg",
+    contain: true
+  },
+  {
+    path: "news/posts/20250329-associate-professor-yongze-song/",
+    date: "29 Mar 2025",
+    category: "Academic Mentorship · PhD Supervisor in Australia",
+    title: "My PhD Supervisor in Australia: Associate Professor Yongze Song",
+    thumb: "news/posts/20250329-associate-professor-yongze-song/with_yongze_00.jpg"
+  },
+  {
+    path: "news/posts/20241201-eastern-australia-travel-notes/",
+    date: "01 Dec 2024",
+    category: "Travel Notes · Eastern Australia",
+    title: "Travel Fragments from Eastern Australia",
+    thumb: "news/posts/20241201-eastern-australia-travel-notes/Sydney_00.jpg"
+  },
+  {
+    path: "news/posts/20241025-isprs-tc-iv-2024-perth/",
+    date: "25 Oct 2024",
+    category: "Conference Service · ISPRS TC IV",
+    title: "Serving at ISPRS TC IV 2024 in Perth and Meeting Geospatial Scholars",
+    thumb: "news/posts/20241025-isprs-tc-iv-2024-perth/2024_isprs_perth_00.jpg"
+  },
+  {
+    path: "news/posts/20240712-ipc2024-perth/",
+    date: "12 Jul 2024",
+    category: "Conference Service · IPC2024",
+    title: "IPC2024 at Curtin University",
+    thumb: "news/posts/20240712-ipc2024-perth/ipc-2024_00.jpg"
+  },
+  {
+    path: "news/posts/20240430-western-australia-life-notes/",
+    date: "30 Apr 2024",
+    category: "Study Life · Western Australia",
+    title: "Study and Daily Life Fragments from Western Australia",
+    thumb: "news/posts/20240430-western-australia-life-notes/perth_00.jpg"
+  },
+  {
+    path: "news/posts/20230910-cityplus-perth/",
+    date: "10 Sep 2023",
+    category: "Conference Report · City+@Perth",
+    title: "City+@Perth 2023: Geospatial Big Data and AI for Cities",
+    thumb: "news/posts/20230910-cityplus-perth/cityplus-2023_00.png"
+  },
+  {
+    path: "news/posts/20230325-curtin-visiting-scholar/",
+    date: "25 Mar 2023",
+    category: "Academic Visit · Curtin University",
+    title: "Academic Visit to Curtin University under Associate Professor Yongze Song",
+    thumb: "news/posts/20230325-curtin-visiting-scholar/mine_curtin_00.jpg"
+  }
+];
+
+function setupNewsPostPager() {
+  const host =
+    document.querySelector("article.note-article") ||
+    document.querySelector("article.paper-detail");
+  if (!host || host.querySelector(".post-pager")) return;
+
+  const normalize = (p) =>
+    String(p || "")
+      .replace(/^\/+/, "")
+      .replace(/index\.html$/i, "")
+      .replace(/\/+$/, "");
+
+  const currentPath = normalize(window.location.pathname);
+  const currentIndex = newsTimelinePosts.findIndex((item) => {
+    const target = normalize(item.path);
+    return currentPath === target || currentPath.endsWith(`/${target}`);
+  });
+
+  if (currentIndex === -1) return;
+
+  const prevItem = currentIndex > 0 ? newsTimelinePosts[currentIndex - 1] : null;
+  const nextItem = currentIndex < newsTimelinePosts.length - 1 ? newsTimelinePosts[currentIndex + 1] : null;
+  const total = newsTimelinePosts.length;
+  const progressPct = (((currentIndex + 1) / total) * 100).toFixed(1);
+  const zh = isChinesePage();
+
+  const escapeHtml = (str) =>
+    String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const renderPanel = (item, direction) => {
+    const isPrev = direction === "prev";
+
+    if (!item) {
+      const dirLabel = isPrev
+        ? (zh ? "已是最新" : "Latest")
+        : (zh ? "最早一篇" : "Archive");
+      const titleText = zh ? "浏览全部动态与文章归档" : "Explore the complete news archive";
+      const subText = zh
+        ? "2023 – 2026 · 按发布日期倒序排列"
+        : "2023 – 2026 · Chronological timeline";
+      const plate = `
+        <div class="post-pager-plate" aria-hidden="true">
+          <strong>${total}</strong>
+          <span>${zh ? "全部动态" : "POSTS"}</span>
+        </div>
+      `;
+      const copy = `
+        <div class="post-pager-copy">
+          <div class="post-pager-eyebrow">
+            <span class="post-pager-dir"><span>${dirLabel}</span></span>
+            <span class="post-pager-sep" aria-hidden="true">&middot;</span>
+            <span class="post-pager-date">Index</span>
+          </div>
+          <p class="post-pager-title">${escapeHtml(titleText)}</p>
+          <span class="post-pager-cat">${escapeHtml(subText)}</span>
+        </div>
+      `;
+      return `
+        <a class="post-pager-panel ${isPrev ? "is-prev" : "is-next"} is-archive" href="${sitePath("news/")}">
+          ${isPrev ? plate + copy : copy + plate}
+        </a>
+      `;
+    }
+
+    const dirText = isPrev ? (zh ? "上一条" : "Newer") : (zh ? "下一条" : "Older");
+    const arrow = isPrev
+      ? '<i class="fa-solid fa-arrow-left" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    const langAttr = item.lang ? ` lang="${item.lang}"` : "";
+    const posStyle = item.thumbPos ? ` style="object-position: ${item.thumbPos}"` : "";
+    const thumb = `
+      <figure class="post-pager-thumb${item.contain ? " is-contain" : ""}">
+        <img src="${sitePath(item.thumb)}" alt="" loading="lazy"${posStyle} />
+      </figure>
+    `;
+    const eyebrow = isPrev
+      ? `
+        <span class="post-pager-dir">${arrow}<span>${dirText}</span></span>
+        <span class="post-pager-sep" aria-hidden="true">&middot;</span>
+        <span class="post-pager-date">${escapeHtml(item.date)}</span>
+      `
+      : `
+        <span class="post-pager-date">${escapeHtml(item.date)}</span>
+        <span class="post-pager-sep" aria-hidden="true">&middot;</span>
+        <span class="post-pager-dir"><span>${dirText}</span>${arrow}</span>
+      `;
+    const copy = `
+      <div class="post-pager-copy">
+        <div class="post-pager-eyebrow">${eyebrow}</div>
+        <p class="post-pager-title"${langAttr}>${escapeHtml(item.title)}</p>
+        <span class="post-pager-cat">${escapeHtml(item.category)}</span>
+      </div>
+    `;
+
+    return `
+      <a class="post-pager-panel ${isPrev ? "is-prev" : "is-next"}" href="${sitePath(item.path)}">
+        ${isPrev ? thumb + copy : copy + thumb}
+      </a>
+    `;
+  };
+
+  const nav = document.createElement("nav");
+  nav.className = "post-pager";
+  nav.setAttribute("aria-label", zh ? "文章上下篇导航" : "Previous and next post navigation");
+  nav.innerHTML = `
+    <div class="post-pager-head">
+      <div class="post-pager-heading">
+        <p class="post-pager-kicker">${zh ? "继续阅读" : "Continue Reading"}</p>
+        <span class="post-pager-track" aria-hidden="true"><span class="post-pager-fill" style="width: ${progressPct}%"></span></span>
+        <span class="post-pager-pos">${String(currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span>
+      </div>
+      <a class="post-pager-all" href="${sitePath("news/")}">
+        <span>${zh ? `全部 ${total} 篇` : `All ${total} posts`}</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="post-pager-folio">
+      ${renderPanel(prevItem, "prev")}
+      <div class="post-pager-divider" aria-hidden="true"></div>
+      ${renderPanel(nextItem, "next")}
+    </div>
+  `;
+
+  host.appendChild(nav);
+}
+
 normalizeReversedOrderedLists();
 setCurrentYear();
 setupThemeToggle();
@@ -1687,3 +1960,4 @@ setupPaperBibtexCopy();
 setupPaperTocSpy();
 setupPaperFigureViewer();
 setupJustifiedPhotoGrids();
+setupNewsPostPager();
