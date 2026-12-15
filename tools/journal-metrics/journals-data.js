@@ -252,7 +252,7 @@ window.JOURNAL_METRICS_DATA = [
     "xinrui": "1 区 Top",
     "oa": "OA",
     "indexes": [
-      "ESCI",
+      "SCIE",
       "EI"
     ],
     "oaNote": "2028.1.1 之前免费",
