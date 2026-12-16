@@ -320,7 +320,8 @@ window.JOURNAL_METRICS_DATA = [
     "xinrui": "1 区 Top",
     "oa": "OA",
     "indexes": [
-      "ESCI"
+      "SCIE",
+      "SSCI"
     ]
   },
   {
