@@ -1,3 +1,5 @@
+@import "./layout.css";
+
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
@@ -16,7 +18,6 @@
   --soft-band-warm: linear-gradient(180deg, #ffffff 0%, rgba(251, 249, 246, 0.74) 52%, #ffffff 100%);
   --soft-divider: linear-gradient(90deg, transparent, rgba(49, 92, 82, 0.08), transparent);
   --radius: 8px;
-  --max: 1320px;
 }
 
 * {
@@ -71,11 +72,6 @@ textarea {
 
 .skip-link:focus {
   transform: translateY(0);
-}
-
-.shell {
-  width: min(100% - 40px, var(--max));
-  margin-inline: auto;
 }
 
 .site-header {
@@ -430,8 +426,7 @@ h3 {
   content: "";
   position: absolute;
   top: 0;
-  left: max(20px, calc((100% - var(--max)) / 2));
-  right: max(20px, calc((100% - var(--max)) / 2));
+  inset-inline: var(--page-inset);
   height: 1px;
   background: var(--soft-divider);
 }
@@ -464,8 +459,7 @@ h3 {
   content: "";
   position: absolute;
   top: 0;
-  left: max(20px, calc((100% - var(--max)) / 2));
-  right: max(20px, calc((100% - var(--max)) / 2));
+  inset-inline: var(--page-inset);
   height: 1px;
   background: var(--soft-divider);
 }
@@ -2027,6 +2021,11 @@ h3 {
 .project-detail h1 {
   max-width: none;
   font-size: clamp(1.72rem, 3.8vw, 2.65rem);
+}
+
+.compact-page-hero h1,
+.projects-hero-title {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
 }
 
 .project-detail,
@@ -5494,10 +5493,6 @@ code {
 }
 
 @media (max-width: 720px) {
-  .shell {
-    width: min(100% - 28px, var(--max));
-  }
-
   .project-stage-current {
     padding: 1rem;
   }
@@ -6671,7 +6666,6 @@ code {
   --project-category: #795178;
   --project-rule: #e4ded8;
   --project-gap: clamp(1rem, 2vw, 1.75rem);
-  --project-width: min(88%, 1220px);
 }
 
 :root[data-theme="dark"] .projects-page main {
@@ -6681,11 +6675,6 @@ code {
   --project-category: #dbb4db;
   --project-rule: #47413f;
   background: #19191c;
-}
-
-.projects-hero,
-.projects-stage-archive {
-  width: var(--project-width);
 }
 
 .projects-page .projects-stage-title .cv-title-rule {
@@ -6708,7 +6697,6 @@ code {
   margin: 0.14rem 0 0;
   color: var(--ink);
   font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  font-size: clamp(1.9rem, 3vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -6755,7 +6743,6 @@ code {
   --feature-accent: #002fa7;
   --feature-action: #192742;
   --project-rule: #ccd2de;
-  --feature-gutter: calc((100% - var(--project-width)) / 2);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -6763,7 +6750,7 @@ code {
   grid-template-rows: auto auto;
   column-gap: var(--project-gap);
   padding-block: clamp(2rem, 3.2vw, 2.65rem);
-  padding-inline: var(--feature-gutter);
+  padding-inline: var(--page-inset);
   background: linear-gradient(104deg, #f7f7f8 20%, #f4f6fa 45%, #dae4f4);
   color: var(--ink);
 }
@@ -7014,7 +7001,7 @@ code {
 .proj-feature-link::after {
   content: "";
   position: absolute;
-  inset: 0 var(--feature-gutter);
+  inset: 0 var(--page-inset);
   z-index: 1;
 }
 
@@ -7072,10 +7059,6 @@ code {
 }
 
 @media (max-width: 1190px) {
-  .projects-page main {
-    --project-width: 92%;
-  }
-
   .proj-feature-head {
     margin-right: 0;
   }
@@ -7118,10 +7101,6 @@ code {
 }
 
 @media (max-width: 600px) {
-  .projects-page main {
-    --project-width: calc(100% - 40px);
-  }
-
   .projects-hero {
     align-items: flex-start;
     flex-direction: column;
@@ -7504,10 +7483,6 @@ button.research-card-action {
   --news-inset: clamp(7.5rem, 12vw, 10rem);
 }
 
-.news-page .shell:is(.notes-hero, .page-content-section) {
-  max-width: 1220px;
-}
-
 .news-page .notes-hero {
   padding-block: clamp(1.7rem, 3vw, 2.65rem) 1.1rem;
 }
@@ -7524,8 +7499,8 @@ button.research-card-action {
 }
 
 .news-hero-copy h1 {
-  font-size: clamp(1.85rem, 3vw, 2.4rem);
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .news-hero-lead {
@@ -8081,10 +8056,6 @@ button.research-card-action {
 
   .news-page .notes-hero {
     padding-block: 1.4rem 0.75rem;
-  }
-
-  .news-hero-copy h1 {
-    font-size: clamp(1.34rem, 6.6vw, 1.8rem);
   }
 
   .news-year:not([hidden]) {

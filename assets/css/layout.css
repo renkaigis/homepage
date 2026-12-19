@@ -1,0 +1,16 @@
+:root {
+  --max: 1200px;
+  --page-gutter: 20px;
+  --page-inset: max(var(--page-gutter), (100% - var(--max)) / 2);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page-gutter: 14px;
+  }
+}
+
+.shell {
+  width: calc(100% - 2 * var(--page-inset));
+  margin-inline: auto;
+}

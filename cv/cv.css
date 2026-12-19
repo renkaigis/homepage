@@ -1,3 +1,5 @@
+@import "../assets/css/layout.css";
+
 :root {
   --studio-bg: #f3f5f8;
   --studio-glow-a: rgba(124, 168, 206, 0.14);
@@ -141,7 +143,7 @@ button {
   align-items: center;
   gap: 1rem;
   min-height: var(--bar-height);
-  padding: 0.55rem clamp(0.85rem, 2.2vw, 1.8rem);
+  padding: 0.55rem var(--page-inset);
   border-bottom: 1px solid var(--bar-border);
   background: var(--bar-bg);
   backdrop-filter: blur(22px) saturate(140%);
@@ -382,7 +384,7 @@ button {
   font-size: 0.72rem;
 }
 
-/* Full-Bleed Manuscript Stage */
+/* Manuscript stage */
 .studio-stage {
   position: relative;
   z-index: 1;
@@ -391,13 +393,14 @@ button {
   flex-direction: column;
   width: 100%;
   min-height: calc(100dvh - var(--bar-height));
-  padding: clamp(1.3rem, 3vw, 2.6rem) clamp(0.85rem, 3vw, 2.6rem) clamp(4.2rem, 7vw, 5.5rem);
+  padding-inline: var(--page-inset);
+  padding-block: clamp(1.3rem, 3vw, 2.6rem) clamp(4.2rem, 7vw, 5.5rem);
   overflow-x: auto;
 }
 
 .studio-stage.is-spread-stage {
   justify-content: center;
-  padding: clamp(1rem, 2vw, 1.65rem) clamp(1.2rem, 3vw, 2.6rem);
+  padding-block: clamp(1rem, 2vw, 1.65rem);
 }
 
 .cv-sheets {
@@ -416,10 +419,11 @@ button {
 
 /* Side-by-Side 2-Up Exhibition Diptych Spread Mode */
 .cv-sheets.is-spread {
+  --spread-gap: clamp(0.85rem, 1.5vw, 1.35rem);
   --spread-max-h: calc(100dvh - var(--bar-height) - 5.2rem);
   --spread-fit-w: calc(var(--spread-max-h) * 0.7071);
   --spread-col-w: min(
-    calc((100vw - clamp(2.4rem, 6vw, 5.2rem) - clamp(0.85rem, 1.5vw, 1.35rem)) / 2),
+    calc((100% - var(--spread-gap)) / 2),
     calc(var(--spread-fit-w) * var(--cv-spread-scale, 1)),
     960px
   );
@@ -427,7 +431,7 @@ button {
   grid-template-columns: repeat(2, var(--spread-col-w));
   justify-content: center;
   align-items: start;
-  gap: clamp(0.85rem, 1.5vw, 1.35rem);
+  gap: var(--spread-gap);
   width: 100%;
   margin: 0 auto;
 }
@@ -698,7 +702,7 @@ button {
   .studio-bar {
     grid-template-columns: auto 1fr auto;
     gap: 0.55rem;
-    padding: 0.5rem 0.75rem;
+    padding-block: 0.5rem;
   }
 
   .studio-divider,
@@ -730,7 +734,7 @@ button {
   }
 
   .studio-stage {
-    padding: 0.9rem 0.55rem 4.2rem;
+    padding-block: 0.9rem 4.2rem;
   }
 
   .page-dock {

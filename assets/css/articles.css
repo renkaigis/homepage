@@ -4,7 +4,6 @@
   --article-rule: color-mix(in srgb, var(--ink) 15%, var(--bg));
   --article-serif: Georgia, "Times New Roman", serif;
   --article-gap: clamp(1.8rem, 4.8vw, 4.25rem);
-  max-width: 72rem;
   padding-block: clamp(1rem, 2vw, 1.5rem) clamp(2rem, 4vw, 3.25rem);
   overflow-wrap: anywhere;
 }
@@ -77,9 +76,10 @@ a.note-tag {
 .note-article-header,
 .paper-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 39%;
+  /* Let the cover give the title more room before the columns stack. */
+  grid-template-columns: minmax(0, 1fr) clamp(30%, 100% - 32rem, 37%);
   align-items: center;
-  column-gap: var(--article-gap);
+  column-gap: clamp(1.25rem, 2.25vw, 1.75rem);
   padding-block: clamp(1.15rem, 2.1vw, 1.8rem) clamp(1.65rem, 3vw, 2.35rem);
   border-bottom: 1px solid var(--article-rule);
 }
@@ -119,7 +119,6 @@ a.note-tag {
   font-size: clamp(1.5rem, 2.55vw, 2.12rem);
   line-height: 1.17;
   letter-spacing: -0.018em;
-  text-wrap: pretty;
 }
 
 .note-article-hero {
@@ -332,8 +331,6 @@ a.note-tag {
 .note-article-layout-single,
 .note-article-layout:has(> .note-toc > a:only-of-type) {
   display: block;
-  max-width: 51rem;
-  margin-inline: auto;
 }
 
 /* A photo essay with just one section reads as a single column. */
@@ -1475,12 +1472,6 @@ article pre > code,
 
 /* Keep longer menus and academic data accessible on smaller screens. */
 @media (max-width: 960px) {
-  .note-article-header,
-  .paper-hero-grid {
-    grid-template-columns: minmax(0, 1fr) 36%;
-    column-gap: 1.75rem;
-  }
-
   .note-article-cover {
     grid-row: 1;
   }
