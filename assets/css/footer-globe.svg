@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke="#b48354">
+  <!-- Land silhouette sampled from Natural Earth via maps::world. -->
+  <circle cx="36" cy="36" r="34.5" stroke-width="1.15" stroke-opacity=".8"/>
+  <path stroke-linecap="round" stroke-width="1.54" stroke-dasharray=".002 1.998" d="
+    M49 5h1
+    M23 7h1M31 7h9M43 7h7M53 7h1
+    M19 9h33
+    M13 11h35
+    M11 13h35
+    M11 15h1M15 15h35
+    M11 17h1M15 17h35
+    M7 19h1M13 19h35
+    M7 21h1M11 21h37
+    M5 23h39
+    M5 25h41
+    M5 27h7M15 27h31
+    M3 29h11M19 29h27
+    M3 31h11M21 31h21
+    M3 33h5M21 33h5M33 33h5M47 33h1
+    M3 35h7M21 35h3M35 35h5M47 35h1
+    M3 37h7M23 37h1M37 37h3M49 37h1
+    M3 39h5M49 39h1
+    M3 41h3M45 41h1
+    M3 43h3M35 43h3M43 43h3M49 43h3
+    M5 45h1M37 45h1M41 45h3M47 45h1M55 45h7
+    M5 47h1M37 47h1M57 47h1
+    M5 49h3M49 49h1
+    M9 51h1M53 51h1M57 51h1
+    M7 53h1M49 53h11
+    M45 55h15
+    M43 57h15
+    M43 59h15M61 59h1
+    M43 61h1M53 61h1
+  "/>
+</svg>

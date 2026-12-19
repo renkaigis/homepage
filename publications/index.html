@@ -12,9 +12,10 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=pub-grid4-20261209c" />
-  <script defer src="../assets/js/main.js"></script>
-  <script defer src="../assets/js/footer.js?v=20261206"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=paper-preview-v2" />
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
+  <script defer src="../assets/js/main.js?v=paper-preview-v3"></script>
+  <script defer src="../assets/js/footer.js?v=footer-v4"></script>
 </head>
 
 <body>
@@ -32,12 +33,11 @@
             aria-hidden="true"></i><span>Publications</span></a>
         <a href="../projects/"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
         <a href="../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -57,18 +57,26 @@
               X., Wang, X., Chen, M., &amp; Yu, Q., 2026. <span class="publication-title">Spatial
                 outliers as a pattern determinant for explaining heterogeneity</span>. <em>International Journal of
                 Geographical Information Science</em>, pp. 1–23.
-              <a class="publication-details-link" href="../details/papers/2026-ijgis-kai-soh/"
-                aria-label="Details: Spatial outliers as a pattern determinant for explaining heterogeneity">Details</a>
-              <a class="publication-doi" href="https://doi.org/10.1080/13658816.2026.2682957"
-                target="_blank" rel="noreferrer">DOI</a>
-              <div class="publication-metrics" role="group" aria-label="Journal metrics">
-                <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
-                <span class="metric-if" title="2025 Journal Impact Factor">IF 5.9</span>
-                <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
-                <span class="metric-index" title="Social Sciences Citation Index">SSCI</span>
-                <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
-                <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
-                <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+              <div class="publication-resources">
+                <div class="publication-metrics" role="group" aria-label="Journal metrics">
+                  <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
+                  <span class="metric-if" title="2025 Journal Impact Factor">IF 5.9</span>
+                  <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
+                  <span class="metric-index" title="Social Sciences Citation Index">SSCI</span>
+                  <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
+                  <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
+                  <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+                </div>
+                <span class="publication-links">
+                  <a class="publication-details-link" href="../details/papers/2026-ijgis-kai-soh/"
+                    aria-label="Details: Spatial outliers as a pattern determinant for explaining heterogeneity">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#document"/></svg> Details
+                  </a>
+                  <a class="publication-doi" href="https://doi.org/10.1080/13658816.2026.2682957"
+                    target="_blank" rel="noreferrer">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                  </a>
+                </span>
               </div>
             </li>
             <li id="singularity-regression-kriging"><strong>Ren, K.</strong>, Song, Y.*, Chen, M., &amp; Yu,
@@ -76,104 +84,166 @@
               <span class="publication-title">A singularity regression kriging
                 for spatial prediction</span>.
               <em>GIScience &amp; Remote Sensing</em>, 63(1), 2690341.
-              <a class="publication-details-link" href="../details/papers/2026-grs-kai-srk/"
-                aria-label="Details: A singularity regression kriging for spatial prediction">Details</a>
-              <a class="publication-doi" href="https://doi.org/10.1080/15481603.2026.2690341"
-                target="_blank" rel="noreferrer">DOI</a>
-              <div class="publication-metrics" role="group" aria-label="Journal metrics">
-                <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
-                <span class="metric-if" title="2025 Journal Impact Factor">IF 6.8</span>
-                <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
-                <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
-                <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
-                <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+              <div class="publication-resources">
+                <div class="publication-metrics" role="group" aria-label="Journal metrics">
+                  <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
+                  <span class="metric-if" title="2025 Journal Impact Factor">IF 6.8</span>
+                  <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
+                  <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
+                  <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
+                  <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+                </div>
+                <span class="publication-links">
+                  <a class="publication-details-link" href="../details/papers/2026-grs-kai-srk/"
+                    aria-label="Details: A singularity regression kriging for spatial prediction">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#document"/></svg> Details
+                  </a>
+                  <a class="publication-doi" href="https://doi.org/10.1080/15481603.2026.2690341"
+                    target="_blank" rel="noreferrer">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                  </a>
+                </span>
               </div>
             </li>
             <li id="second-dimension-outliers"><strong>Ren, K.</strong>, Song, Y.*, Yu, Q.*, 2026.
               <span class="publication-title">Second-dimension outliers
                 for spatial prediction</span>. <em>International Journal of Geographical Information Science</em>, 40(6),
               1915–1942.
-              <a class="publication-details-link" href="../details/papers/2026-ijgis-kai-sdo/"
-                aria-label="Details: Second-dimension outliers for spatial prediction">Details</a>
-              <a class="publication-doi"
-                href="https://doi.org/10.1080/13658816.2025.2580414" target="_blank" rel="noreferrer">DOI</a>
-              <a class="publication-tutorial-link" href="https://heterra.org/" target="_blank" rel="noreferrer"
-                aria-label="Tutorial for the SDO paper">
-                <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Tutorial
-              </a>
-              <div class="publication-metrics" role="group" aria-label="Journal metrics">
-                <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
-                <span class="metric-if" title="2025 Journal Impact Factor">IF 5.9</span>
-                <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
-                <span class="metric-index" title="Social Sciences Citation Index">SSCI</span>
-                <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
-                <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
-                <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+              <div class="publication-resources">
+                <div class="publication-metrics" role="group" aria-label="Journal metrics">
+                  <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
+                  <span class="metric-if" title="2025 Journal Impact Factor">IF 5.9</span>
+                  <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
+                  <span class="metric-index" title="Social Sciences Citation Index">SSCI</span>
+                  <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
+                  <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
+                  <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+                </div>
+                <span class="publication-links">
+                  <a class="publication-details-link" href="../details/papers/2026-ijgis-kai-sdo/"
+                    aria-label="Details: Second-dimension outliers for spatial prediction">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#document"/></svg> Details
+                  </a>
+                  <a class="publication-doi"
+                    href="https://doi.org/10.1080/13658816.2025.2580414" target="_blank" rel="noreferrer">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                  </a>
+                  <a class="publication-tutorial-link" href="https://heterra.org/" target="_blank" rel="noreferrer"
+                    aria-label="Tutorial for the SDO paper">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#book"/></svg> Tutorial
+                  </a>
+                </span>
               </div>
             </li>
             <li id="wheat-production"><strong>Ren, K.</strong>, Song, Y.*, Li, L., Mancini, F., Xiao, Z.,
               Zhang, X., Qu, R., Yu, Q.*, 2025. <span class="publication-title">Identifying climate and environmental
                 determinants of spatial disparities in wheat production using a geospatial machine learning model</span>.
               <em>GIScience &amp; Remote Sensing</em>, 62(1): 2533487.
-              <a class="publication-details-link" href="../details/papers/2025-grs-kai-gozh-wheat/"
-                aria-label="Details: Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model">Details</a>
-              <a class="publication-doi" href="https://doi.org/10.1080/15481603.2025.2533487"
-                target="_blank" rel="noreferrer">DOI</a>
-              <div class="publication-metrics" role="group" aria-label="Journal metrics">
-                <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
-                <span class="metric-if" title="2025 Journal Impact Factor">IF 6.8</span>
-                <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
-                <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
-                <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
-                <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+              <div class="publication-resources">
+                <div class="publication-metrics" role="group" aria-label="Journal metrics">
+                  <span class="metric-jcr" title="Best subject quartile by 2025 Journal Impact Factor">JCR Q1</span>
+                  <span class="metric-if" title="2025 Journal Impact Factor">IF 6.8</span>
+                  <span class="metric-index" title="Science Citation Index Expanded">SCIE</span>
+                  <span class="metric-xinrui" lang="zh-CN" title="2026 年新锐期刊分区">新锐 1 区 <b>Top</b></span>
+                  <span class="metric-cas" lang="zh-CN" title="2025 年中科院期刊分区（大类）">中科院 1 区 <b>Top</b></span>
+                  <span class="metric-cast" lang="zh-CN" title="中国科协高质量科技期刊分级">科协 T1</span>
+                </div>
+                <span class="publication-links">
+                  <a class="publication-details-link" href="../details/papers/2025-grs-kai-gozh-wheat/"
+                    aria-label="Details: Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#document"/></svg> Details
+                  </a>
+                  <a class="publication-doi" href="https://doi.org/10.1080/15481603.2025.2533487"
+                    target="_blank" rel="noreferrer">
+                    <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                  </a>
+                </span>
               </div>
             </li>
             <li id="urban-greenspace-health">Xiao, Z., Song, Y., <strong>Ren, K.</strong>, Zhang, Z., &amp; Zheng, X.,
               2026. <span class="publication-title">Evaluating urban greenspace characteristics and their associations
                 with heart- and dementia-related disease prevalence</span>. <em>International Journal of Digital
-                Earth</em>, 19(2), p.2761136. <a class="publication-doi"
-                href="https://doi.org/10.1080/17538947.2026.2761136" target="_blank" rel="noreferrer">DOI</a>
+                Earth</em>, 19(2), p.2761136.
+              <span class="publication-links">
+                <a class="publication-doi"
+                  href="https://doi.org/10.1080/17538947.2026.2761136" target="_blank" rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
             </li>
             <li id="generalized-spatial-error">Liu, H., Song, Y., Zhang, P., <strong>Ren, K.</strong>, &amp; Wu, Y.,
               2026. <span class="publication-title">Generalized spatial error for validation</span>.
-              <em>GIScience &amp; Remote Sensing</em>, 63(1), 2690327. <a class="publication-doi"
-                href="https://doi.org/10.1080/15481603.2026.2690327" target="_blank" rel="noreferrer">DOI</a>
+              <em>GIScience &amp; Remote Sensing</em>, 63(1), 2690327.
+              <span class="publication-links">
+                <a class="publication-doi"
+                  href="https://doi.org/10.1080/15481603.2026.2690327" target="_blank" rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
             </li>
             <li id="urban-heat-island">Yang, X., Song, Y., Yoo, C., <strong>Ren, K.</strong>, Wu, P., 2025. <span class="publication-title">Irregular anisotropy
                 in
-                surface urban heat island footprint</span>. <em>Sustainable Cities and Society</em>, p.106779. <a class="publication-details-link" href="../details/papers/2025-scs-xinyue-suhi-footprint/"
-                aria-label="Details: Irregular anisotropy in surface urban heat island footprint">Details</a>
-              <a
-                class="publication-doi" href="https://doi.org/10.1016/j.scs.2025.106779" target="_blank"
-                rel="noreferrer">DOI</a></li>
+                surface urban heat island footprint</span>. <em>Sustainable Cities and Society</em>, p.106779.
+              <span class="publication-links">
+                <a class="publication-details-link" href="../details/papers/2025-scs-xinyue-suhi-footprint/"
+                  aria-label="Details: Irregular anisotropy in surface urban heat island footprint">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#document"/></svg> Details
+                </a>
+                <a class="publication-doi" href="https://doi.org/10.1016/j.scs.2025.106779" target="_blank"
+                  rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
+            </li>
             <li id="local-shapley-spatial-validation">Zhang, P., Yi, W., Song, Y., Liu, H., <strong>Ren, K.</strong>,
               Yang, N., Hu, J., &amp; Wu, P., 2027. <span class="publication-title">A local Shapley metric for spatial
                 validation of urban infrastructure deterioration</span>. <em>Computers, Environment and Urban
-                Systems</em>, 131, 102513. <a class="publication-doi"
-                href="https://doi.org/10.1016/j.compenvurbsys.2026.102513" target="_blank" rel="noreferrer">DOI</a>
+                Systems</em>, 131, 102513.
+              <span class="publication-links">
+                <a class="publication-doi"
+                  href="https://doi.org/10.1016/j.compenvurbsys.2026.102513" target="_blank" rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
             </li>
             <li id="aerosol-unmixing">Yang, L., Luo, P., Zhang, Z., Song, Y., <strong>Ren, K.</strong>, Zhang, C.,
               Awange, J., Atkinson, P.M. and Meng, L., 2024. <span class="publication-title">A spatio-temporal unmixing with
                 heterogeneity model for the
                 identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa</span>.
-              <em>International Journal of Applied Earth Observation and Geoinformation</em>, 132, p.104068. <a class="publication-details-link" href="../details/papers/2024-jag-longshan-aerosol-unmixing/"
-                aria-label="Details: A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa">Details</a>
-              <a
-                class="publication-doi" href="https://doi.org/10.1016/j.jag.2024.104068" target="_blank"
-                rel="noreferrer">DOI</a>
+              <em>International Journal of Applied Earth Observation and Geoinformation</em>, 132, p.104068.
+              <span class="publication-links">
+                <a class="publication-details-link" href="../details/papers/2024-jag-longshan-aerosol-unmixing/"
+                  aria-label="Details: A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#document"/></svg> Details
+                </a>
+                <a class="publication-doi" href="https://doi.org/10.1016/j.jag.2024.104068" target="_blank"
+                  rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
             </li>
             <li id="drought-trend">Li, L., He, Q., Shi, Y., Feng, P., Duan, L., Shi, L., <strong>Ren, K.</strong>,
               Yao, N., Chen, S., Liu, K., Harrison, M. T., Li, Y., Liu, D. L., Huete, A., Yu, Q. and Yang, G., 2026. <span class="publication-title">Robustness and uncertainty in drought trend projections across dryland and
                 non-dryland regions under greenhouse warming</span>. <em>Weather and Climate Extremes
-              </em>, 53, 100924. <a class="publication-doi" href="https://doi.org/10.1016/j.wace.2026.100924"
-                target="_blank" rel="noreferrer">DOI</a>
+              </em>, 53, 100924.
+              <span class="publication-links">
+                <a class="publication-doi" href="https://doi.org/10.1016/j.wace.2026.100924"
+                  target="_blank" rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
             </li>
             <li id="oasisation-ecology">Zhang, X., Song, Y., Dewan, A., Guo, Z., Cao, X., Bie, Q., Xie, Y., Ma, X.,
               <strong>Ren, K.</strong>, Zhang, H., Xi, G. and He, L., 2024. <span class="publication-title">Ecological
                 influence of oasisation on peripheral
                 regions</span>. <em>International Journal of Applied Earth Observation and Geoinformation</em>, 132,
-              p.104004. <a class=" publication-doi" href="https://doi.org/10.1016/j.jag.2024.104004" target="_blank"
-                rel="noreferrer">DOI</a>
+              p.104004.
+              <span class="publication-links">
+                <a class="publication-doi" href="https://doi.org/10.1016/j.jag.2024.104004" target="_blank"
+                  rel="noreferrer">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#link"/></svg> DOI
+                </a>
+              </span>
             </li>
             <!-- Confidential until accepted:
               <li>Yang, X., Song, Y., <strong>Ren, K.</strong>, Wu, P. <a class="publication-title" href="#publication-list">Pseudo-spatial learning</a>. <span class="publication-status">Under Review</span>.</li>
@@ -262,80 +332,86 @@
       </div>
 
 
-      <div class="publication-year publication-card-section">
+      <div class="publication-year publication-card-section" id="featured-publications">
         <h2 class="publication-section-title">Featured Publications</h2>
         <div class="card-grid">
-          <article class="publication-card-shell">
-            <div class="publication-card image-publication-card publication-summary-card">
-              <a class="publication-card-image-link" href="../details/papers/2026-ijgis-kai-soh/"
-                aria-label="Details: Spatial outliers as a pattern determinant for explaining heterogeneity">
-                <img src="../image/paper/2026-ijgis-soh/2026-ijgis-soh-s.jpg"
-                  alt="Graphic for spatial outliers heterogeneity paper" />
-              </a>
-              <span class="card-meta">Journal Article</span>
-              <strong>Spatial outliers as a pattern determinant for explaining heterogeneity</strong>
-              <span><strong class="author-self">Kai Ren</strong>*, Yongze Song*, Xinyue Yang,
-                Xi Wang, Min Chen, Qiang Yu</span>
-              <em>International Journal of Geographical Information Science, 2026</em>
-              <div class="publication-card-actions">
-                <a class="publication-details-link" href="../details/papers/2026-ijgis-kai-soh/"
-                  aria-label="Details: Spatial outliers as a pattern determinant for explaining heterogeneity">Details</a>
-              </div>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2026-ijgis-soh/2026-ijgis-soh-s.jpg" alt="Graphic for spatial outliers heterogeneity paper" />
+            </div>
+            <div class="research-card-label">Journal Article</div>
+            <strong class="research-card-title">Spatial outliers as a pattern determinant for explaining heterogeneity</strong>
+            <span class="research-card-copy">
+              <strong class="author-self">Kai Ren</strong>*, Yongze Song*, Xinyue Yang, Xi Wang,
+              Min Chen, Qiang Yu
+            </span>
+            <em>International Journal of Geographical Information Science</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2026">2026</time>
+              <button type="button" class="research-card-action" data-paper="spatial-outliers-heterogeneity"
+                aria-haspopup="dialog" aria-label="Preview: Spatial outliers as a pattern determinant for explaining heterogeneity">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
             </div>
           </article>
-          <article class="publication-card-shell">
-            <div class="publication-card image-publication-card publication-summary-card">
-              <a class="publication-card-image-link" href="../details/papers/2026-grs-kai-srk/"
-                aria-label="Details: A singularity regression kriging for spatial prediction">
-                <img src="../image/paper/2026-grs-srk/2026-grs-srk-s.jpg"
-                  alt="Graphic for singularity regression kriging paper" />
-              </a>
-              <span class="card-meta">Journal Article</span>
-              <strong>A singularity regression kriging for spatial prediction</strong>
-              <span><strong class="author-self">Kai Ren</strong>, Yongze Song*, Min Chen, Qiang Yu</span>
-              <em>GIScience &amp; Remote Sensing, 2026</em>
-              <div class="publication-card-actions">
-                <a class="publication-details-link" href="../details/papers/2026-grs-kai-srk/"
-                  aria-label="Details: A singularity regression kriging for spatial prediction">Details</a>
-              </div>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2026-grs-srk/2026-grs-srk-s.jpg" alt="Graphic for singularity regression kriging paper" />
+            </div>
+            <div class="research-card-label">Journal Article</div>
+            <strong class="research-card-title">A singularity regression kriging for spatial prediction</strong>
+            <span class="research-card-copy">
+              <strong class="author-self">Kai Ren</strong>, Yongze Song*, Min Chen, Qiang Yu
+            </span>
+            <em>GIScience &amp; Remote Sensing</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2026">2026</time>
+              <button type="button" class="research-card-action" data-paper="singularity-regression-kriging"
+                aria-haspopup="dialog" aria-label="Preview: A singularity regression kriging for spatial prediction">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
             </div>
           </article>
-          <article class="publication-card-shell">
-            <div class="publication-card image-publication-card publication-summary-card">
-              <a class="publication-card-image-link" href="../details/papers/2026-ijgis-kai-sdo/"
-                aria-label="Details: Second-dimension outliers for spatial prediction">
-                <img src="../image/paper/2025-ijgis-sdo/2025-ijgis-sdo-s.jpg"
-                  alt="Graphic for second-dimension outliers paper" />
-              </a>
-              <span class="card-meta">Journal Article</span>
-              <strong>Second-dimension outliers for spatial prediction</strong>
-              <span><strong class="author-self">Kai Ren</strong>, Yongze Song*, Qiang Yu*</span>
-              <em>International Journal of Geographical Information Science, 2026</em>
-              <div class="publication-card-actions">
-                <a class="publication-details-link" href="../details/papers/2026-ijgis-kai-sdo/"
-                  aria-label="Details: Second-dimension outliers for spatial prediction">Details</a>
-              </div>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2025-ijgis-sdo/2025-ijgis-sdo-s.jpg" alt="Graphic for second-dimension outliers paper" />
             </div>
-            <a class="card-tutorial-link" href="https://heterra.org/" target="_blank" rel="noreferrer"
-              aria-label="Tutorial for the SDO paper">
-              <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Tutorial
-            </a>
+            <div class="research-card-label">
+              Journal Article
+              <a class="research-card-tutorial" href="https://heterra.org/" target="_blank" rel="noreferrer" aria-label="Tutorial for the SDO paper">
+                <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#reader"/></svg> Tutorial
+              </a>
+            </div>
+            <strong class="research-card-title">Second-dimension outliers for spatial prediction</strong>
+            <span class="research-card-copy">
+              <strong class="author-self">Kai Ren</strong>, Yongze Song*, Qiang Yu*
+            </span>
+            <em>International Journal of Geographical Information Science</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2026">2026</time>
+              <button type="button" class="research-card-action" data-paper="second-dimension-outliers"
+                aria-haspopup="dialog" aria-label="Preview: Second-dimension outliers for spatial prediction">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
+            </div>
           </article>
-          <article class="publication-card image-publication-card publication-summary-card">
-            <a class="publication-card-image-link" href="../details/papers/2025-grs-kai-gozh-wheat/"
-              aria-label="Details: Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model">
-              <img src="../image/paper/2025-grs-gozh/2025-grs-gozh-wheat-s.jpg"
-                alt="Graphic for wheat production disparities paper" />
-            </a>
-            <span class="card-meta">Journal Article</span>
-            <strong>Identifying climate and environmental determinants of spatial disparities in wheat production using
-              a geospatial machine learning model</strong>
-            <span><strong class="author-self">Kai Ren</strong>, Yongze Song*, Linchao Li, Francesco Mancini,
-              ..., Qiang Yu*</span>
-            <em>GIScience &amp; Remote Sensing, 2025</em>
-            <div class="publication-card-actions">
-              <a class="publication-details-link" href="../details/papers/2025-grs-kai-gozh-wheat/"
-                aria-label="Details: Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model">Details</a>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2025-grs-gozh/2025-grs-gozh-wheat-s.jpg" alt="Graphic for wheat production disparities paper" />
+            </div>
+            <div class="research-card-label">Journal Article</div>
+            <strong class="research-card-title">Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model</strong>
+            <span class="research-card-copy">
+              <strong class="author-self">Kai Ren</strong>, Yongze Song*, Linchao Li, Francesco Mancini,
+              ..., Qiang Yu*
+            </span>
+            <em>GIScience &amp; Remote Sensing</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2025">2025</time>
+              <button type="button" class="research-card-action" data-paper="wheat-production"
+                aria-haspopup="dialog" aria-label="Preview: Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
             </div>
           </article>
         </div>
@@ -344,47 +420,61 @@
       <div class="publication-year">
         <h2 class="publication-section-title">Co-authored Papers</h2>
         <div class="card-grid">
-          <article class="publication-card image-publication-card publication-summary-card">
-            <a class="publication-card-image-link" href="../details/papers/2025-scs-xinyue-suhi-footprint/"
-              aria-label="Details: Irregular anisotropy in surface urban heat island footprint">
-              <img src="../image/paper/2025-scs-co-xinyue/2025-scs-urban-heat-island-footprint-s.jpg"
-                alt="Graphic for uncertainty-aware GeoAI paper" />
-            </a>
-            <span class="card-meta">Journal Article</span>
-            <strong>Irregular anisotropy in surface urban heat island footprint</strong>
-            <span>Xinyue Yang, Yongze Song*, Cheolhee Yoo, <strong class="author-self">Kai Ren</strong>, Peng
-              Wu</span>
-            <em>Sustainable Cities and Society, 2025</em>
-            <div class="publication-card-actions">
-              <a class="publication-details-link" href="../details/papers/2025-scs-xinyue-suhi-footprint/"
-                aria-label="Details: Irregular anisotropy in surface urban heat island footprint">Details</a>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2025-scs-co-xinyue/2025-scs-urban-heat-island-footprint-s.jpg" alt="Graphic for the surface urban heat island footprint paper" />
+            </div>
+            <div class="research-card-label">Journal Article</div>
+            <strong class="research-card-title">Irregular anisotropy in surface urban heat island footprint</strong>
+            <span class="research-card-copy">
+              Xinyue Yang, Yongze Song*, Cheolhee Yoo, <strong class="author-self">Kai Ren</strong>,
+              Peng Wu
+            </span>
+            <em>Sustainable Cities and Society</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2025">2025</time>
+              <button type="button" class="research-card-action" data-paper="urban-heat-island"
+                aria-haspopup="dialog" aria-label="Preview: Irregular anisotropy in surface urban heat island footprint">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
             </div>
           </article>
-          <article class="publication-card image-publication-card publication-summary-card">
-            <a class="publication-card-image-link" href="../details/papers/2024-jag-longshan-aerosol-unmixing/"
-              aria-label="Details: A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols">
-              <img src="../image/paper/2024-jag-co-longshan/2024-jag-aerosol-unmixing-s.jpg"
-                alt="Graphic for aerosol unmixing paper" />
-            </a>
-            <span class="card-meta">Journal Article</span>
-            <strong>A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS
-              aerosols</strong>
-            <span>Longshan Yang, Peng Luo*, Zehua Zhang, Yongze Song*, <strong
-                class="author-self">Kai Ren</strong>, et al.</span>
-            <em>International Journal of Applied Earth Observation and Geoinformation, 2024</em>
-            <div class="publication-card-actions">
-              <a class="publication-details-link" href="../details/papers/2024-jag-longshan-aerosol-unmixing/"
-                aria-label="Details: A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols">Details</a>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2024-jag-co-longshan/2024-jag-aerosol-unmixing-s.jpg" alt="Graphic for aerosol unmixing paper" />
+            </div>
+            <div class="research-card-label">Journal Article</div>
+            <strong class="research-card-title">A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa</strong>
+            <span class="research-card-copy">
+              Longshan Yang, Peng Luo*, Zehua Zhang, Yongze Song*, <strong class="author-self">Kai Ren</strong>, et al.
+            </span>
+            <em>International Journal of Applied Earth Observation and Geoinformation</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2024">2024</time>
+              <button type="button" class="research-card-action" data-paper="aerosol-unmixing"
+                aria-haspopup="dialog" aria-label="Preview: A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
             </div>
           </article>
-          <article class="publication-card image-publication-card publication-summary-card">
-            <img src="../image/paper/2024-jag-oasisation-ecology/2024-jag-oasisation-ecology-s.jpg"
-              alt="Graphic for oasisation ecology paper" />
-            <span class="card-meta">Journal Article</span>
-            <strong>Ecological influence of oasisation on peripheral regions</strong>
-            <span>Xueyuan Zhang, Yongze Song, Ashraf Dewan, Zecheng Guo, Xiaoyan Cao, Qiang Bie, Yaowen Xie*,
-              Xu Ma, <strong class="author-self">Kai Ren</strong>, et al.</span>
-            <em>International Journal of Applied Earth Observation and Geoinformation, 2024</em>
+          <article class="research-card publication-summary-card">
+            <div class="research-card-media">
+              <img src="../image/paper/2024-jag-oasisation-ecology/2024-jag-oasisation-ecology-s.jpg" alt="Graphic for oasisation ecology paper" />
+            </div>
+            <div class="research-card-label">Journal Article</div>
+            <strong class="research-card-title">Ecological influence of oasisation on peripheral regions</strong>
+            <span class="research-card-copy">
+              Xueyuan Zhang, Yongze Song, Ashraf Dewan, Zecheng Guo, Xiaoyan Cao,
+              Qiang Bie, Yaowen Xie*, Xu Ma, <strong class="author-self">Kai Ren</strong>, et al.
+            </span>
+            <em>International Journal of Applied Earth Observation and Geoinformation</em>
+            <div class="research-card-foot">
+              <time class="research-card-date" datetime="2024">2024</time>
+              <button type="button" class="research-card-action" data-paper="oasisation-ecology"
+                aria-haspopup="dialog" aria-label="Preview: Ecological influence of oasisation on peripheral regions">
+                Preview <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -392,6 +482,11 @@
   </main>
 
   <footer class="site-footer" data-site-footer></footer>
+
+  <dialog class="paper-dialog" id="paper-dialog" aria-labelledby="paper-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close details">Close</button>
+    <div class="dialog-content" id="paper-dialog-content"></div>
+  </dialog>
 
 </body>
 

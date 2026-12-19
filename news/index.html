@@ -13,9 +13,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=news-editorial-20261209e" />
-    <script defer src="../assets/js/main.js?v=projects-20261209d"></script>
-    <script defer src="../assets/js/footer.js?v=20261206"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=theme-switch-v1" />
+    <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
+    <script defer src="../assets/js/main.js?v=theme-switch-v1"></script>
+    <script defer src="../assets/js/footer.js?v=footer-v4"></script>
   </head>
   <body class="news-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,599 +30,628 @@
           <a href="../publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Publications</span></a>
           <a href="../projects/"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
           <a href="../news/" aria-current="page"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#sun"/></svg>
+          <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#moon"/></svg>
+        </button>
       </nav>
     </header>
 
     <main id="main">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="news-arrow" viewBox="0 0 16 16">
+          <path d="M2 8h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+      </svg>
       <section class="page-hero compact-page-hero shell notes-hero">
         <div class="news-hero-panel">
           <div class="news-hero-copy">
             <p class="about-kicker">Chronicle &middot; 2023 &ndash; 2026</p>
             <h1>News and Research Notes</h1>
-            <p class="news-hero-lead">
-              Journal publications, international conferences, interactive tools, and academic field notes.
-            </p>
           </div>
-          <div class="news-hero-aside" aria-label="News archive">
-            <span class="news-filter-status" aria-live="polite">19 posts</span>
-          </div>
+          <p class="news-hero-lead">
+            Journal publications, international conferences, interactive tools, and academic field notes.
+          </p>
         </div>
       </section>
 
       <section class="section shell page-content-section">
         <div class="notes-layout">
           <div class="news-tag-filter" role="group" aria-label="Filter posts by category">
-            <button class="news-filter-pill" type="button" data-filter="all" aria-pressed="true">
-              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <button class="news-filter" type="button" data-filter="all" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.25"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.25"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.25"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.25"/>
+              </svg>
               <span>All</span>
               <small class="news-filter-count">19</small>
             </button>
-            <button class="news-filter-pill news-filter-pill-publications" type="button" data-filter="publications" aria-pressed="false">
-              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <button class="news-filter" type="button" data-filter="publications" aria-pressed="false">
+              <svg width="16" height="16" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#book"/></svg>
               <span>Publications</span>
               <small class="news-filter-count">4</small>
             </button>
-            <button class="news-filter-pill news-filter-pill-annual-summary" type="button" data-filter="annual-summary" aria-pressed="false">
-              <i class="fa-solid fa-award" aria-hidden="true"></i>
-              <span>Annual summary</span>
+            <button class="news-filter" type="button" data-filter="annual-summary" aria-pressed="false">
+              <svg width="16" height="16" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#calendar-check"/></svg>
+              <span>Annual Review</span>
               <small class="news-filter-count">2</small>
             </button>
-            <button class="news-filter-pill news-filter-pill-conference" type="button" data-filter="conference" aria-pressed="false">
-              <i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>
+            <button class="news-filter" type="button" data-filter="conference" aria-pressed="false">
+              <svg width="16" height="16" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
               <span>Conference</span>
               <small class="news-filter-count">6</small>
             </button>
-            <button class="news-filter-pill news-filter-pill-note" type="button" data-filter="note" aria-pressed="false">
-              <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+            <button class="news-filter" type="button" data-filter="note" aria-pressed="false">
+              <svg width="16" height="16" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#square-pen"/></svg>
               <span>Note</span>
               <small class="news-filter-count">2</small>
             </button>
-            <button class="news-filter-pill news-filter-pill-life" type="button" data-filter="life" aria-pressed="false">
-              <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <button class="news-filter" type="button" data-filter="life" aria-pressed="false">
+              <svg width="16" height="16" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#snowflake"/></svg>
               <span>Life</span>
               <small class="news-filter-count">5</small>
             </button>
+            <span class="news-filter-status" aria-live="polite">19 posts</span>
           </div>
           <div class="notes-list" data-page-size="10">
-            <div class="note-year-divider" data-news-year="2026" aria-label="2026 posts">
-              <span>2026</span>
-              <small>7 updates</small>
-            </div>
-
-            <article class="note-card note-card-pinned" data-tags="annual-summary">
-              <a href="posts/20260611-papers-2026/">
-                <time class="note-date" datetime="2026-12-25">
-                  <span>25</span>
-                  <small>Dec 2026</small>
-                </time>
+            <article class="note-card note-card-pinned" data-tags="annual-summary" aria-labelledby="pinned-title">
+              <header class="note-pinned-header">
+                <span class="note-pinned-badge">
+                  <svg width="23" height="28" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="m12 1 7 7-1.4 1.4-1.3-.6-3.2 4.3.2 2.5-1.1 1.1-4-4-6.8 5.9 5.9-6.8-4-4 1.1-1.1 2.5.2 4.3-3.2-.6-1.3Z"/>
+                  </svg>
+                  Pinned
+                </span>
+                <time class="note-date" datetime="2026-12-25">25 Dec 2026</time>
+                <button type="button" class="note-tag" data-filter-tag="annual-summary" title="Filter by Annual Review">
+                  <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#calendar-check"/></svg>
+                  Annual Review
+                </button>
+              </header>
+              <a href="posts/20261225-papers-2026/">
                 <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-pinned-badge" aria-label="Pinned article">
-                      <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
-                      <span>Pinned</span>
-                    </span>
-                    <span class="note-card-meta">Publication News · Journal Articles</span>
-                    <span class="note-tag note-tag-annual-summary" data-filter-tag="annual-summary" title="Filter by Annual summary"><i class="fa-solid fa-award" aria-hidden="true"></i>Annual summary</span>
-                  </div>
-                  <h2 class="note-card-title">Journal Publications in 2026</h2>
+                  <span class="note-card-meta">Publication News · Journal Articles</span>
+                  <h2 class="note-card-title" id="pinned-title">Journal Publications in 2026</h2>
                   <span class="note-card-summary">
                     Two first-author papers in IJGIS and GIScience &amp; Remote Sensing, along with four co-authored journal articles published in 2026.
                   </span>
                   <span class="note-card-footer">
                     <span>2026 publications</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
                   </span>
                 </div>
                 <figure class="note-thumb">
-                  <img src="posts/20260611-papers-2026/2026-ijgis-soh-00.jpg" alt="Spatial outliers and heterogeneity paper thumbnail" loading="lazy" />
+                  <img src="posts/20261225-papers-2026/2026-ijgis-soh-00.jpg"
+                    srcset="posts/20261225-papers-2026/2026-ijgis-soh-00.jpg 400w, ../image/paper/2026-ijgis-soh/2026-ijgis-soh-m.jpg 960w"
+                    sizes="(min-width: 1260px) 452px, 37vw" width="400" height="225"
+                    alt="Spatial outliers and heterogeneity paper thumbnail" />
                 </figure>
               </a>
             </article>
 
-            <article class="note-card" data-tags="note">
-              <a href="../tools/journal-metrics/" target="_blank" rel="noopener noreferrer" hreflang="zh-Hans">
-                <time class="note-date" datetime="2026-11-21">
-                  <span>21</span>
-                  <small>Nov 2026</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Research Tool · Journal Metrics</span>
-                    <span class="note-tag note-tag-note" data-filter-tag="note" title="Filter by Note"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Note</span>
+            <section class="news-year" data-news-year="2026" aria-labelledby="year-2026">
+              <h2 class="note-year-divider" id="year-2026">
+                <span>2026</span>
+                <small>6 updates</small>
+              </h2>
+              <div class="news-entries">
+                <article class="note-card" data-tags="note">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2026-11-21">21 Nov</time>
+                    <button type="button" class="note-tag" data-filter-tag="note" title="Filter by Note">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#square-pen"/></svg>
+                      Note
+                    </button>
                   </div>
-                  <h2 class="note-card-title" lang="zh-Hans">地理、遥感、环境与农林科学期刊指标检索</h2>
-                  <span class="note-card-summary">
-                    Subject areas, impact factors, rankings, access models and indexing for journals in geography, remote sensing, environmental and agricultural science.
-                  </span>
-                  <span class="note-card-footer">
-                    <span lang="zh-Hans">中文 · 交互工具</span>
-                    <span class="note-read-more">Open tool <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20261121-journal-metrics/00_Journal_metrics.png" width="800" height="450"
-                    alt="Journal Metrics Guide cover" loading="lazy" style="object-position: right center" />
-                </figure>
-              </a>
-            </article>
+                  <a href="../tools/journal-metrics/" target="_blank" rel="noopener noreferrer" hreflang="zh-Hans">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Research Tool · Journal Metrics</span>
+                      <h3 class="note-card-title" lang="zh-Hans">地理、遥感、环境与农林科学期刊指标检索</h3>
+                      <span class="note-card-summary">
+                        Subject areas, impact factors, rankings, access models and indexing for journals in geography, remote sensing, environmental and agricultural science.
+                      </span>
+                      <span class="note-card-footer">
+                        <span lang="zh-Hans">中文 · 交互工具</span>
+                        <span class="note-read-more">Open tool <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20261121-journal-metrics/00_Journal_metrics.png" width="800" height="450"
+                        alt="Journal Metrics Guide cover" loading="lazy" style="object-position: right center" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="note">
-              <a href="posts/20260820-singregkrig-tutorial/">
-                <time class="note-date" datetime="2026-08-20">
-                  <span>20</span>
-                  <small>Aug 2026</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Tutorial · R Package</span>
-                    <span class="note-tag note-tag-note" data-filter-tag="note" title="Filter by Note"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Note</span>
+                <article class="note-card" data-tags="note">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2026-08-20">20 Aug</time>
+                    <button type="button" class="note-tag" data-filter-tag="note" title="Filter by Note">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#square-pen"/></svg>
+                      Note
+                    </button>
                   </div>
-                  <h2 class="note-card-title">SingRegKrig: A Complete R Tutorial for Singularity Regression Kriging</h2>
-                  <span class="note-card-summary">
-                    An end-to-end workflow covering data preparation, model fitting, spatial holdout validation,
-                    block cross-validation, uncertainty mapping, and parameter sensitivity analysis.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>R · Spatial prediction</span>
-                    <span class="note-read-more">Read tutorial <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20260820-singregkrig-tutorial/00-cover-singregkrig.png"
-                    alt="SingRegKrig R package tutorial cover" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20260820-singregkrig-tutorial/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Tutorial · R Package</span>
+                      <h3 class="note-card-title">SingRegKrig: A Complete R Tutorial for Singularity Regression Kriging</h3>
+                      <span class="note-card-summary">
+                        An end-to-end workflow covering data preparation, model fitting, spatial holdout validation,
+                        block cross-validation, uncertainty mapping, and parameter sensitivity analysis.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>R · Spatial prediction</span>
+                        <span class="note-read-more">Read tutorial <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20260820-singregkrig-tutorial/00-cover-singregkrig.png"
+                        alt="SingRegKrig R package tutorial cover" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="publications">
-              <a href="../details/papers/2026-grs-kai-srk/">
-                <time class="note-date" datetime="2026-07-24">
-                  <span>24</span>
-                  <small>Jul 2026</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Publication · GIScience &amp; Remote Sensing</span>
-                    <span class="note-tag note-tag-publications" data-filter-tag="publications" title="Filter by Publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Publications</span>
+                <article class="note-card" data-tags="publications">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2026-07-24">24 Jul</time>
+                    <button type="button" class="note-tag" data-filter-tag="publications" title="Filter by Publications">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#book"/></svg>
+                      Publications
+                    </button>
+                    <span class="note-journal-abbr">GRS</span>
                   </div>
-                  <h2 class="note-card-title note-card-title-bilingual">
-                    <span class="note-card-title-primary">[Publication · GRS] A singularity regression kriging for spatial prediction</span>
-                    <span class="note-card-title-zh" lang="zh-Hans">【学术成果 · GRS】面向空间预测的奇异回归克里金模型</span>
-                  </h2>
-                  <span class="note-card-summary">
-                    Combines multi-scale covariate singularity features, random forest trend estimation, and residual kriging to improve spatial prediction in heterogeneous environments.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>First Author · GRS 2026</span>
-                    <span class="note-read-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="../image/paper/2026-grs-srk/2026-grs-srk-s.jpg" alt="Singularity regression kriging paper thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="../details/papers/2026-grs-kai-srk/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">GIScience &amp; Remote Sensing</span>
+                      <h3 class="note-card-title note-card-title-bilingual">
+                        <span class="note-card-title-primary">A singularity regression kriging for spatial prediction</span>
+                        <span class="note-card-title-zh" lang="zh-Hans">面向空间预测的奇异回归克里金模型</span>
+                      </h3>
+                      <span class="note-card-summary">
+                        Combines multi-scale covariate singularity features, random forest trend estimation, and residual kriging to improve spatial prediction in heterogeneous environments.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>First Author · GRS 2026</span>
+                        <span class="note-read-more">View details <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="../image/paper/2026-grs-srk/2026-grs-srk-s.jpg" alt="Singularity regression kriging paper thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="conference">
-              <a href="posts/20260722-cpgis2026/">
-                <time class="note-date" datetime="2026-07-22">
-                  <span>22</span>
-                  <small>Jul 2026</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Conference Report · Oral Presentation</span>
-                    <span class="note-tag note-tag-conference" data-filter-tag="conference" title="Filter by Conference"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Conference</span>
+                <article class="note-card" data-tags="conference">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2026-07-22">22 Jul</time>
+                    <button type="button" class="note-tag" data-filter-tag="conference" title="Filter by Conference">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
+                      Conference
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Attending Geoinformatics 2026 and the CPGIS 2026 Annual Conference in Singapore</h2>
-                  <span class="note-card-summary">
-                    A conference diary from Geoinformatics 2026 and the CPGIS Annual Conference at NUS, including one oral presentation on second-dimension outliers for spatial prediction.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Singapore · NUS</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20260722-cpgis2026/00-conference-cover.jpg" alt="Geoinformatics 2026 participants on the NUS campus" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20260722-cpgis2026/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Conference Report · Oral Presentation</span>
+                      <h3 class="note-card-title">Attending Geoinformatics 2026 and the CPGIS 2026 Annual Conference in Singapore</h3>
+                      <span class="note-card-summary">
+                        A conference diary from Geoinformatics 2026 and the CPGIS Annual Conference at NUS, including one oral presentation on second-dimension outliers for spatial prediction.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Singapore · NUS</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20260722-cpgis2026/00-conference-cover.jpg" alt="Geoinformatics 2026 participants on the NUS campus" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="conference">
-              <a href="posts/20260717-summerschool-inner_mongolia/">
-                <time class="note-date" datetime="2026-07-17">
-                  <span>17</span>
-                  <small>Jul 2026</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Academic Exchange · Invited Participant</span>
-                    <span class="note-tag note-tag-conference" data-filter-tag="conference" title="Filter by Conference"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Conference</span>
+                <article class="note-card" data-tags="conference">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2026-07-17">17 Jul</time>
+                    <button type="button" class="note-tag" data-filter-tag="conference" title="Filter by Conference">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
+                      Conference
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Attending the AI-Empowered Crop Modelling Forum and Vegetation Dynamics Summer School</h2>
-                  <span class="note-card-summary">
-                    Reflections from the crop modelling forum and the 5th Summer School on Vegetation Dynamics at Inner Mongolia Agricultural University.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Inner Mongolia · China</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20260717-summerschool-inner_mongolia/00-summer-school-cover.jpg"
-                    alt="Participants at the crop modelling forum and Vegetation Dynamics Summer School"
-                    loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20260717-summerschool-inner_mongolia/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Academic Exchange · Invited Participant</span>
+                      <h3 class="note-card-title">Attending the AI-Empowered Crop Modelling Forum and Vegetation Dynamics Summer School</h3>
+                      <span class="note-card-summary">
+                        Reflections from the crop modelling forum and the 5th Summer School on Vegetation Dynamics at Inner Mongolia Agricultural University.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Inner Mongolia · China</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20260717-summerschool-inner_mongolia/00-summer-school-cover.jpg"
+                        alt="Participants at the crop modelling forum and Vegetation Dynamics Summer School"
+                        loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="publications">
-              <a href="../details/papers/2026-ijgis-kai-soh/">
-                <time class="note-date" datetime="2026-06-11">
-                  <span>11</span>
-                  <small>Jun 2026</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Publication · IJGIS</span>
-                    <span class="note-tag note-tag-publications" data-filter-tag="publications" title="Filter by Publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Publications</span>
+                <article class="note-card" data-tags="publications">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2026-06-11">11 Jun</time>
+                    <button type="button" class="note-tag" data-filter-tag="publications" title="Filter by Publications">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#book"/></svg>
+                      Publications
+                    </button>
+                    <span class="note-journal-abbr">IJGIS</span>
                   </div>
-                  <h2 class="note-card-title note-card-title-bilingual">
-                    <span class="note-card-title-primary">[Publication · IJGIS] Spatial outliers as a pattern determinant for explaining heterogeneity</span>
-                    <span class="note-card-title-zh" lang="zh-Hans">【学术成果 · IJGIS】空间异常作为解释空间异质性的模式决定因素</span>
-                  </h2>
-                  <span class="note-card-summary">
-                    Introduces a second-dimension outlier-driven heterogeneity (SOH) model that uses multi-scale spatial outlier patterns to strengthen spatial heterogeneity explanation.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>First Author · IJGIS 2026</span>
-                    <span class="note-read-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="../image/paper/2026-ijgis-soh/2026-ijgis-soh-s.jpg" alt="Spatial outliers and heterogeneity paper thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="../details/papers/2026-ijgis-kai-soh/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">IJGIS</span>
+                      <h3 class="note-card-title note-card-title-bilingual">
+                        <span class="note-card-title-primary">Spatial outliers as a pattern determinant for explaining heterogeneity</span>
+                        <span class="note-card-title-zh" lang="zh-Hans">空间异常作为解释空间异质性的模式决定因素</span>
+                      </h3>
+                      <span class="note-card-summary">
+                        Introduces a second-dimension outlier-driven heterogeneity (SOH) model that uses multi-scale spatial outlier patterns to strengthen spatial heterogeneity explanation.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>First Author · IJGIS 2026</span>
+                        <span class="note-read-more">View details <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="../image/paper/2026-ijgis-soh/2026-ijgis-soh-s.jpg" alt="Spatial outliers and heterogeneity paper thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
+              </div>
+            </section>
 
-            <div class="note-year-divider" data-news-year="2025" aria-label="2025 posts">
-              <span>2025</span>
-              <small>6 updates</small>
-            </div>
-
-            <article class="note-card" data-tags="annual-summary">
-              <a href="posts/20251125-two-top-journal-papers-2025/">
-                <time class="note-date" datetime="2025-11-25">
-                  <span>25</span>
-                  <small>Nov 2025</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Publication News · Journal Articles</span>
-                    <span class="note-tag note-tag-annual-summary" data-filter-tag="annual-summary" title="Filter by Annual summary"><i class="fa-solid fa-award" aria-hidden="true"></i>Annual summary</span>
+            <section class="news-year" data-news-year="2025" aria-labelledby="year-2025">
+              <h2 class="note-year-divider" id="year-2025">
+                <span>2025</span>
+                <small>6 updates</small>
+              </h2>
+              <div class="news-entries">
+                <article class="note-card" data-tags="annual-summary">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2025-11-25">25 Nov</time>
+                    <button type="button" class="note-tag" data-filter-tag="annual-summary" title="Filter by Annual Review">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#calendar-check"/></svg>
+                      Annual Review
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Journal Publications in 2025</h2>
-                  <span class="note-card-summary">
-                    Two first-author papers in IJGIS and GIScience &amp; Remote Sensing, along with a co-authored article in Sustainable Cities and Society.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>2025 publications</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20251125-two-top-journal-papers-2025/2025-two-papers_00.jpg" alt="Two 2025 journal papers thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20251125-two-top-journal-papers-2025/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Publication News · Journal Articles</span>
+                      <h3 class="note-card-title">Journal Publications in 2025</h3>
+                      <span class="note-card-summary">
+                        Two first-author papers in IJGIS and GIScience &amp; Remote Sensing, along with a co-authored article in Sustainable Cities and Society.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>2025 publications</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20251125-two-top-journal-papers-2025/2025-two-papers_00.jpg" alt="Two 2025 journal papers thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="publications">
-              <a href="../details/papers/2026-ijgis-kai-sdo/">
-                <time class="note-date" datetime="2025-11-24">
-                  <span>24</span>
-                  <small>Nov 2025</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Publication · IJGIS</span>
-                    <span class="note-tag note-tag-publications" data-filter-tag="publications" title="Filter by Publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Publications</span>
+                <article class="note-card" data-tags="publications">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2025-11-24">24 Nov</time>
+                    <button type="button" class="note-tag" data-filter-tag="publications" title="Filter by Publications">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#book"/></svg>
+                      Publications
+                    </button>
+                    <span class="note-journal-abbr">IJGIS</span>
                   </div>
-                  <h2 class="note-card-title note-card-title-bilingual">
-                    <span class="note-card-title-primary">[Publication · IJGIS] Second-dimension outliers for spatial prediction</span>
-                    <span class="note-card-title-zh" lang="zh-Hans">【学术成果 · IJGIS】面向空间预测的第二维异常值</span>
-                  </h2>
-                  <span class="note-card-summary">
-                    Introduces second-dimension outliers (SDO) to encode local spatial outlier context around unsampled locations and enhance machine learning spatial prediction.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>First Author · IJGIS 2026</span>
-                    <span class="note-read-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="../image/paper/2025-ijgis-sdo/2025-ijgis-sdo-s.jpg" alt="Second-dimension outliers paper thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="../details/papers/2026-ijgis-kai-sdo/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">IJGIS</span>
+                      <h3 class="note-card-title note-card-title-bilingual">
+                        <span class="note-card-title-primary">Second-dimension outliers for spatial prediction</span>
+                        <span class="note-card-title-zh" lang="zh-Hans">面向空间预测的第二维异常值</span>
+                      </h3>
+                      <span class="note-card-summary">
+                        Introduces second-dimension outliers (SDO) to encode local spatial outlier context around unsampled locations and enhance machine learning spatial prediction.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>First Author · IJGIS 2026</span>
+                        <span class="note-read-more">View details <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="../image/paper/2025-ijgis-sdo/2025-ijgis-sdo-s.jpg" alt="Second-dimension outliers paper thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="life">
-              <a href="posts/20250925-professor-qiang-yu-phd-supervisor/">
-                <time class="note-date" datetime="2025-09-25">
-                  <span>25</span>
-                  <small>Sep 2025</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Academic Mentorship · PhD Supervisor in China</span>
-                    <span class="note-tag note-tag-life" data-filter-tag="life" title="Filter by Life"><i class="fa-solid fa-compass" aria-hidden="true"></i>Life</span>
+                <article class="note-card" data-tags="life">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2025-09-25">25 Sep</time>
+                    <button type="button" class="note-tag" data-filter-tag="life" title="Filter by Life">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#snowflake"/></svg>
+                      Life
+                    </button>
                   </div>
-                  <h2 class="note-card-title">My PhD Supervisor in China: Professor Qiang Yu</h2>
-                  <span class="note-card-summary">
-                    A personal note on the freedom, trust, and opportunities Professor Qiang Yu gave me throughout my doctoral journey.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Doctoral supervision</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20250925-professor-qiang-yu-phd-supervisor/qiangyu_00.jpg" alt="Professor Qiang Yu supervision thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20250925-professor-qiang-yu-phd-supervisor/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Academic Mentorship · PhD Supervisor in China</span>
+                      <h3 class="note-card-title">My PhD Supervisor in China: Professor Qiang Yu</h3>
+                      <span class="note-card-summary">
+                        A personal note on the freedom, trust, and opportunities Professor Qiang Yu gave me throughout my doctoral journey.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Doctoral supervision</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20250925-professor-qiang-yu-phd-supervisor/qiangyu_00.jpg" alt="Professor Qiang Yu supervision thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="conference">
-              <a href="posts/20250809-ipc2025-perth/">
-                <time class="note-date" datetime="2025-08-09">
-                  <span>09</span>
-                  <small>Aug 2025</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Conference Service · Oral Report</span>
-                    <span class="note-tag note-tag-conference" data-filter-tag="conference" title="Filter by Conference"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Conference</span>
+                <article class="note-card" data-tags="conference">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2025-08-09">09 Aug</time>
+                    <button type="button" class="note-tag" data-filter-tag="conference" title="Filter by Conference">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
+                      Conference
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Organising IPC2025 and Presenting an Oral Report in Perth</h2>
-                  <span class="note-card-summary">
-                    As one of the Organising Committee members, I helped organise IPC2025, participated in the conference, and presented an oral report on wheat production disparities.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Perth, Australia</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20250809-ipc2025-perth/2025_IPC2025_committee_00.jpg" alt="IPC2025 committee thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20250809-ipc2025-perth/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Conference Service · Oral Report</span>
+                      <h3 class="note-card-title">Organising IPC2025 and Presenting an Oral Report in Perth</h3>
+                      <span class="note-card-summary">
+                        As one of the Organising Committee members, I helped organise IPC2025, participated in the conference, and presented an oral report on wheat production disparities.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Perth, Australia</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20250809-ipc2025-perth/2025_IPC2025_committee_00.jpg" alt="IPC2025 committee thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="publications">
-              <a href="../details/papers/2025-grs-kai-gozh-wheat/">
-                <time class="note-date" datetime="2025-07-14">
-                  <span>14</span>
-                  <small>Jul 2025</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Publication · GIScience &amp; Remote Sensing</span>
-                    <span class="note-tag note-tag-publications" data-filter-tag="publications" title="Filter by Publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Publications</span>
+                <article class="note-card" data-tags="publications">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2025-07-14">14 Jul</time>
+                    <button type="button" class="note-tag" data-filter-tag="publications" title="Filter by Publications">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#book"/></svg>
+                      Publications
+                    </button>
+                    <span class="note-journal-abbr">GRS</span>
                   </div>
-                  <h2 class="note-card-title note-card-title-bilingual">
-                    <span class="note-card-title-primary">[Publication · GRS] Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model</span>
-                    <span class="note-card-title-zh" lang="zh-Hans">【学术成果 · GRS】基于地理空间机器学习模型识别小麦产量空间差异的气候与环境决定因素</span>
-                  </h2>
-                  <span class="note-card-summary">
-                    Combines hotspot detection, geographically optimal zones-based heterogeneity (GOZH), and interaction analysis to uncover climate and environmental drivers of wheat production disparities.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>First Author · GRS 2025</span>
-                    <span class="note-read-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="../image/paper/2025-grs-gozh/2025-grs-gozh-wheat-s.jpg" alt="Wheat production disparities paper thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="../details/papers/2025-grs-kai-gozh-wheat/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">GIScience &amp; Remote Sensing</span>
+                      <h3 class="note-card-title note-card-title-bilingual">
+                        <span class="note-card-title-primary">Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model</span>
+                        <span class="note-card-title-zh" lang="zh-Hans">基于地理空间机器学习模型识别小麦产量空间差异的气候与环境决定因素</span>
+                      </h3>
+                      <span class="note-card-summary">
+                        Combines hotspot detection, geographically optimal zones-based heterogeneity (GOZH), and interaction analysis to uncover climate and environmental drivers of wheat production disparities.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>First Author · GRS 2025</span>
+                        <span class="note-read-more">View details <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="../image/paper/2025-grs-gozh/2025-grs-gozh-wheat-s.jpg" alt="Wheat production disparities paper thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="life">
-              <a href="posts/20250329-associate-professor-yongze-song/">
-                <time class="note-date" datetime="2025-03-29">
-                  <span>29</span>
-                  <small>Mar 2025</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Academic Mentorship · PhD Supervisor in Australia</span>
-                    <span class="note-tag note-tag-life" data-filter-tag="life" title="Filter by Life"><i class="fa-solid fa-compass" aria-hidden="true"></i>Life</span>
+                <article class="note-card" data-tags="life">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2025-03-29">29 Mar</time>
+                    <button type="button" class="note-tag" data-filter-tag="life" title="Filter by Life">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#snowflake"/></svg>
+                      Life
+                    </button>
                   </div>
-                  <h2 class="note-card-title">My PhD Supervisor in Australia: Associate Professor Yongze Song</h2>
-                  <span class="note-card-summary">
-                    A short note on Associate Professor Yongze Song at Curtin University and his guidance as my PhD supervisor in Australia.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Curtin University</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20250329-associate-professor-yongze-song/with_yongze_00.jpg" alt="Associate Professor Yongze Song supervision thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20250329-associate-professor-yongze-song/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Academic Mentorship · PhD Supervisor in Australia</span>
+                      <h3 class="note-card-title">My PhD Supervisor in Australia: Associate Professor Yongze Song</h3>
+                      <span class="note-card-summary">
+                        A short note on Associate Professor Yongze Song at Curtin University and his guidance as my PhD supervisor in Australia.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Curtin University</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20250329-associate-professor-yongze-song/with_yongze_00.jpg" alt="Associate Professor Yongze Song supervision thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
+              </div>
+            </section>
 
-            <div class="note-year-divider" data-news-year="2024" aria-label="2024 posts">
-              <span>2024</span>
-              <small>4 updates</small>
-            </div>
-
-            <article class="note-card" data-tags="life">
-              <a href="posts/20241201-eastern-australia-travel-notes/">
-                <time class="note-date" datetime="2024-12-01">
-                  <span>01</span>
-                  <small>Dec 2024</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Travel Notes · Eastern Australia</span>
-                    <span class="note-tag note-tag-life" data-filter-tag="life" title="Filter by Life"><i class="fa-solid fa-compass" aria-hidden="true"></i>Life</span>
+            <section class="news-year" data-news-year="2024" aria-labelledby="year-2024">
+              <h2 class="note-year-divider" id="year-2024">
+                <span>2024</span>
+                <small>4 updates</small>
+              </h2>
+              <div class="news-entries">
+                <article class="note-card" data-tags="life">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2024-12-01">01 Dec</time>
+                    <button type="button" class="note-tag" data-filter-tag="life" title="Filter by Life">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#snowflake"/></svg>
+                      Life
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Travel Fragments from Eastern Australia</h2>
-                  <span class="note-card-summary">
-                    Photo notes from Eastern Australia, recording routes, city impressions, and brief memories beyond the research routine.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Eastern Australia</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20241201-eastern-australia-travel-notes/Sydney_00.jpg" alt="Eastern Australia travel thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20241201-eastern-australia-travel-notes/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Travel Notes · Eastern Australia</span>
+                      <h3 class="note-card-title">Travel Fragments from Eastern Australia</h3>
+                      <span class="note-card-summary">
+                        Photo notes from Eastern Australia, recording routes, city impressions, and brief memories beyond the research routine.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Eastern Australia</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20241201-eastern-australia-travel-notes/Sydney_00.jpg" alt="Eastern Australia travel thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="conference">
-              <a href="posts/20241025-isprs-tc-iv-2024-perth/">
-                <time class="note-date" datetime="2024-10-25">
-                  <span>25</span>
-                  <small>Oct 2024</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Conference Service · ISPRS TC IV</span>
-                    <span class="note-tag note-tag-conference" data-filter-tag="conference" title="Filter by Conference"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Conference</span>
+                <article class="note-card" data-tags="conference">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2024-10-25">25 Oct</time>
+                    <button type="button" class="note-tag" data-filter-tag="conference" title="Filter by Conference">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
+                      Conference
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Serving at ISPRS TC IV 2024 in Perth and Meeting Geospatial Scholars</h2>
-                  <span class="note-card-summary">
-                    A record of supporting ISPRS TC IV 2024 in Perth and meeting scholars across the geospatial community.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Perth, Australia</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20241025-isprs-tc-iv-2024-perth/2024_isprs_perth_00.jpg" alt="ISPRS TC IV 2024 Perth thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20241025-isprs-tc-iv-2024-perth/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Conference Service · ISPRS TC IV</span>
+                      <h3 class="note-card-title">Serving at ISPRS TC IV 2024 in Perth and Meeting Geospatial Scholars</h3>
+                      <span class="note-card-summary">
+                        A record of supporting ISPRS TC IV 2024 in Perth and meeting scholars across the geospatial community.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Perth, Australia</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20241025-isprs-tc-iv-2024-perth/2024_isprs_perth_00.jpg" alt="ISPRS TC IV 2024 Perth thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="conference">
-              <a href="posts/20240712-ipc2024-perth/">
-                <time class="note-date" datetime="2024-07-12">
-                  <span>12</span>
-                  <small>Jul 2024</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Conference Service · IPC2024</span>
-                    <span class="note-tag note-tag-conference" data-filter-tag="conference" title="Filter by Conference"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Conference</span>
+                <article class="note-card" data-tags="conference">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2024-07-12">12 Jul</time>
+                    <button type="button" class="note-tag" data-filter-tag="conference" title="Filter by Conference">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
+                      Conference
+                    </button>
                   </div>
-                  <h2 class="note-card-title">IPC2024 at Curtin University</h2>
-                  <span class="note-card-summary">
-                    The 10th International Conference on Innovative Production and Construction, held on Jul 11-12, 2024 at Curtin University.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Curtin University</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20240712-ipc2024-perth/ipc-2024_00.jpg" alt="IPC2024 Curtin University thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20240712-ipc2024-perth/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Conference Service · IPC2024</span>
+                      <h3 class="note-card-title">IPC2024 at Curtin University</h3>
+                      <span class="note-card-summary">
+                        The 10th International Conference on Innovative Production and Construction, held on Jul 11-12, 2024 at Curtin University.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Curtin University</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20240712-ipc2024-perth/ipc-2024_00.jpg" alt="IPC2024 Curtin University thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="life">
-              <a href="posts/20240430-western-australia-life-notes/">
-                <time class="note-date" datetime="2024-04-30">
-                  <span>30</span>
-                  <small>Apr 2024</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Study Life · Western Australia</span>
-                    <span class="note-tag note-tag-life" data-filter-tag="life" title="Filter by Life"><i class="fa-solid fa-compass" aria-hidden="true"></i>Life</span>
+                <article class="note-card" data-tags="life">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2024-04-30">30 Apr</time>
+                    <button type="button" class="note-tag" data-filter-tag="life" title="Filter by Life">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#snowflake"/></svg>
+                      Life
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Study and Daily Life Fragments from Western Australia</h2>
-                  <span class="note-card-summary">
-                    Study and daily life fragments from Western Australia, including routines, landscapes, and moments around research life.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Western Australia</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20240430-western-australia-life-notes/perth_00.jpg" alt="Western Australia study life thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20240430-western-australia-life-notes/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Study Life · Western Australia</span>
+                      <h3 class="note-card-title">Study and Daily Life Fragments from Western Australia</h3>
+                      <span class="note-card-summary">
+                        Study and daily life fragments from Western Australia, including routines, landscapes, and moments around research life.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Western Australia</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20240430-western-australia-life-notes/perth_00.jpg" alt="Western Australia study life thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
+              </div>
+            </section>
 
-            <div class="note-year-divider" data-news-year="2023" aria-label="2023 posts">
-              <span>2023</span>
-              <small>2 updates</small>
-            </div>
-
-            <article class="note-card" data-tags="conference">
-              <a href="posts/20230910-cityplus-perth/">
-                <time class="note-date" datetime="2023-09-10">
-                  <span>10</span>
-                  <small>Sep 2023</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Conference Report · City+@Perth</span>
-                    <span class="note-tag note-tag-conference" data-filter-tag="conference" title="Filter by Conference"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Conference</span>
+            <section class="news-year" data-news-year="2023" aria-labelledby="year-2023">
+              <h2 class="note-year-divider" id="year-2023">
+                <span>2023</span>
+                <small>2 updates</small>
+              </h2>
+              <div class="news-entries">
+                <article class="note-card" data-tags="conference">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2023-09-10">10 Sep</time>
+                    <button type="button" class="note-tag" data-filter-tag="conference" title="Filter by Conference">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#presentation"/></svg>
+                      Conference
+                    </button>
                   </div>
-                  <h2 class="note-card-title">City+@Perth 2023: Geospatial Big Data and AI for Cities</h2>
-                  <span class="note-card-summary">
-                    I served as an Organising Committee member and presented a report on wheat yield heterogeneity at City+@Perth 2023.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Perth, Australia</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20230910-cityplus-perth/cityplus-2023_00.png" alt="City+@Perth 2023 thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20230910-cityplus-perth/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Conference Report · City+@Perth</span>
+                      <h3 class="note-card-title">City+@Perth 2023: Geospatial Big Data and AI for Cities</h3>
+                      <span class="note-card-summary">
+                        I served as an Organising Committee member and presented a report on wheat yield heterogeneity at City+@Perth 2023.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Perth, Australia</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20230910-cityplus-perth/cityplus-2023_00.png" alt="City+@Perth 2023 thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
 
-            <article class="note-card" data-tags="life">
-              <a href="posts/20230325-curtin-visiting-scholar/">
-                <time class="note-date" datetime="2023-03-25">
-                  <span>25</span>
-                  <small>Mar 2023</small>
-                </time>
-                <div class="note-card-body">
-                  <div class="note-card-heading-row">
-                    <span class="note-card-meta">Academic Visit · Curtin University</span>
-                    <span class="note-tag note-tag-life" data-filter-tag="life" title="Filter by Life"><i class="fa-solid fa-compass" aria-hidden="true"></i>Life</span>
+                <article class="note-card" data-tags="life">
+                  <div class="note-dateline">
+                    <time class="note-date" datetime="2023-03-25">25 Mar</time>
+                    <button type="button" class="note-tag" data-filter-tag="life" title="Filter by Life">
+                      <svg width="14" height="14" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#snowflake"/></svg>
+                      Life
+                    </button>
                   </div>
-                  <h2 class="note-card-title">Academic Visit to Curtin University under Associate Professor Yongze Song</h2>
-                  <span class="note-card-summary">
-                    A record of my academic visit to Curtin University under the supervision of Associate Professor Yongze Song.
-                  </span>
-                  <span class="note-card-footer">
-                    <span>Curtin University</span>
-                    <span class="note-read-more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                  </span>
-                </div>
-                <figure class="note-thumb">
-                  <img src="posts/20230325-curtin-visiting-scholar/mine_curtin_00.jpg" alt="Curtin University academic visit thumbnail" loading="lazy" />
-                </figure>
-              </a>
-            </article>
+                  <a href="posts/20230325-curtin-visiting-scholar/">
+                    <div class="note-card-body">
+                      <span class="note-card-meta">Academic Visit · Curtin University</span>
+                      <h3 class="note-card-title">Academic Visit to Curtin University under Associate Professor Yongze Song</h3>
+                      <span class="note-card-summary">
+                        A record of my academic visit to Curtin University under the supervision of Associate Professor Yongze Song.
+                      </span>
+                      <span class="note-card-footer">
+                        <span>Curtin University</span>
+                        <span class="note-read-more">Read article <svg width="15" height="15" aria-hidden="true"><use href="#news-arrow"/></svg></span>
+                      </span>
+                    </div>
+                    <figure class="note-thumb">
+                      <img src="posts/20230325-curtin-visiting-scholar/mine_curtin_00.jpg" alt="Curtin University academic visit thumbnail" loading="lazy" />
+                    </figure>
+                  </a>
+                </article>
+              </div>
+            </section>
           </div>
           <nav class="news-pagination" aria-label="News pagination" hidden></nav>
         </div>

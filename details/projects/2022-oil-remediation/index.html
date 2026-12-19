@@ -13,9 +13,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../../../assets/css/styles.css?v=logo-row-20261026" />
-    <script defer src="../../../assets/js/main.js"></script>
-    <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css?v=theme-switch-v1" />
+    <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
+    <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+    <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,11 +30,11 @@
           <a href="../../../publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Publications</span></a>
           <a href="../../../projects/" aria-current="page"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
           <a href="../../../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+          <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+        </button>
       </nav>
     </header>
     <main id="main">

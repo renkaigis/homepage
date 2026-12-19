@@ -12,9 +12,11 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210h" />
-  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210g"></script>
-  <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=reading-v1" />
+  <link rel="stylesheet" href="../../../assets/css/articles.css?v=2" />
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
+  <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+  <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
 </head>
 
 <body class="paper-showcase-page">
@@ -33,12 +35,11 @@
         <a href="../../../projects/"><i class="fa-solid fa-diagram-project"
             aria-hidden="true"></i><span>Projects</span></a>
         <a href="../../../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -209,8 +210,8 @@
                   <span class="paper-fig-badge">Fig. 01</span>
                 </div>
                 <figcaption>
-                  <span>Figure 1. Study area. The population-weighted data is calculated by using the centroid coordinates of each LGA from ABS, with the total population of each LGA as the weight for its centroid, to determine the centroid of the entire selected built-up area.</span>
-                  <span class="caption-zh">图 1. 研究区。人口加权数据通过使用 ABS 提供的各 LGA 质心坐标，并以各 LGA 总人口作为其质心权重进行计算，从而确定整个研究建成区的总体质心。</span>
+                  <span><b class="figure-number">Figure 1.</b> Study area. The population-weighted data is calculated by using the centroid coordinates of each LGA from ABS, with the total population of each LGA as the weight for its centroid, to determine the centroid of the entire selected built-up area.</span>
+                  <span class="caption-zh"><b class="figure-number">图 1.</b> 研究区。人口加权数据通过使用 ABS 提供的各 LGA 质心坐标，并以各 LGA 总人口作为其质心权重进行计算，从而确定整个研究建成区的总体质心。</span>
                 </figcaption>
               </figure>
 
@@ -224,8 +225,8 @@
                   <span class="paper-fig-badge">Fig. 03</span>
                 </div>
                 <figcaption>
-                  <span>Figure 3. Sectoral temperature decay curve fitting and curvature-based inflection point extraction with turning point distribution across all sectors. A) and E) the AIA model identifies the position of a specific sector, while B) and F) show the temperature decay curve for that sector. The blue solid line represents the fitted result of the temperature decay curve, and the red dashed line represents the curvature change curve. The intersection of the dashed line with the blue solid line is the turning point, which is used to calculate SUHI intensity and SUHI footprint. C) and D) display the temperature decay curves and its average R<sup>2</sup>. G) and H) show the frequency distribution of turning points for all sectors.</span>
-                  <span class="caption-zh">图 3. 各扇区温度衰减曲线拟合、基于曲率的拐点提取及所有扇区的拐点分布。A) 和 E) 表示 AIA 模型识别出的特定扇区位置，B) 和 F) 表示该扇区的温度衰减曲线。蓝色实线表示温度衰减曲线的拟合结果，红色虚线表示曲率变化曲线，二者交点即为拐点，用于计算 SUHI 强度和 SUHI 足迹。C) 和 D) 显示温度衰减曲线及其平均 R<sup>2</sup>。G) 和 H) 显示所有扇区拐点的频率分布。</span>
+                  <span><b class="figure-number">Figure 3.</b> Sectoral temperature decay curve fitting and curvature-based inflection point extraction with turning point distribution across all sectors. A) and E) the AIA model identifies the position of a specific sector, while B) and F) show the temperature decay curve for that sector. The blue solid line represents the fitted result of the temperature decay curve, and the red dashed line represents the curvature change curve. The intersection of the dashed line with the blue solid line is the turning point, which is used to calculate SUHI intensity and SUHI footprint. C) and D) display the temperature decay curves and its average R<sup>2</sup>. G) and H) show the frequency distribution of turning points for all sectors.</span>
+                  <span class="caption-zh"><b class="figure-number">图 3.</b> 各扇区温度衰减曲线拟合、基于曲率的拐点提取及所有扇区的拐点分布。A) 和 E) 表示 AIA 模型识别出的特定扇区位置，B) 和 F) 表示该扇区的温度衰减曲线。蓝色实线表示温度衰减曲线的拟合结果，红色虚线表示曲率变化曲线，二者交点即为拐点，用于计算 SUHI 强度和 SUHI 足迹。C) 和 D) 显示温度衰减曲线及其平均 R<sup>2</sup>。G) 和 H) 显示所有扇区拐点的频率分布。</span>
                 </figcaption>
               </figure>
 
@@ -239,8 +240,8 @@
                   <span class="paper-fig-badge">Fig. 04</span>
                 </div>
                 <figcaption>
-                  <span>Figure 4. Spatial differences in SUHI intensity (&deg;C) distribution across eight directional angles. Each direction covers 45 degrees, starting with the north direction, whose angle range is from 337.5 to 22.5 degrees. The remaining directions are divided sequentially in a clockwise manner, with each directional marker pointing to the midpoint of its angle range (for example, the northeast direction has an angle range of 22.5 to 67.5 degrees, with its marker pointing to 45 degrees).</span>
-                  <span class="caption-zh">图 4. 八个方向角下 SUHI 强度（&deg;C）分布的空间差异。每个方向覆盖 45 度，从北向开始，其角度范围为 337.5 度至 22.5 度；其余方向按顺时针依次划分，每个方向标记指向其角度范围的中点（例如东北方向的角度范围为 22.5 度至 67.5 度，其标记指向 45 度）。</span>
+                  <span><b class="figure-number">Figure 4.</b> Spatial differences in SUHI intensity (&deg;C) distribution across eight directional angles. Each direction covers 45 degrees, starting with the north direction, whose angle range is from 337.5 to 22.5 degrees. The remaining directions are divided sequentially in a clockwise manner, with each directional marker pointing to the midpoint of its angle range (for example, the northeast direction has an angle range of 22.5 to 67.5 degrees, with its marker pointing to 45 degrees).</span>
+                  <span class="caption-zh"><b class="figure-number">图 4.</b> 八个方向角下 SUHI 强度（&deg;C）分布的空间差异。每个方向覆盖 45 度，从北向开始，其角度范围为 337.5 度至 22.5 度；其余方向按顺时针依次划分，每个方向标记指向其角度范围的中点（例如东北方向的角度范围为 22.5 度至 67.5 度，其标记指向 45 度）。</span>
                 </figcaption>
               </figure>
 
@@ -254,8 +255,8 @@
                   <span class="paper-fig-badge">Fig. 05</span>
                 </div>
                 <figcaption>
-                  <span>Figure 5. Spatial distribution of SUHI footprint and land use statistics across directions. A) and C) show the extracted SUHI footprint for summer and winter, respectively. B) and D) show the proportion of land cover types within each sector.</span>
-                  <span class="caption-zh">图 5. 不同方向上的 SUHI 足迹空间分布及土地利用统计。A) 和 C) 分别表示夏季和冬季提取的 SUHI 足迹；B) 和 D) 表示各扇区内不同土地覆盖类型的比例。</span>
+                  <span><b class="figure-number">Figure 5.</b> Spatial distribution of SUHI footprint and land use statistics across directions. A) and C) show the extracted SUHI footprint for summer and winter, respectively. B) and D) show the proportion of land cover types within each sector.</span>
+                  <span class="caption-zh"><b class="figure-number">图 5.</b> 不同方向上的 SUHI 足迹空间分布及土地利用统计。A) 和 C) 分别表示夏季和冬季提取的 SUHI 足迹；B) 和 D) 表示各扇区内不同土地覆盖类型的比例。</span>
                 </figcaption>
               </figure>
 
@@ -269,8 +270,8 @@
                   <span class="paper-fig-badge">Fig. 06</span>
                 </div>
                 <figcaption>
-                  <span>Figure 6. <em>t</em>-test validation of LST differences between sectors divided by the AIA model. A) shows two sectors (Sector 16 and 17) for example; B) LST distribution curves for two sectors; C) the distribution graph of the two sectors independent sample <em>t</em>-test; D) shows the LST mean values of each sector in the north and the significance test results of their pairwise comparisons. Asterisks indicate different significance levels; E) and F) display the <em>t</em>-test results between different sectors, where the x-axis represents the <em>t</em>-value, the left y-axis represents the eight directional angles, and the right y-axis indicates the proportion of sectors in each direction that passed the significance test.</span>
-                  <span class="caption-zh">图 6. AIA 模型划分扇区之间地表温度（LST）差异的 <em>t</em> 检验验证。A) 以第 16 和第 17 扇区为例；B) 为两个扇区的 LST 分布曲线；C) 为两个扇区独立样本 <em>t</em> 检验结果分布图；D) 为北向各扇区 LST 均值及其两两比较的显著性检验结果，星号表示不同显著性水平；E) 和 F) 为不同扇区之间的 <em>t</em> 检验结果，其中 x 轴表示 <em>t</em> 值，左 y 轴表示八个方向角，右 y 轴表示各方向中通过显著性检验的扇区比例。</span>
+                  <span><b class="figure-number">Figure 6.</b> <em>t</em>-test validation of LST differences between sectors divided by the AIA model. A) shows two sectors (Sector 16 and 17) for example; B) LST distribution curves for two sectors; C) the distribution graph of the two sectors independent sample <em>t</em>-test; D) shows the LST mean values of each sector in the north and the significance test results of their pairwise comparisons. Asterisks indicate different significance levels; E) and F) display the <em>t</em>-test results between different sectors, where the x-axis represents the <em>t</em>-value, the left y-axis represents the eight directional angles, and the right y-axis indicates the proportion of sectors in each direction that passed the significance test.</span>
+                  <span class="caption-zh"><b class="figure-number">图 6.</b> AIA 模型划分扇区之间地表温度（LST）差异的 <em>t</em> 检验验证。A) 以第 16 和第 17 扇区为例；B) 为两个扇区的 LST 分布曲线；C) 为两个扇区独立样本 <em>t</em> 检验结果分布图；D) 为北向各扇区 LST 均值及其两两比较的显著性检验结果，星号表示不同显著性水平；E) 和 F) 为不同扇区之间的 <em>t</em> 检验结果，其中 x 轴表示 <em>t</em> 值，左 y 轴表示八个方向角，右 y 轴表示各方向中通过显著性检验的扇区比例。</span>
                 </figcaption>
               </figure>
 
@@ -284,8 +285,8 @@
                   <span class="paper-fig-badge">Fig. 07</span>
                 </div>
                 <figcaption>
-                  <span>Figure 7. Sensitivity analysis of q values to AIA model parameters.</span>
-                  <span class="caption-zh">图 7. q 值对 AIA 模型参数的敏感性分析。</span>
+                  <span><b class="figure-number">Figure 7.</b> Sensitivity analysis of q values to AIA model parameters.</span>
+                  <span class="caption-zh"><b class="figure-number">图 7.</b> q 值对 AIA 模型参数的敏感性分析。</span>
                 </figcaption>
               </figure>
 
@@ -299,8 +300,8 @@
                   <span class="paper-fig-badge">Fig. 08</span>
                 </div>
                 <figcaption>
-                  <span>Figure 8. Comparison of A-values between AIA model and different equal-angle division methods.</span>
-                  <span class="caption-zh">图 8. AIA 模型与不同等角划分方法之间 A 值的比较。</span>
+                  <span><b class="figure-number">Figure 8.</b> Comparison of A-values between AIA model and different equal-angle division methods.</span>
+                  <span class="caption-zh"><b class="figure-number">图 8.</b> AIA 模型与不同等角划分方法之间 A 值的比较。</span>
                 </figcaption>
               </figure>
 
@@ -314,8 +315,8 @@
                   <span class="paper-fig-badge">Fig. 09</span>
                 </div>
                 <figcaption>
-                  <span>Figure 9. Comparison of SUHI footprint anisotropy extracted by different methods.</span>
-                  <span class="caption-zh">图 9. 不同方法提取的 SUHI 足迹各向异性比较。</span>
+                  <span><b class="figure-number">Figure 9.</b> Comparison of SUHI footprint anisotropy extracted by different methods.</span>
+                  <span class="caption-zh"><b class="figure-number">图 9.</b> 不同方法提取的 SUHI 足迹各向异性比较。</span>
                 </figcaption>
               </figure>
             </div>

@@ -19,10 +19,11 @@
     })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="cv.css?v=studio-cv-loader-20261206e" />
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
+  <link rel="stylesheet" href="cv.css?v=theme-switch-v1" />
   <script defer src="vendor/pdf.min.js"></script>
   <script defer src="bg-canvas.js?v=studio-cv-loader-20261206e"></script>
-  <script defer src="cv.js?v=studio-cv-home-20261207"></script>
+  <script defer src="cv.js?v=theme-switch-v1"></script>
 </head>
 
 <body>
@@ -77,9 +78,9 @@
           </button>
         </div>
 
-        <button class="tool-icon-btn" id="studio-theme-toggle" type="button" aria-label="Switch to dark studio"
-          aria-pressed="false" title="Switch to dark studio">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <button class="theme-toggle" id="studio-theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" title="Switch to light mode">
+          <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#sun"/></svg>
+          <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#moon"/></svg>
         </button>
 
         <a class="tool-icon-btn" id="cv-open-link" href="Kai_CV_en.pdf" target="_blank" rel="noreferrer"

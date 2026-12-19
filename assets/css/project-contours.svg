@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 500" preserveAspectRatio="none" fill="none" stroke="#002fa7" stroke-width="0.8">
+  <defs>
+    <path id="line" d="M-370 520 C-260 326 -85 573 102 421 S103 240 312 219 S355 24 558 44 S804 116 880 -93 S1130 -178 1400 -454"/>
+    <g id="set">
+      <use xlink:href="#line"/>
+      <use xlink:href="#line" transform="translate(11 8)"/>
+      <use xlink:href="#line" transform="translate(22 16)"/>
+      <use xlink:href="#line" transform="translate(33 24)"/>
+      <use xlink:href="#line" transform="translate(44 32)"/>
+    </g>
+    <g id="field">
+      <use xlink:href="#set"/>
+      <use xlink:href="#set" transform="translate(55 40)"/>
+      <use xlink:href="#set" transform="translate(110 80)"/>
+      <use xlink:href="#set" transform="translate(165 120)"/>
+    </g>
+  </defs>
+  <use xlink:href="#field" transform="translate(-220 -160)"/>
+  <use xlink:href="#field"/>
+  <use xlink:href="#field" transform="translate(220 160)"/>
+  <use xlink:href="#field" transform="translate(440 320)"/>
+  <use xlink:href="#field" transform="translate(660 480)"/>
+</svg>

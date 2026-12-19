@@ -19,9 +19,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=paper-showcase-20261210f" />
-    <script defer src="../assets/js/main.js?v=paper-showcase-20261210e"></script>
-    <script defer src="../assets/js/footer.js?v=20261206"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=about-activity-v3" />
+    <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
+    <script defer src="../assets/js/main.js?v=theme-switch-v1"></script>
+    <script defer src="../assets/js/footer.js?v=footer-v4"></script>
   </head>
   <body class="about-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,52 +36,76 @@
           <a href="../publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Publications</span></a>
           <a href="../projects/"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
           <a href="../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#sun"/></svg>
+          <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#moon"/></svg>
+        </button>
       </nav>
     </header>
 
     <main id="main">
-      <section class="page-hero shell about-hero">
-        <div class="about-hero-card">
-          <section class="about-profile-summary" aria-label="Profile summary">
-            <p class="about-kicker">Academic Profile</p>
-            <div class="about-name-row">
-              <h1>Kai Ren</h1>
-              <p class="about-role-line">Postdoctoral Researcher <span>&middot;</span> Lecturer</p>
-              <a class="about-name-cv" href="../cv/" target="_blank" rel="noopener noreferrer"
-                aria-label="Curriculum Vitae (English &amp; Chinese)" title="Curriculum Vitae (EN / 中文)"><i
-                  class="fa-solid fa-user about-name-cv-lead" aria-hidden="true"></i>CV <i
-                  class="fa-solid fa-arrow-up-right-from-square about-name-cv-arrow" aria-hidden="true"></i></a>
-            </div>
-            <ul class="affiliation-list about-contact-affiliation" aria-label="Current affiliations">
-              <li>State Key Laboratory of Climate System Prediction and Risk Management</li>
-              <li>Key Laboratory of Virtual Geographic Environment, Ministry of Education of PRC</li>
-              <li class="affiliation-institution">Nanjing Normal University</li>
-            </ul>
-            <dl class="about-meta-grid" aria-label="Contact and academic details">
-              <div class="about-meta-item about-meta-emails">
-                <dt>Email</dt>
-                <dd>
-                  <a href="mailto:kai@njnu.edu.cn">kai@njnu.edu.cn</a>
-                  <span class="about-meta-sep" aria-hidden="true">/</span>
-                  <a href="mailto:renkaigis@gmail.com">renkaigis@gmail.com</a>
-                </dd>
-              </div>
-              <div class="about-meta-item">
-                <dt>Location</dt>
-                <dd>Nanjing, China</dd>
-              </div>
-              <div class="about-meta-item">
-                <dt>Previous</dt>
-                <dd>Curtin University, Australia <em>(2023.03 – 2025.03)</em></dd>
-              </div>
-            </dl>
-            <div class="about-social-bar">
-              <span class="about-social-label">Profiles</span>
+      <section class="page-hero shell about-hero" aria-labelledby="about-name">
+        <div class="about-identity">
+          <p class="about-kicker">Academic Profile</p>
+          <div class="about-name-row">
+            <h1 id="about-name">Kai Ren</h1>
+            <a class="about-name-cv" href="../cv/" target="_blank" rel="noopener noreferrer"
+              aria-label="Curriculum Vitae (English &amp; Chinese)" title="Curriculum Vitae (EN / 中文)">
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#profile"></use></svg>
+              CV
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#external"></use></svg>
+            </a>
+          </div>
+          <p class="about-role-line">Postdoctoral Researcher <span>&middot;</span> Lecturer</p>
+        </div>
+
+        <div class="about-institutions">
+          <ul class="about-contact-affiliation" aria-label="Current affiliations">
+            <li class="affiliation-institution">Nanjing Normal University</li>
+            <li>State Key Laboratory of Climate System Prediction and Risk Management</li>
+            <li>Key Laboratory of Virtual Geographic Environment, Ministry of Education of PRC</li>
+          </ul>
+          <nav class="about-affiliation-logos" aria-label="Affiliated institutions">
+            <a href="https://opengmsteam.com/" target="_blank" rel="noreferrer" aria-label="OpenGMS">
+              <img class="about-logo-opengms about-logo-light" src="../image/mine/OpenGMS-logo-blue.png" alt="" />
+              <img class="about-logo-opengms about-logo-dark" src="../image/mine/OpenGMS-logo.png" alt="" />
+            </a>
+            <a href="https://www.njnu.edu.cn/" target="_blank" rel="noreferrer" aria-label="Nanjing Normal University">
+              <img class="about-logo-nnu about-logo-light" src="../image/mine/NNU-logo-black.png" alt="" />
+              <img class="about-logo-nnu about-logo-dark" src="../image/mine/NNU-logo-white.png" alt="" />
+            </a>
+            <a href="https://yongzesong.com/lab.html" target="_blank" rel="noreferrer" aria-label="Geospatial Intelligence Lab">
+              <img class="about-logo-gsil" src="../image/mine/GSIL_logo.png" alt="" />
+            </a>
+            <a href="https://www.curtin.edu.au/" target="_blank" rel="noreferrer" aria-label="Curtin University">
+              <img class="about-logo-curtin" src="../image/mine/Curtin_logo.png" alt="" />
+            </a>
+          </nav>
+        </div>
+
+        <img class="about-globe" src="../assets/css/about-globe.svg" alt="" width="240" height="240" />
+
+        <dl class="about-meta-grid" aria-label="Contact and academic details">
+          <div class="about-meta-emails">
+            <dt>Email</dt>
+            <dd>
+              <a href="mailto:kai@njnu.edu.cn">kai@njnu.edu.cn</a>
+              <span class="about-meta-sep" aria-hidden="true">/</span>
+              <a href="mailto:renkaigis@gmail.com">renkaigis@gmail.com</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Nanjing, China</dd>
+          </div>
+          <div class="about-meta-previous">
+            <dt>Previous</dt>
+            <dd>Curtin University, Australia <em>(2023.03 – 2025.03)</em></dd>
+          </div>
+          <div class="about-social-bar">
+            <dt>Profiles</dt>
+            <dd>
               <nav class="about-profile-links profile-links icon-links" aria-label="Academic profiles and social links">
                 <a href="https://scholar.google.ca/citations?hl=en&amp;user=0HgAH2IAAAAJ" target="_blank" rel="noreferrer"
                   aria-label="Google Scholar" title="Google Scholar">
@@ -105,46 +130,31 @@
                   <i class="fa-brands fa-github" aria-hidden="true"></i>
                 </a>
               </nav>
-            </div>
-          </section>
-          <nav class="about-affiliation-logos" aria-label="Affiliated institutions">
-            <a href="https://opengmsteam.com/" target="_blank" rel="noreferrer" aria-label="OpenGMS">
-              <img class="about-logo-opengms about-logo-light" src="../image/mine/OpenGMS-logo-blue.png" alt="" />
-              <img class="about-logo-opengms about-logo-dark" src="../image/mine/OpenGMS-logo.png" alt="" />
-            </a>
-            <a href="https://www.njnu.edu.cn/" target="_blank" rel="noreferrer" aria-label="Nanjing Normal University">
-              <img class="about-logo-nnu about-logo-light" src="../image/mine/NNU-logo-black.png" alt="" />
-              <img class="about-logo-nnu about-logo-dark" src="../image/mine/NNU-logo-white.png" alt="" />
-            </a>
-            <a href="https://yongzesong.com/lab.html" target="_blank" rel="noreferrer" aria-label="Geospatial Intelligence Lab">
-              <img class="about-logo-gsil" src="../image/mine/GSIL_logo.png" alt="" />
-            </a>
-            <a href="https://www.curtin.edu.au/" target="_blank" rel="noreferrer" aria-label="Curtin University">
-              <img class="about-logo-curtin" src="../image/mine/Curtin_logo.png" alt="" />
-            </a>
-          </nav>
-        </div>
+            </dd>
+          </div>
+        </dl>
       </section>
 
-      <section class="section section-muted about-bio-section">
-        <div class="shell two-column">
-        <div class="about-bio-head">
-          <p class="about-kicker">Biography</p>
-          <h2 class="about-editorial-title">Academic Background</h2>
-        </div>
-        <div class="body-copy about-bio-copy">
-          <p>
-            I am a <strong>Postdoctoral Researcher and Lecturer</strong> at <strong>Nanjing Normal University</strong>.
-            My work focuses on geospatial analysis, climate change and agriculture, spatial interpolation prediction of
-            meteorological elements, GIS modeling and simulation, lake hydrodynamic numerical model simulation, and
-            front-end/back-end GIS software systems.
-          </p>
-          <p>
-            I was a <strong>Research Associate</strong> at <strong>Curtin University, Australia</strong> from 2023.03 to
-            2025.03. I welcome collaborations on agricultural GIS, spatial prediction, climate impacts on production
-            systems, and applied geospatial modeling.
-          </p>
-        </div>
+      <section class="section about-bio-section" aria-labelledby="academic-background">
+        <div class="shell bio-grid">
+          <div class="about-bio-head">
+            <p class="about-kicker">Biography</p>
+            <h2 class="about-editorial-title" id="academic-background">Academic Background</h2>
+          </div>
+          <div class="bio-copy">
+            <p>
+              <span class="bio-role">I am a <strong>Postdoctoral Researcher</strong> and <strong>Lecturer</strong> at <strong>Nanjing Normal University</strong>.</span>
+              My work focuses on geospatial analysis, climate change and agriculture, spatial interpolation prediction of
+              meteorological elements, GIS modeling and simulation, lake hydrodynamic numerical model simulation, and
+              front-end/back-end GIS software systems.
+            </p>
+            <p>
+              <span class="bio-role">I was a <strong>Research Associate</strong> at <strong>Curtin University, Australia</strong>
+                from <time datetime="2023-03">2023.03</time> to <time datetime="2025-03">2025.03</time>.</span>
+              I welcome collaborations on agricultural GIS, spatial prediction, climate impacts on production systems,
+              and applied geospatial modeling.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -201,29 +211,44 @@
       </section>
 
       <section class="section shell cv-layout">
-        <aside class="cv-sidebar" aria-label="Research profile">
-          <p class="about-kicker">At a Glance</p>
-          <h2 class="cv-sidebar-title">Research Profile</h2>
-          <div class="cv-focus-tags" aria-label="Research areas">
-            <span>Geospatial analysis</span>
-            <span>Geospatial intelligence</span>
-            <span>Spatial prediction</span>
-            <span>GIS modeling</span>
-            <span>Climate change</span>
-            <span>Agriculture</span>
-            <span>Green space</span>
+        <aside class="cv-sidebar" aria-labelledby="research-profile">
+          <header class="cv-sidebar-head">
+            <div>
+              <p class="about-kicker">At a Glance</p>
+              <h2 class="cv-sidebar-title" id="research-profile">Research Profile</h2>
+            </div>
+            <svg class="cv-sidebar-globe" viewBox="0 0 80 80" aria-hidden="true">
+              <g transform="rotate(-29 40 40)">
+                <path d="M10 34C-9 38 -6 50 40 50S89 38 70 34" fill="none" stroke="currentColor" opacity=".55"/>
+                <circle cx="65" cy="48" r="2.4" fill="currentColor"/>
+              </g>
+            </svg>
+          </header>
+          <div class="cv-focus">
+            <ul aria-label="Research methods">
+              <li>Geospatial analysis</li>
+              <li>Geospatial intelligence</li>
+              <li>Spatial prediction</li>
+              <li>GIS modeling</li>
+            </ul>
+            <ul aria-label="Application areas">
+              <li>Climate change</li>
+              <li>Agriculture</li>
+              <li>Green space</li>
+              <li>Urban thermal environment</li>
+            </ul>
           </div>
           <a class="cv-sidebar-link" href="../cv/" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#profile"></use></svg>
             <span>View Full CV</span>
-            <i class="fa-solid fa-arrow-up-right-from-square cv-sidebar-link-arrow" aria-hidden="true"></i>
+            <svg class="cv-icon cv-sidebar-link-arrow" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#external"></use></svg>
           </a>
         </aside>
 
         <div class="cv-content">
           <section id="cv-appointments">
             <h2 class="about-section-title cv-decorated-title">
-              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#briefcase"></use></svg>
               <span class="cv-title-text">Appointments</span>
               <span class="cv-title-rule" aria-hidden="true"></span>
               <span class="cv-title-index" aria-hidden="true">01</span>
@@ -257,7 +282,7 @@
 
           <section id="cv-education">
             <h2 class="about-section-title cv-decorated-title">
-              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#education"></use></svg>
               <span class="cv-title-text">Education</span>
               <span class="cv-title-rule" aria-hidden="true"></span>
               <span class="cv-title-index" aria-hidden="true">02</span>
@@ -303,7 +328,7 @@
 
           <section id="cv-publications">
             <h2 class="about-section-title cv-decorated-title">
-              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#book"></use></svg>
               <span class="cv-title-text">Selected Publications</span>
               <span class="cv-title-rule" aria-hidden="true"></span>
               <span class="cv-title-index" aria-hidden="true">03</span>
@@ -325,7 +350,7 @@
                   rel="noreferrer">DOI</a>
                 <a class="publication-tutorial-link" href="https://heterra.org/" target="_blank" rel="noreferrer"
                   aria-label="Tutorial for the SDO paper">
-                  <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Tutorial
+                  <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#reader"></use></svg> Tutorial
                 </a></li>
               <li><strong>Ren, K.</strong>, Song, Y.*, Li, L., Mancini, F., Xiao, Z., Zhang, X.,
                 Qu, R., Yu, Q.*, 2025. Identifying climate and environmental determinants of spatial
@@ -338,7 +363,7 @@
 
           <section id="cv-projects">
             <h2 class="about-section-title cv-decorated-title">
-              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span>
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#projects"></use></svg>
               <span class="cv-title-text">Research Projects</span>
               <span class="cv-title-rule" aria-hidden="true"></span>
               <span class="cv-title-index" aria-hidden="true">04</span>
@@ -396,7 +421,7 @@
                   <h3 class="cv-proj-title-zh" lang="zh-Hans">
                     <a class="cv-proj-title-link" href="https://you.renkaigis.cn/" target="_blank" rel="noopener noreferrer">
                       <span>大油作为：含油污泥生态修复专家</span>
-                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      <svg class="cv-icon cv-proj-link-arrow" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#external"></use></svg>
                     </a>
                   </h3>
                   <p class="cv-proj-title-en">
@@ -514,7 +539,7 @@
 
           <section id="cv-skills">
             <h2 class="about-section-title cv-decorated-title">
-              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+              <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#layers"></use></svg>
               <span class="cv-title-text">Skills</span>
               <span class="cv-title-rule" aria-hidden="true"></span>
               <span class="cv-title-index" aria-hidden="true">05</span>
@@ -555,59 +580,110 @@
         </div>
       </section>
 
-      <section class="section compact-section awards-section">
+      <section class="section about-history" aria-labelledby="experience-and-awards">
         <div class="shell">
-          <div class="about-section-head">
-            <div>
-              <p class="about-kicker">Academic Activity</p>
-              <h2 class="about-editorial-title">Experience and Awards</h2>
-            </div>
-          </div>
-          <div class="info-strip about-activity-grid">
-            <article class="about-activity-card">
-              <h3 class="cv-decorated-title about-activity-title">
-                <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+          <header class="history-head">
+            <p class="about-kicker">Academic Activity</p>
+            <h2 class="about-editorial-title" id="experience-and-awards">Experience and Awards</h2>
+          </header>
+          <div class="history-columns">
+            <article>
+              <h3 class="cv-decorated-title">
+                <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#compass"></use></svg>
                 <span class="cv-title-text">Experience</span>
                 <span class="cv-title-rule" aria-hidden="true"></span>
                 <span class="cv-title-index" aria-hidden="true">12</span>
               </h3>
-              <ul class="plain-list compact-list about-ledger-list">
-                <li><strong>2026</strong> <strong>Participated in</strong> the 33<sup>rd</sup> International Conference on Geoinformatics (<strong>Geoinformatics 2026</strong>) and the <strong>CPGIS 2026</strong> Annual Conference, July 19-22, 2026, Singapore.</li>
-                <li>
-                  <strong>2026</strong> <strong>Invited to attend</strong> the Forum on AI-Empowered Crop Modelling and Innovation in Modern Smart Agriculture and the 5<sup>th</sup> “Vegetation Dynamics” Summer School, July 14-17, 2026, Inner Mongolia Agricultural University, China.
-                  <span class="experience-translation" lang="zh-CN">受邀参加人工智能赋能作物模型与现代智慧农业创新论坛暨第五届“植被动力学”暑期学校，2026 年 7 月 14-17 日，内蒙古农业大学。</span>
-                </li>
-                <li><strong>2025</strong> <a class="award-preview-link" href="../image/awards/2025_IPC2025_speaker.jpg" data-preview-src="../image/awards/2025_IPC2025_speaker.jpg" data-preview-alt="IPC2025 oral presentation record"><strong>Presented an oral report</strong> at IPC2025, Perth, Australia.</a></li>
-                <li><strong>2025</strong> <a class="award-preview-link" href="../image/awards/2025_IPC2025_committee.jpg" data-preview-src="../image/awards/2025_IPC2025_committee.jpg" data-preview-alt="IPC2025 organising committee record">Served as one of the <strong>Organising Committee members</strong> of the 11<sup>th</sup> International Conference on Innovative Production and Construction (IPC2025).</a></li>
-                <li><strong>2024</strong> <a class="award-preview-link" href="../image/awards/2024_isprs_perth.jpg" data-preview-src="../image/awards/2024_isprs_perth.jpg" data-preview-alt="ISPRS Technical Commission IV Symposium 2024 staff record"><strong>Conference staff</strong> for the ISPRS Technical Commission IV Symposium 2024, Fremantle, Perth, Australia.</a></li>
-                <li><strong>2024</strong> Served as one of the <strong>Organising Committee members</strong> of the 10<sup>th</sup> International Conference on Innovative Production and Construction (IPC2024).</li>
-                <li><strong>2023</strong> <a class="award-preview-link" href="../image/awards/2023_City+.png" data-preview-src="../image/awards/2023_City+.png" data-preview-alt="City+2023@Perth presentation record"><strong>Presented at the international conference</strong> City+2023@Perth in the session on spatial methods.</a></li>
-                <li><strong>2023</strong> <a class="award-preview-link" href="../image/awards/2023_Ciy+_Committee.jpg" data-preview-src="../image/awards/2023_Ciy+_Committee.jpg" data-preview-alt="City+2023@Perth organising committee record">Served as one of the <strong>organizers of the international academic conference</strong> City+2023@Perth, themed “Geospatial Big Data and Artificial Intelligence for Cities”.</a></li>
-                <li><strong>2016</strong> <a class="award-preview-link" href="../image/awards/2016_Class_deputy_league_secretary.jpg" data-preview-src="../image/awards/2016_Class_deputy_league_secretary.jpg" data-preview-alt="Deputy League Secretary certificate">Served as the <strong>Deputy League Secretary</strong> of the class.</a></li>
-                <li><strong>2015</strong> <a class="award-preview-link" href="../image/awards/2015_Pastoral_envoy.jpg" data-preview-src="../image/awards/2015_Pastoral_envoy.jpg" data-preview-alt="Pastoral Envoy award"><strong>Organized</strong> the Pastoral Envoy Team of Northwest A&amp;F University and <strong>won the University-Level Excellent Award</strong>.</a></li>
-                <li><strong>2015</strong> <a class="award-preview-link" href="../image/awards/2015_National_science_and_innovation_projects.jpg" data-preview-src="../image/awards/2015_National_science_and_innovation_projects.jpg" data-preview-alt="National Science and Technology Innovation Project award"><strong>Organized the National Science and Technology Innovation Project</strong> “Numerical Simulation and Mechanism Research of Loess Slope Cultivated Land Microtopography” and <strong>won the Excellence Award</strong>.</a></li>
-                <li><strong>2014</strong> <a class="award-preview-link" href="../image/awards/2014_Volunteer_Activities_for_the_Country_People.jpg" data-preview-src="../image/awards/2014_Volunteer_Activities_for_the_Country_People.jpg" data-preview-alt="Three Visits to the Countryside award"><strong>Organized</strong> the “Three Visits to the Countryside” investigation service at the Ansai Comprehensive Test Station of Soil and Water Conservation and <strong>won the University-Level Excellent Award</strong>.</a></li>
-              </ul>
+              <dl class="activity-list">
+                <div>
+                  <dt>2026</dt>
+                  <dd><strong>Participated in</strong> the 33<sup>rd</sup> International Conference on Geoinformatics (<strong>Geoinformatics 2026</strong>) and the <strong>CPGIS 2026</strong> Annual Conference, July 19-22, 2026, Singapore.</dd>
+                  <dd>
+                    <strong>Invited to attend</strong> the Forum on AI-Empowered Crop Modelling and Innovation in Modern Smart Agriculture and the 5<sup>th</sup> “Vegetation Dynamics” Summer School, July 14-17, 2026, Inner Mongolia Agricultural University, China.
+                    <span class="experience-translation" lang="zh-CN">受邀参加人工智能赋能作物模型与现代智慧农业创新论坛暨第五届“植被动力学”暑期学校，2026 年 7 月 14-17 日，内蒙古农业大学。</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>2025</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2025_IPC2025_speaker.jpg" data-preview-src="../image/awards/2025_IPC2025_speaker.jpg" data-preview-alt="IPC2025 oral presentation record"><strong>Presented an oral report</strong> at IPC2025, Perth, Australia.</a></dd>
+                  <dd><a class="award-preview-link" href="../image/awards/2025_IPC2025_committee.jpg" data-preview-src="../image/awards/2025_IPC2025_committee.jpg" data-preview-alt="IPC2025 organising committee record">Served as one of the <strong>Organising Committee members</strong> of the 11<sup>th</sup> International Conference on Innovative Production and Construction (IPC2025).</a></dd>
+                </div>
+                <div>
+                  <dt>2024</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2024_isprs_perth.jpg" data-preview-src="../image/awards/2024_isprs_perth.jpg" data-preview-alt="ISPRS Technical Commission IV Symposium 2024 staff record"><strong>Conference staff</strong> for the ISPRS Technical Commission IV Symposium 2024, Fremantle, Perth, Australia.</a></dd>
+                  <dd>Served as one of the <strong>Organising Committee members</strong> of the 10<sup>th</sup> International Conference on Innovative Production and Construction (IPC2024).</dd>
+                </div>
+                <div>
+                  <dt>2023</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2023_City+.png" data-preview-src="../image/awards/2023_City+.png" data-preview-alt="City+2023@Perth presentation record"><strong>Presented at the international conference</strong> City+2023@Perth in the session on spatial methods.</a></dd>
+                  <dd><a class="award-preview-link" href="../image/awards/2023_Ciy+_Committee.jpg" data-preview-src="../image/awards/2023_Ciy+_Committee.jpg" data-preview-alt="City+2023@Perth organising committee record">Served as one of the <strong>organizers of the international academic conference</strong> City+2023@Perth, themed “Geospatial Big Data and Artificial Intelligence for Cities”.</a></dd>
+                </div>
+                <div>
+                  <dt>2016</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2016_Class_deputy_league_secretary.jpg" data-preview-src="../image/awards/2016_Class_deputy_league_secretary.jpg" data-preview-alt="Deputy League Secretary certificate">Served as the <strong>Deputy League Secretary</strong> of the class.</a></dd>
+                </div>
+                <div>
+                  <dt>2015</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2015_Pastoral_envoy.jpg" data-preview-src="../image/awards/2015_Pastoral_envoy.jpg" data-preview-alt="Pastoral Envoy award"><strong>Organized</strong> the Pastoral Envoy Team of Northwest A&amp;F University and <strong>won the University-Level Excellent Award</strong>.</a></dd>
+                  <dd><a class="award-preview-link" href="../image/awards/2015_National_science_and_innovation_projects.jpg" data-preview-src="../image/awards/2015_National_science_and_innovation_projects.jpg" data-preview-alt="National Science and Technology Innovation Project award"><strong>Organized the National Science and Technology Innovation Project</strong> “Numerical Simulation and Mechanism Research of Loess Slope Cultivated Land Microtopography” and <strong>won the Excellence Award</strong>.</a></dd>
+                </div>
+                <div>
+                  <dt>2014</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2014_Volunteer_Activities_for_the_Country_People.jpg" data-preview-src="../image/awards/2014_Volunteer_Activities_for_the_Country_People.jpg" data-preview-alt="Three Visits to the Countryside award"><strong>Organized</strong> the “Three Visits to the Countryside” investigation service at the Ansai Comprehensive Test Station of Soil and Water Conservation and <strong>won the University-Level Excellent Award</strong>.</a></dd>
+                </div>
+              </dl>
             </article>
-            <article class="about-activity-card about-activity-card-warm">
-              <h3 class="cv-decorated-title about-activity-title">
-                <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+            <article>
+              <h3 class="cv-decorated-title">
+                <svg class="cv-icon" aria-hidden="true"><use href="../assets/icons/overview.svg?v=2#award"></use></svg>
                 <span class="cv-title-text">Awards</span>
                 <span class="cv-title-rule" aria-hidden="true"></span>
                 <span class="cv-title-index" aria-hidden="true">10</span>
               </h3>
-              <ul class="plain-list compact-list about-ledger-list">
-                <li><strong>2022</strong> <a class="award-preview-link" href="../image/awards/2022_Provincial_Bronze_Award.jpg" data-preview-src="../image/awards/2022_Provincial_Bronze_Award.jpg" data-preview-alt="Provincial-Level Bronze Award certificate"><strong>Provincial-Level Bronze Award</strong>, the 11<sup>th</sup> “Challenger Cup” Shaanxi University Student Entrepreneurship Plan Competition.</a></li>
-                <li><strong>2022</strong> <a class="award-preview-link" href="../image/awards/2022_School_Silver_Award.jpg" data-preview-src="../image/awards/2022_School_Silver_Award.jpg" data-preview-alt="School-Level Silver Award certificate"><strong>Silver Award</strong> in the final of the 10<sup>th</sup> Challenge Cup College Student Entrepreneurship Plan Competition of Northwest A&amp;F University.</a></li>
-                <li><strong>2021</strong> <strong>First-Class Scholarship</strong>, Northwest A&amp;F University.</li>
-                <li><strong>2019</strong> <a class="award-preview-link" href="../image/awards/2019_Excellent_graduate_student_of_NNU.jpg" data-preview-src="../image/awards/2019_Excellent_graduate_student_of_NNU.jpg" data-preview-alt="Outstanding Graduate certificate"><strong>Outstanding Graduate</strong>, Nanjing Normal University.</a></li>
-                <li><strong>2018</strong> <strong>Excellent Postgraduate</strong> of Nanjing Normal University (four times: <a class="award-preview-link" href="../image/awards/2017_Excellent_graduate_student_at_school_level.jpg" data-preview-src="../image/awards/2017_Excellent_graduate_student_at_school_level.jpg" data-preview-alt="2017 University-Level Excellent Postgraduate certificate">2017 University-Level</a> / <a class="award-preview-link" href="../image/awards/2017_Excellent_graduate_student_at_college_level.jpg" data-preview-src="../image/awards/2017_Excellent_graduate_student_at_college_level.jpg" data-preview-alt="2017 College-Level Excellent Postgraduate certificate">2017 College-Level</a> / <a class="award-preview-link" href="../image/awards/2018_Excellent_graduate_student_at_school_level.jpg" data-preview-src="../image/awards/2018_Excellent_graduate_student_at_school_level.jpg" data-preview-alt="2018 University-Level Excellent Postgraduate certificate">2018 University-Level</a> / <a class="award-preview-link" href="../image/awards/2018_Excellent_graduate_student_at_college_level.jpg" data-preview-src="../image/awards/2018_Excellent_graduate_student_at_college_level.jpg" data-preview-alt="2018 College-Level Excellent Postgraduate certificate">2018 College-Level</a>).</li>
-                <li><strong>2018</strong> <strong>Excellent League Member</strong> of Nanjing Normal University (two times: <a class="award-preview-link" href="../image/awards/2017_Excellent_League_member_at_school_level.jpg" data-preview-src="../image/awards/2017_Excellent_League_member_at_school_level.jpg" data-preview-alt="2017 University-Level Excellent League Member certificate">2017 University-Level</a> / <a class="award-preview-link" href="../image/awards/2018_Excellent_League_member_at_school_level.jpg" data-preview-src="../image/awards/2018_Excellent_League_member_at_school_level.jpg" data-preview-alt="2018 University-Level Excellent League Member certificate">2018 University-Level</a>).</li>
-                <li><strong>2016</strong> <strong>First-Class Scholarship</strong> of Nanjing Normal University (two times).</li>
-                <li><strong>2016</strong> <a class="award-preview-link" href="../image/awards/2016_Excellent_Graduation_Thesis.jpg" data-preview-src="../image/awards/2016_Excellent_Graduation_Thesis.jpg" data-preview-alt="Outstanding Undergraduate Thesis certificate"><strong>Outstanding Undergraduate Thesis</strong>, Northwest A&amp;F University.</a></li>
-                <li><strong>2014</strong> <a class="award-preview-link" href="../image/awards/2014_Excellent_League_member_at_school_level.jpg" data-preview-src="../image/awards/2014_Excellent_League_member_at_school_level.jpg" data-preview-alt="2014 Excellent League Member certificate"><strong>Excellent League Member</strong>, Northwest A&amp;F University.</a></li>
-                <li><strong>2014</strong> <a class="award-preview-link" href="../image/awards/2014_School_level_social_practice_model.jpg" data-preview-src="../image/awards/2014_School_level_social_practice_model.jpg" data-preview-alt="2014 Social Practice Model certificate"><strong>Social Practice Model</strong>, Northwest A&amp;F University.</a></li>
-              </ul>
+              <dl class="activity-list">
+                <div>
+                  <dt>2022</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2022_Provincial_Bronze_Award.jpg" data-preview-src="../image/awards/2022_Provincial_Bronze_Award.jpg" data-preview-alt="Provincial-Level Bronze Award certificate"><strong>Provincial-Level Bronze Award</strong>, the 11<sup>th</sup> “Challenger Cup” Shaanxi University Student Entrepreneurship Plan Competition.</a></dd>
+                  <dd><a class="award-preview-link" href="../image/awards/2022_School_Silver_Award.jpg" data-preview-src="../image/awards/2022_School_Silver_Award.jpg" data-preview-alt="School-Level Silver Award certificate"><strong>Silver Award</strong> in the final of the 10<sup>th</sup> Challenge Cup College Student Entrepreneurship Plan Competition of Northwest A&amp;F University.</a></dd>
+                </div>
+                <div>
+                  <dt>2021</dt>
+                  <dd><strong>First-Class Scholarship</strong>, Northwest A&amp;F University.</dd>
+                </div>
+                <div>
+                  <dt>2019</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2019_Excellent_graduate_student_of_NNU.jpg" data-preview-src="../image/awards/2019_Excellent_graduate_student_of_NNU.jpg" data-preview-alt="Outstanding Graduate certificate"><strong>Outstanding Graduate</strong>, Nanjing Normal University.</a></dd>
+                </div>
+                <div>
+                  <dt>2018</dt>
+                  <dd>
+                    <strong>Excellent Postgraduate</strong> of Nanjing Normal University (four times).
+                    <div class="activity-certificates">
+                      <a class="award-preview-link" href="../image/awards/2017_Excellent_graduate_student_at_school_level.jpg" data-preview-src="../image/awards/2017_Excellent_graduate_student_at_school_level.jpg" data-preview-alt="2017 University-Level Excellent Postgraduate certificate">2017 University-Level</a>
+                      <a class="award-preview-link" href="../image/awards/2017_Excellent_graduate_student_at_college_level.jpg" data-preview-src="../image/awards/2017_Excellent_graduate_student_at_college_level.jpg" data-preview-alt="2017 College-Level Excellent Postgraduate certificate">2017 College-Level</a>
+                      <a class="award-preview-link" href="../image/awards/2018_Excellent_graduate_student_at_school_level.jpg" data-preview-src="../image/awards/2018_Excellent_graduate_student_at_school_level.jpg" data-preview-alt="2018 University-Level Excellent Postgraduate certificate">2018 University-Level</a>
+                      <a class="award-preview-link" href="../image/awards/2018_Excellent_graduate_student_at_college_level.jpg" data-preview-src="../image/awards/2018_Excellent_graduate_student_at_college_level.jpg" data-preview-alt="2018 College-Level Excellent Postgraduate certificate">2018 College-Level</a>
+                    </div>
+                  </dd>
+                  <dd>
+                    <strong>Excellent League Member</strong> of Nanjing Normal University (two times).
+                    <div class="activity-certificates">
+                      <a class="award-preview-link" href="../image/awards/2017_Excellent_League_member_at_school_level.jpg" data-preview-src="../image/awards/2017_Excellent_League_member_at_school_level.jpg" data-preview-alt="2017 University-Level Excellent League Member certificate">2017 University-Level</a>
+                      <a class="award-preview-link" href="../image/awards/2018_Excellent_League_member_at_school_level.jpg" data-preview-src="../image/awards/2018_Excellent_League_member_at_school_level.jpg" data-preview-alt="2018 University-Level Excellent League Member certificate">2018 University-Level</a>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt>2016</dt>
+                  <dd><strong>First-Class Scholarship</strong> of Nanjing Normal University (two times).</dd>
+                  <dd><a class="award-preview-link" href="../image/awards/2016_Excellent_Graduation_Thesis.jpg" data-preview-src="../image/awards/2016_Excellent_Graduation_Thesis.jpg" data-preview-alt="Outstanding Undergraduate Thesis certificate"><strong>Outstanding Undergraduate Thesis</strong>, Northwest A&amp;F University.</a></dd>
+                </div>
+                <div>
+                  <dt>2014</dt>
+                  <dd><a class="award-preview-link" href="../image/awards/2014_Excellent_League_member_at_school_level.jpg" data-preview-src="../image/awards/2014_Excellent_League_member_at_school_level.jpg" data-preview-alt="2014 Excellent League Member certificate"><strong>Excellent League Member</strong>, Northwest A&amp;F University.</a></dd>
+                  <dd><a class="award-preview-link" href="../image/awards/2014_School_level_social_practice_model.jpg" data-preview-src="../image/awards/2014_School_level_social_practice_model.jpg" data-preview-alt="2014 Social Practice Model certificate"><strong>Social Practice Model</strong>, Northwest A&amp;F University.</a></dd>
+                </div>
+              </dl>
             </article>
           </div>
         </div>

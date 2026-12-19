@@ -10,9 +10,11 @@
       (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {} })();
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210h" />
-    <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210g"></script>
-    <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+    <link rel="stylesheet" href="../../../assets/css/styles.css?v=reading-v1" />
+    <link rel="stylesheet" href="../../../assets/css/articles.css?v=annual-1" />
+    <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
+    <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+    <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
   </head>
   <body class="note-showcase-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -26,11 +28,11 @@
           <a href="../../../publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Publications</span></a>
           <a href="../../../projects/"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
           <a href="../../" aria-current="page"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+          <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+        </button>
       </nav>
     </header>
 
@@ -41,7 +43,10 @@
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             <span>Back to news</span>
           </a>
-          <span class="paper-venue-stamp">Study Life</span>
+          <a class="note-tag" data-filter-tag="life" href="../../../news/?tag=life" title="Browse posts in this category">
+            <svg width="15" height="15" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#snowflake"/></svg>
+            Life
+          </a>
         </div>
         <header class="note-article-header">
           <div class="note-article-hero">

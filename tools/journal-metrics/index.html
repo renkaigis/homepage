@@ -11,15 +11,16 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=paper-showcase-20261210g" />
-  <link rel="stylesheet" href="journal-metrics.css?v=tool-jm-20261208j" />
-  <script defer src="../../assets/js/main.js?v=paper-showcase-20261210f"></script>
-  <script defer src="../../assets/js/footer.js?v=20261206"></script>
-  <script defer src="journals-data.js?v=tool-jm-20261216b"></script>
-  <script defer src="journal-metrics.js?v=tool-jm-20261208h"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=theme-switch-v1" />
+  <link rel="stylesheet" href="../../assets/css/theme-toggle.css?v=3" />
+  <link rel="stylesheet" href="journal-metrics.css?v=jm-editorial-v3" />
+  <script defer src="../../assets/js/main.js?v=theme-switch-v1"></script>
+  <script defer src="../../assets/js/footer.js?v=footer-v4"></script>
+  <script defer src="journals-data.js?v=jm-aliases-v1"></script>
+  <script defer src="journal-metrics.js?v=jm-editorial-v3"></script>
 </head>
 
-<body>
+<body class="journal-tool">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation">
@@ -36,12 +37,11 @@
             aria-hidden="true"></i><span>Projects</span></a>
         <a href="../../news/"><i class="fa-solid fa-newspaper"
             aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="夜间模式" aria-pressed="false" title="切换到夜间模式">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -52,6 +52,10 @@
         <span>返回首页</span>
       </a>
       <div class="jm-topbar-meta">
+        <a class="note-tag" data-filter-tag="note" href="../../news/?tag=note" title="Browse posts in this category">
+          <svg width="15" height="15" aria-hidden="true"><use href="../../assets/icons/overview.svg?v=6#square-pen"/></svg>
+          Note
+        </a>
         <span class="jm-meta-pill">
           <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
           <span id="jm-updated-label">2026 年 12 月更新</span>
@@ -252,7 +256,9 @@
   </main>
 
   <div id="jm-popover-backdrop" class="jm-popover-backdrop" hidden></div>
-  <aside id="jm-popover" class="jm-popover" role="dialog" aria-modal="false" aria-labelledby="jm-popover-title" hidden></aside>
+  <aside id="jm-popover" class="jm-popover" role="dialog" aria-modal="false" aria-labelledby="jm-popover-title" hidden>
+    <div id="jm-popover-content" class="jm-pop-content" tabindex="-1"></div>
+  </aside>
 
   <footer class="site-footer" data-site-footer></footer>
 </body>

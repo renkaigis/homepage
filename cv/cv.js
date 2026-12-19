@@ -126,13 +126,11 @@
   function updateThemeButton() {
     if (!themeBtn) return;
     const isDark = activeTheme() === "dark";
-    const icon = themeBtn.querySelector("i");
-    if (icon) {
-      icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-    }
-    const label = isDark ? "Switch to light star chart" : "Switch to midnight starfield";
-    themeBtn.setAttribute("aria-label", label);
-    themeBtn.setAttribute("title", label);
+    const zh = currentLang === "zh";
+    themeBtn.setAttribute("aria-label", zh ? "夜间模式" : "Dark mode");
+    themeBtn.title = zh
+      ? (isDark ? "切换到日间模式" : "切换到夜间模式")
+      : (isDark ? "Switch to light mode" : "Switch to dark mode");
     themeBtn.setAttribute("aria-pressed", isDark.toString());
   }
 
@@ -147,6 +145,7 @@
 
   function applyUi(lang) {
     const cfg = CV_CONFIG[lang];
+    updateThemeButton();
     document.title = cfg.docTitle;
     if (nameNode) {
       nameNode.textContent = cfg.name;
@@ -548,7 +547,6 @@
 
   window.addEventListener("resize", updateLayoutState);
 
-  updateThemeButton();
   updateZoomControls();
   renderLanguage(currentLang, { syncUrl: false });
 })();

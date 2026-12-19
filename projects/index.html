@@ -22,9 +22,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=projects-editorial-20261209e" />
-    <script defer src="../assets/js/main.js?v=projects-20261209d"></script>
-    <script defer src="../assets/js/footer.js?v=20261206"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=project-gallery-v3" />
+    <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
+    <script defer src="../assets/js/main.js?v=project-gallery-v3"></script>
+    <script defer src="../assets/js/footer.js?v=footer-v4"></script>
   </head>
   <body class="projects-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -38,75 +39,73 @@
           <a href="../publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Publications</span></a>
           <a href="../projects/" aria-current="page"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projects</span></a>
           <a href="../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-            <span class="theme-toggle-label">Dark</span>
-          </button>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#sun"/></svg>
+          <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../assets/icons/overview.svg?v=6#moon"/></svg>
+        </button>
       </nav>
     </header>
 
     <main id="main">
-      <section class="projects-hero shell">
-        <div class="projects-hero-copy">
+      <header class="projects-hero shell">
+        <div>
           <p class="about-kicker">Research Portfolio</p>
           <h1 class="projects-hero-title">Projects</h1>
-          <p class="projects-hero-lead">
-            Geospatial intelligence, climate&ndash;agriculture resilience, and applied environmental GIS systems.
-          </p>
         </div>
-      </section>
+        <p class="projects-hero-lead">
+          Geospatial intelligence, climate&ndash;agriculture resilience, and applied environmental GIS systems.
+        </p>
+      </header>
 
-      <section class="projects-portfolio shell" aria-label="Research project portfolio">
-        <section class="projects-stage" aria-labelledby="current-projects-title">
-          <header class="projects-stage-head">
-            <h2 class="cv-decorated-title projects-stage-title" id="current-projects-title">
-              <span class="cv-title-icon is-warm" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
-              <span class="cv-title-text">Flagship Project</span>
-              <span class="cv-title-rule is-warm" aria-hidden="true"></span>
-              <span class="projects-stage-date">2027.01 &ndash; 2028.12</span>
-            </h2>
-          </header>
-
-          <button class="proj-feature-card interactive-card" type="button" data-project="jiangsu-excellence-postdoctoral">
-            <span class="proj-feature-badge">省级项目 &middot; Provincial</span>
-            <span class="proj-feature-media">
-              <span class="proj-feature-frame">
-                <img
-                  src="../image/project/2027-jiangsu-excellence-postdoctoral.jpg"
-                  alt="Research framework for geospatial-intelligence diagnosis and simulation of rice–wheat production resilience"
-                />
+      <section class="projects-portfolio" aria-label="Research project portfolio">
+        <section class="proj-feature" aria-labelledby="current-projects-title">
+          <h2 class="cv-decorated-title projects-stage-title proj-feature-head" id="current-projects-title">
+            <span class="cv-title-text">Flagship Project</span>
+            <span class="cv-title-rule" aria-hidden="true"></span>
+            <span class="projects-stage-date">2027.01 &ndash; 2028.12</span>
+          </h2>
+          <div class="proj-feature-body">
+            <h3 class="proj-feature-zh" lang="zh-Hans">江苏省卓越博士后计划</h3>
+            <p class="proj-feature-en">Jiangsu Funding Program for Excellent Postdoctoral Talent</p>
+            <div class="proj-feature-meta">
+              <span class="proj-feature-badge">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                <span><span lang="zh-Hans">省级项目 &middot; </span>Provincial</span>
               </span>
-            </span>
-            <span class="proj-feature-body">
-              <span class="proj-feature-meta">
-                <span class="cv-proj-role is-pi">主持 &middot; Principal Investigator</span>
-                <span class="proj-feature-code">No. 2026ZB574</span>
+              <span class="proj-feature-role">
+                <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                <span><span lang="zh-Hans">主持 &middot; </span><span class="role-full">Principal Investigator</span><abbr title="Principal Investigator">PI</abbr></span>
               </span>
-              <strong class="proj-feature-zh" lang="zh-Hans">江苏省卓越博士后计划</strong>
-              <span class="proj-feature-en">Jiangsu Funding Program for Excellent Postdoctoral Talent</span>
-              <span class="proj-feature-topic-block">
-                <span class="proj-feature-topic-kicker">Research Topic &middot; 课题名称</span>
-                <span class="proj-feature-topic-zh" lang="zh-Hans">
-                  极端气候扰动下稻麦生产空间韧性的地理空间智能诊断与模拟研究
-                </span>
-                <span class="proj-feature-topic-en">
-                  Geospatial-intelligence diagnosis and simulation of the spatial resilience of rice&ndash;wheat
-                  production under extreme climate disturbance.
-                </span>
-              </span>
-              <span class="proj-feature-foot">
-                <span>View project details &middot; 查看项目详情</span>
-                <span class="proj-feature-arrow" aria-hidden="true">&rarr;</span>
-              </span>
-            </span>
-          </button>
+              <span class="proj-feature-code"><span class="proj-feature-no">No.</span> 2026ZB574</span>
+            </div>
+            <div class="proj-feature-topic">
+              <p class="proj-feature-topic-kicker">Research Topic &middot; 课题名称</p>
+              <p class="proj-feature-topic-zh" lang="zh-Hans">
+                极端气候扰动下稻麦生产空间韧性的地理空间智能诊断与模拟研究
+              </p>
+              <p class="proj-feature-topic-en">
+                Geospatial-intelligence diagnosis and simulation of the spatial resilience of rice&ndash;wheat
+                production under extreme climate disturbance.
+              </p>
+            </div>
+            <button class="proj-feature-link" type="button" data-project="jiangsu-excellence-postdoctoral" aria-haspopup="dialog">
+              View project details &middot; 查看项目详情
+              <span class="proj-feature-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+          <div class="proj-feature-media">
+            <img
+              src="../image/project/2027-jiangsu-excellence-postdoctoral.jpg"
+              alt="Research framework for geospatial-intelligence diagnosis and simulation of rice–wheat production resilience"
+              width="1280" height="720"
+            />
+          </div>
         </section>
 
-        <section class="projects-stage projects-stage-archive" aria-labelledby="foundation-projects-title">
+        <section class="projects-stage-archive shell" aria-labelledby="foundation-projects-title">
           <header class="projects-stage-head">
             <h2 class="cv-decorated-title projects-stage-title" id="foundation-projects-title">
-              <span class="cv-title-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
               <span class="cv-title-text">Representative Prior Research</span>
               <span class="cv-title-rule" aria-hidden="true"></span>
               <span class="projects-stage-date">2013 &ndash; 2025</span>
@@ -117,224 +116,195 @@
           </header>
 
           <div class="proj-archive-grid">
-            <button class="proj-archive-card interactive-card" type="button" data-project="csc-study-abroad">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="csc-study-abroad">
+              <span class="research-card-media">
                 <img src="../news/posts/20241025-isprs-tc-iv-2024-perth/2024_isprs_perth_01.jpg" alt="Research visit in Perth, Australia supported by the China Scholarship Council" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2023.03 &ndash; 2025.03</span>
-                  <span class="proj-archive-cat">CSC Visit</span>
-                </span>
-                <strong class="proj-archive-title">State-Sponsored Postgraduate Study Abroad Program (CSC)</strong>
-                <span class="proj-archive-desc">
-                  Two-year state-sponsored research visit to Curtin University, Australia, funded by the China Scholarship Council.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">CSC Visit</span>
+              <strong class="research-card-title">State-Sponsored Postgraduate Study Abroad Program (CSC)</strong>
+              <span class="research-card-copy">
+                Two-year state-sponsored research visit to Curtin University, Australia, funded by the China
+                Scholarship Council.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2023.03 &ndash; 2025.03</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="dayou-zuowei">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="dayou-zuowei">
+              <span class="research-card-media">
                 <img src="../image/project/2022-project-oil-s.jpg" alt="Graphic for Dayou Zuowei oily sludge remediation project" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2022 &ndash; 2023</span>
-                  <span class="proj-archive-cat">Remediation</span>
-                </span>
-                <strong class="proj-archive-title">Dayou Zuowei: Oily Sludge Remediation Expert</strong>
-                <span class="proj-archive-desc">
-                  Oily sludge remediation services combining hot-washing equipment, biosurfactants, and microbial agents.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Remediation</span>
+              <strong class="research-card-title">Dayou Zuowei: Oily Sludge Remediation Expert</strong>
+              <span class="research-card-copy">
+                Oily sludge remediation services combining hot-washing equipment, biosurfactants, and microbial
+                agents.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2022 &ndash; 2023</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="smart-agriculture">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="smart-agriculture">
+              <span class="research-card-media">
                 <img src="../image/project/2021-project-smart-agriculture-s.jpg" alt="Graphic for Shaanxi smart agriculture platform" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2021.09 &ndash; 2025.09</span>
-                  <span class="proj-archive-cat">Smart Ag</span>
-                </span>
-                <strong class="proj-archive-title">Shaanxi Smart Agricultural Decision-Making System and Big Data Analysis Platform</strong>
-                <span class="proj-archive-desc">
-                  Big-data analysis and decision support for dryland agriculture and smart orchards.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Smart Ag</span>
+              <strong class="research-card-title">Shaanxi Smart Agricultural Decision-Making System and Big Data Analysis Platform</strong>
+              <span class="research-card-copy">
+                Big-data analysis and decision support for dryland agriculture and smart orchards.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2021.09 &ndash; 2025.09</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="xinjiang-cotton">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="xinjiang-cotton">
+              <span class="research-card-media">
                 <img src="../image/project/2020-project-xinjiang-cotton-s.jpg" alt="Graphic for Xinjiang cotton management GIS platform" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2020.09 &ndash; 2023.03</span>
-                  <span class="proj-archive-cat">Ag GIS</span>
-                </span>
-                <strong class="proj-archive-title">Xinjiang Cotton Decision Management Support System</strong>
-                <span class="proj-archive-desc">
-                  GIS-based support for cotton production, plot management, field tasks, and agronomic decisions.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Ag GIS</span>
+              <strong class="research-card-title">Xinjiang Cotton Decision Management Support System</strong>
+              <span class="research-card-copy">
+                GIS-based support for cotton production, plot management, field tasks, and agronomic decisions.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2020.09 &ndash; 2023.03</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="dianchi-cyanobacteria">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="dianchi-cyanobacteria">
+              <span class="research-card-media">
                 <img src="../image/project/2017-project-dianchi-cyanobacteria-s.jpg" alt="Graphic for Dianchi Lake cyanobacteria bloom monitoring" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
-                  <span class="proj-archive-cat">Remote Sensing</span>
-                </span>
-                <strong class="proj-archive-title">Remote Sensing Monitoring and Early Warning System of Cyanobacteria Bloom in Dianchi Lake</strong>
-                <span class="proj-archive-desc">
-                  Remote sensing retrieval, hydrodynamic modeling, and visual simulation of cyanobacteria bloom drift.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Remote Sensing</span>
+              <strong class="research-card-title">Remote Sensing Monitoring and Early Warning System of Cyanobacteria Bloom in Dianchi Lake</strong>
+              <span class="research-card-copy">
+                Remote sensing retrieval, hydrodynamic modeling, and visual simulation of cyanobacteria bloom drift.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2017.04 &ndash; 2018.05</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="dianchi-chla">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="dianchi-chla">
+              <span class="research-card-media">
                 <img src="../image/project/2017-project-dianchi-chla-s.jpg" alt="Graphic for Chl-a concentration visualization in Dianchi Lake" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
-                  <span class="proj-archive-cat">Visualization</span>
-                </span>
-                <strong class="proj-archive-title">Visualization of Chl-a Concentration in Dianchi Lake</strong>
-                <span class="proj-archive-desc">
-                  Grid-based Chl-a concentration simulation and VTK visualization under hydrodynamic conditions.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Visualization</span>
+              <strong class="research-card-title">Visualization of Chl-a Concentration in Dianchi Lake</strong>
+              <span class="research-card-copy">
+                Grid-based Chl-a concentration simulation and VTK visualization under hydrodynamic conditions.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2017.04 &ndash; 2018.05</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="dianchi-flow">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="dianchi-flow">
+              <span class="research-card-media">
                 <img src="../image/project/2017-project-dianchi-flow-s.jpg" alt="Graphic for flow field visualization in Dianchi Lake" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
-                  <span class="proj-archive-cat">Hydrodynamics</span>
-                </span>
-                <strong class="proj-archive-title">Visualization of Flow Field in Dianchi Lake</strong>
-                <span class="proj-archive-desc">
-                  Vector-arrow visualization of simulated lake flow direction and velocity.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Hydrodynamics</span>
+              <strong class="research-card-title">Visualization of Flow Field in Dianchi Lake</strong>
+              <span class="research-card-copy">
+                Vector-arrow visualization of simulated lake flow direction and velocity.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2017.04 &ndash; 2018.05</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="underground-space">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="underground-space">
+              <span class="research-card-media">
                 <img src="../image/project/2017-project-underground-space-s.jpg" alt="Graphic for underground space 3D modeling system" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
-                  <span class="proj-archive-cat">Software</span>
-                </span>
-                <strong class="proj-archive-title">3D Modeling and Analysis System of Underground Space</strong>
-                <span class="proj-archive-desc">
-                  Urban underground 3D modeling, mesh generation, borehole data management, and spatial analysis.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Software</span>
+              <strong class="research-card-title">3D Modeling and Analysis System of Underground Space</strong>
+              <span class="research-card-copy">
+                Urban underground 3D modeling, mesh generation, borehole data management, and spatial analysis.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2017.04 &ndash; 2018.05</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="groundwater-vulnerability">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="groundwater-vulnerability">
+              <span class="research-card-media">
                 <img src="../image/project/2017-project-pizhou-groundwater-s.jpg" alt="Graphic for Pizhou City groundwater vulnerability assessment" />
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2017.04 &ndash; 2018.05</span>
-                  <span class="proj-archive-cat">Hydrology GIS</span>
-                </span>
-                <strong class="proj-archive-title">Groundwater Vulnerability Assessment in Pizhou City</strong>
-                <span class="proj-archive-desc">
-                  Groundwater vulnerability assessment and mapping based on ArcGIS, C#, and expert-weighted evaluation.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Hydrology GIS</span>
+              <strong class="research-card-title">Groundwater Vulnerability Assessment in Pizhou City</strong>
+              <span class="research-card-copy">
+                Groundwater vulnerability assessment and mapping based on ArcGIS, C#, and expert-weighted evaluation.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2017.04 &ndash; 2018.05</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="national-science-innovation">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="national-science-innovation">
+              <span class="research-card-media">
                 <img src="../image/project/2015-National-Science-01.jpg" alt="Team discussion for the National Science and Technology Innovation Project" />
                 <span class="proj-media-count" aria-label="4 photos"><i class="fa-regular fa-images" aria-hidden="true"></i> 4</span>
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2013.12 &ndash; 2015.06</span>
-                  <span class="proj-archive-cat">Innovation</span>
-                </span>
-                <strong class="proj-archive-title">Numerical Simulation and Mechanism Research of Loess Slope Microtopography</strong>
-                <span class="proj-archive-desc">
-                  National Science &amp; Technology Innovation Project (PI, Excellence Award) on loess slope cultivated land microtopography.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Innovation</span>
+              <strong class="research-card-title">Numerical Simulation and Mechanism Research of Loess Slope Microtopography</strong>
+              <span class="research-card-copy">
+                National Science &amp; Technology Innovation Project (PI, Excellence Award) on loess slope cultivated
+                land microtopography.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2013.12 &ndash; 2015.06</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
 
-            <button class="proj-archive-card interactive-card" type="button" data-project="three-visits-ansai">
-              <span class="proj-archive-media">
+            <button class="research-card proj-archive-card" type="button" aria-haspopup="dialog" data-project="three-visits-ansai">
+              <span class="research-card-media">
                 <img src="../image/project/2014-Three-visits-01.jpg" alt="Group photo of Ansai Soil and Water Conservation Field Survey Team" />
                 <span class="proj-media-count" aria-label="9 photos"><i class="fa-regular fa-images" aria-hidden="true"></i> 9</span>
               </span>
-              <span class="proj-archive-body">
-                <span class="proj-archive-meta">
-                  <span class="proj-archive-date">2014.07</span>
-                  <span class="proj-archive-cat">Field Survey</span>
-                </span>
-                <strong class="proj-archive-title">Soil and Water Conservation Field Survey at Ansai Experimental Station</strong>
-                <span class="proj-archive-desc">
-                  University-level “Three Visits to the Countryside” social practice (Team Leader, Excellent Award) in Ansai.
-                </span>
-                <span class="proj-archive-foot">
-                  <span>View details</span>
-                  <span class="proj-archive-arrow" aria-hidden="true">&rarr;</span>
+              <span class="research-card-label">Field Survey</span>
+              <strong class="research-card-title">Soil and Water Conservation Field Survey at Ansai Experimental Station</strong>
+              <span class="research-card-copy">
+                University-level “Three Visits to the Countryside” social practice (Team Leader, Excellent Award) in
+                Ansai.
+              </span>
+              <span class="research-card-foot">
+                <span class="research-card-date">2014.07</span>
+                <span class="research-card-action">
+                  View details <svg width="18" height="18" aria-hidden="true"><use href="../assets/icons/overview.svg?v=5#arrow-right"/></svg>
                 </span>
               </span>
             </button>
@@ -346,10 +316,7 @@
     <footer class="site-footer" data-site-footer></footer>
 
     <dialog class="paper-dialog" id="paper-dialog" aria-labelledby="paper-dialog-title">
-      <div class="dialog-header">
-        <h2 id="paper-dialog-title">Project details</h2>
-        <button class="dialog-close" type="button" aria-label="Close project details">Close</button>
-      </div>
+      <button class="dialog-close" type="button" aria-label="Close project details">Close</button>
       <div class="dialog-content" id="paper-dialog-content"></div>
     </dialog>
   </body>

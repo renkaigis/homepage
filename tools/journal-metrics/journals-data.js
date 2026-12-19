@@ -48,6 +48,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "SSCI"
+    ],
+    "aliases": [
+      "OE"
     ]
   },
   {
@@ -118,6 +121,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "WR"
     ]
   },
   {
@@ -204,6 +210,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "AC"
     ]
   },
   {
@@ -273,6 +282,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "JCP",
+      "JCLP"
     ]
   },
   {
@@ -288,6 +301,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "RCR"
     ]
   },
   {
@@ -322,6 +338,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "SSCI"
+    ],
+    "aliases": [
+      "GS",
+      "GeoSus"
     ]
   },
   {
@@ -390,6 +410,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "ESCI",
       "EI"
+    ],
+    "aliases": [
+      "RES"
     ]
   },
   {
@@ -423,6 +446,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "EI",
+      "Ecol Indic"
     ]
   },
   {
@@ -437,6 +464,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "EF"
     ]
   },
   {
@@ -470,6 +500,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "ER"
     ]
   },
   {
@@ -502,6 +535,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "AWM"
     ]
   },
   {
@@ -516,6 +552,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "UC"
     ]
   },
   {
@@ -530,6 +569,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SSCI"
+    ],
+    "aliases": [
+      "AG"
     ]
   },
   {
@@ -544,6 +586,10 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "AGU Adv",
+      "AGUA"
     ]
   },
   {
@@ -559,6 +605,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "JH",
+      "J Hydrol"
     ]
   },
   {
@@ -574,6 +624,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "EP"
     ]
   },
   {
@@ -588,6 +641,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "WCE"
     ]
   },
   {
@@ -602,6 +658,10 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "SD",
+      "Sci Data"
     ]
   },
   {
@@ -616,6 +676,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "ESCI"
+    ],
+    "aliases": [
+      "SRS"
     ]
   },
   {
@@ -630,6 +693,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SSCI"
+    ],
+    "aliases": [
+      "JCIT"
     ]
   },
   {
@@ -663,6 +729,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "ESCI",
       "EI"
+    ],
+    "aliases": [
+      "JGSA"
     ]
   },
   {
@@ -711,6 +780,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "Caten"
     ]
   },
   {
@@ -743,6 +815,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "AS"
     ]
   },
   {
@@ -793,6 +868,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "JGS"
     ]
   },
   {
@@ -807,6 +885,10 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "JHRS",
+      "JH-RS"
     ]
   },
   {
@@ -821,6 +903,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "ACCR"
     ]
   },
   {
@@ -836,6 +921,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "SCES",
+      "Sci China Earth Sci"
     ]
   },
   {
@@ -905,6 +994,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "EMS",
+      "EM&S"
     ]
   },
   {
@@ -937,6 +1030,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "SCIE"
+    ],
+    "aliases": [
+      "GMD"
     ]
   },
   {
@@ -968,6 +1064,10 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "OA",
     "indexes": [
       "ESCI"
+    ],
+    "aliases": [
+      "AGIS",
+      "Ann GIS"
     ]
   },
   {
@@ -1001,6 +1101,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "Geo"
     ]
   },
   {
@@ -1016,6 +1119,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "RS"
     ]
   },
   {
@@ -1030,6 +1136,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SSCI"
+    ],
+    "aliases": [
+      "AAAG"
     ]
   },
   {
@@ -1062,6 +1171,9 @@ window.JOURNAL_METRICS_DATA = [
     "oa": "Hybrid",
     "indexes": [
       "SSCI"
+    ],
+    "aliases": [
+      "GA"
     ]
   },
   {
@@ -1077,6 +1189,9 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SSCI",
       "EI"
+    ],
+    "aliases": [
+      "TGIS"
     ]
   },
   {
@@ -1305,6 +1420,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "SSCI"
+    ],
+    "aliases": [
+      "JM",
+      "J Maps"
     ]
   },
   {
@@ -1320,6 +1439,10 @@ window.JOURNAL_METRICS_DATA = [
     "indexes": [
       "SCIE",
       "EI"
+    ],
+    "aliases": [
+      "GI",
+      "GInfo"
     ]
   },
   {

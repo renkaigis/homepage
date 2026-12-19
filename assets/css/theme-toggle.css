@@ -1,0 +1,62 @@
+/* Show the destination theme, including on first paint. */
+.theme-toggle {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #2d393e;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Keep the touch target 44px wide without widening the navigation. */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+:root:not([data-theme="dark"]) .theme-sun,
+:root[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  color: #f1d2a0;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle {
+    transition: background-color 160ms ease;
+  }
+
+  .theme-toggle:active svg {
+    transform: scale(0.9);
+  }
+
+  .theme-toggle svg {
+    transition: transform 160ms ease;
+  }
+}

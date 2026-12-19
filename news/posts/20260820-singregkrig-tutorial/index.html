@@ -12,9 +12,11 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210h" />
-  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210g"></script>
-  <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=reading-v1" />
+  <link rel="stylesheet" href="../../../assets/css/articles.css?v=annual-1" />
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
+  <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+  <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
 </head>
 
 <body class="note-showcase-page">
@@ -34,12 +36,11 @@
             aria-hidden="true"></i><span>Projects</span></a>
         <a href="../../" aria-current="page"><i class="fa-solid fa-newspaper"
             aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -50,7 +51,10 @@
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             <span>Back to news</span>
           </a>
-          <span class="paper-venue-stamp">R Package Tutorial</span>
+          <a class="note-tag" data-filter-tag="note" href="../../../news/?tag=note" title="Browse posts in this category">
+            <svg width="15" height="15" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#square-pen"/></svg>
+            Note
+          </a>
         </div>
       <header class="note-article-header">
         <div class="note-article-hero">
@@ -196,7 +200,7 @@
                   Read the original article <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
                 <a href="../../../details/papers/2026-grs-kai-srk/">
-                  View paper details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  <span>View paper details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -287,18 +291,18 @@ ggplot(spatial_long, aes(x, y, fill = value)) +
   theme(panel.grid = element_blank())</code></pre>
             <figure class="tutorial-figure tutorial-figure-wide">
               <img src="01-spatial-patterns.png" alt="Spatial maps of response z and covariate cov1" loading="lazy" />
-              <figcaption><span>Figure 1</span> Spatial patterns of the response and environmental covariate.</figcaption>
+              <figcaption><b class="figure-number">Figure 1</b> Spatial patterns of the response and environmental covariate.</figcaption>
             </figure>
             <div class="tutorial-figure-grid">
               <figure class="tutorial-figure">
                 <img src="02-response-distribution.png" alt="Histogram and density curve of the response variable"
                   loading="lazy" />
-                <figcaption><span>Figure 2</span> The response is clearly right-skewed.</figcaption>
+                <figcaption><b class="figure-number">Figure 2</b> The response is clearly right-skewed.</figcaption>
               </figure>
               <figure class="tutorial-figure">
                 <img src="03-covariate-response-relationship.png"
                   alt="Scatter plot and smooth curve showing the relationship between cov1 and z" loading="lazy" />
-                <figcaption><span>Figure 3</span> The covariate–response relationship is associated but not fully linear.</figcaption>
+                <figcaption><b class="figure-number">Figure 3</b> The covariate–response relationship is associated but not fully linear.</figcaption>
               </figure>
             </div>
             <p>
@@ -331,7 +335,7 @@ sd(alpha_cov1)
 # Mean: 2.039; SD: 0.2482</code></pre>
             <figure class="tutorial-figure tutorial-figure-portrait">
               <img src="04-singularity-index-map.png" alt="Map of the singularity index for cov1" loading="lazy" />
-              <figcaption><span>Figure 4</span> Low values show local enrichment; high values show local depletion.</figcaption>
+              <figcaption><b class="figure-number">Figure 4</b> Low values show local enrichment; high values show local depletion.</figcaption>
             </figure>
             <p>
               Whether a singularity feature enters the final trend model also depends on <code>sd_threshold</code>.
@@ -362,7 +366,7 @@ c(training = nrow(train_data), holdout = nrow(test_data))
             <figure class="tutorial-figure tutorial-figure-portrait">
               <img src="05-training-holdout-split.png"
                 alt="Map of training samples around a central spatial holdout block" loading="lazy" />
-              <figcaption><span>Figure 5</span> Training samples surround a completely hidden central prediction block.</figcaption>
+              <figcaption><b class="figure-number">Figure 5</b> Training samples surround a completely hidden central prediction block.</figcaption>
             </figure>
             <p>
               A contiguous holdout is closer to predicting an unsampled area than a random split, and it reduces the
@@ -436,7 +440,7 @@ sort(srk_model$feature_importance, decreasing = TRUE)
               <img src="06-model-diagnostics.png"
                 alt="Four SRK diagnostic plots showing residuals, importance, fitted values, and variogram"
                 loading="lazy" />
-              <figcaption><span>Figure 6</span> SRK model diagnostics in one view.</figcaption>
+              <figcaption><b class="figure-number">Figure 6</b> SRK model diagnostics in one view.</figcaption>
             </figure>
             <ul class="tutorial-check-list">
               <li>Residuals should remain centred near zero without a strong systematic shift.</li>
@@ -494,7 +498,7 @@ identity_error
             <figure class="tutorial-figure tutorial-figure-wide">
               <img src="07-holdout-prediction-maps.png"
                 alt="Observed, predicted, error, and kriging uncertainty maps for the holdout area" loading="lazy" />
-              <figcaption><span>Figure 7</span> Observed values, predictions, errors, and residual-kriging uncertainty.</figcaption>
+              <figcaption><b class="figure-number">Figure 7</b> Observed values, predictions, errors, and residual-kriging uncertainty.</figcaption>
             </figure>
             <p>
               The observed and predicted panels share a colour scale. In the error panel, red indicates overprediction
@@ -517,7 +521,7 @@ holdout_metrics
               <img src="08-holdout-observed-predicted.png"
                 alt="Observed versus predicted values in the spatial holdout coloured by kriging uncertainty"
                 loading="lazy" />
-              <figcaption><span>Figure 8</span> Observed versus predicted values for the 64 hidden locations.</figcaption>
+              <figcaption><b class="figure-number">Figure 8</b> Observed versus predicted values for the 64 hidden locations.</figcaption>
             </figure>
             <div class="tutorial-result-panel tutorial-result-panel-three">
               <div><small>Holdout R²</small><strong>0.6167</strong></div>
@@ -564,17 +568,17 @@ unlist(cv_result$overall_metrics)</code></pre>
               <figure class="tutorial-figure">
                 <img src="09-spatial-cv-folds.png" alt="Map of the five spatial cross-validation folds"
                   loading="lazy" />
-                <figcaption><span>Figure 9</span> Spatially contiguous fold assignment.</figcaption>
+                <figcaption><b class="figure-number">Figure 9</b> Spatially contiguous fold assignment.</figcaption>
               </figure>
               <figure class="tutorial-figure tutorial-figure-wide-card">
                 <img src="10-spatial-cv-observed-predicted.png"
                   alt="Observed versus cross-validated predictions coloured by fold" loading="lazy" />
-                <figcaption><span>Figure 10</span> Observed versus spatially cross-validated predictions.</figcaption>
+                <figcaption><b class="figure-number">Figure 10</b> Observed versus spatially cross-validated predictions.</figcaption>
               </figure>
               <figure class="tutorial-figure">
                 <img src="11-spatial-cv-error-map.png" alt="Map of spatial cross-validation prediction errors"
                   loading="lazy" />
-                <figcaption><span>Figure 11</span> Spatial distribution of cross-validation errors.</figcaption>
+                <figcaption><b class="figure-number">Figure 11</b> Spatial distribution of cross-validation errors.</figcaption>
               </figure>
             </div>
             <p>
@@ -621,7 +625,7 @@ plot(sensitivity_result, metric = "MAE")</code></pre>
               <img src="12-parameter-sensitivity.png"
                 alt="Sensitivity plots for R squared, RMSE, and MAE across maximum scale and threshold settings"
                 loading="lazy" />
-              <figcaption><span>Figure 12</span> Parameter sensitivity across maximum scale and feature threshold.</figcaption>
+              <figcaption><b class="figure-number">Figure 12</b> Parameter sensitivity across maximum scale and feature threshold.</figcaption>
             </figure>
             <p>
               Do not select a setting from the single highest R² alone. Look for stable performance across neighbouring

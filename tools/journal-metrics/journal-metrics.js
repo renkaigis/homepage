@@ -23,6 +23,7 @@
     updatedLabel: document.getElementById("jm-updated-label"),
     jumpNature: document.getElementById("jm-jump-nature"),
     popover: document.getElementById("jm-popover"),
+    popoverContent: document.getElementById("jm-popover-content"),
     popoverBackdrop: document.getElementById("jm-popover-backdrop"),
     presetButtons: Array.from(document.querySelectorAll("[data-preset]")),
     sortButtons: Array.from(document.querySelectorAll(".jm-sort-btn")),
@@ -47,6 +48,8 @@
 
   let currentFiltered = data.slice();
   const dataById = new Map(data.map((item) => [String(item.id), item]));
+  const indexCodes = new Set(data.flatMap(getItemIndexes));
+  const shortCodes = new Set(data.flatMap((item) => item.aliases || []).filter((alias) => /^[A-Z]{2,3}$/.test(alias)));
   let activeJournalId = null;
   let activeTriggerEl = null;
   let repositionRaf = 0;
@@ -145,7 +148,11 @@
   function matchesQuery(item, rawQuery) {
     const q = rawQuery.trim().toLowerCase();
     if (!q) return true;
+    // Match initials like WR without also returning WRR.
+    const code = q.toUpperCase();
+    if (shortCodes.has(code) && !indexCodes.has(code)) return item.aliases?.includes(code);
     const tokens = q.split(/\s+/).filter(Boolean);
+    const indexes = getItemIndexes(item);
     const haystack = [
       item.name,
       item.subject,
@@ -153,13 +160,17 @@
       item.xinrui,
       item.oa,
       item.oaNote || "",
-      ...getItemIndexes(item),
+      ...indexes,
       item.group === "nature" ? "nature 子刊" : "",
       ...(Array.isArray(item.aliases) ? item.aliases : []),
     ]
       .join(" ")
       .toLowerCase();
-    return tokens.every((tok) => haystack.includes(tok));
+    // SCIE must match the index, not the first letters of "Science".
+    return tokens.every((tok) => {
+      const index = tok.toUpperCase();
+      return indexCodes.has(index) ? indexes.includes(index) : haystack.includes(tok);
+    });
   }
 
   function compareItems(a, b, sortKey) {
@@ -297,7 +308,7 @@
           </span>
         </th>
         <td class="jm-col-subject">${escapeHtml(item.subject)}</td>
-        <td class="jm-if-current"><span class="jm-if-main">${formatIf(item.if25)}</span>${deltaHtml}</td>
+        <td class="jm-if-current"><span class="jm-if-main">${formatIf(item.if25)}</span><span class="jm-if-change">${deltaHtml}</span></td>
         <td class="jm-tier-cell">${renderTierCell(item.cas)}</td>
         <td class="jm-tier-cell">${renderTierCell(item.xinrui)}</td>
         <td class="jm-oa-cell">${renderOaCell(item)}</td>
@@ -405,6 +416,9 @@
         dir = state.sort === "name-asc" ? "asc" : "desc";
       }
       btn.dataset.active = active ? "true" : "false";
+      const th = btn.closest("th");
+      if (active) th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
       if (icon) {
         icon.className = "jm-sort-icon fa-solid " + (
           !active ? "fa-sort" : dir === "asc" ? "fa-sort-up" : "fa-sort-down"
@@ -497,20 +511,24 @@
 
     if (!filtered.length) {
       closePopover();
+      if (els.jumpNature) els.jumpNature.hidden = true;
       els.tbody.innerHTML = `
         <tr>
           <td colspan="8" class="jm-empty-cell">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <p>没有符合当前组合条件的期刊，请尝试放宽筛选或清空关键词。</p>
-            <button type="button" class="jm-btn" id="jm-empty-reset">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-              <span>重置全部筛选</span>
-            </button>
+            <div class="jm-empty-content">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <p>没有符合当前组合条件的期刊，请尝试放宽筛选或清空关键词。</p>
+              <button type="button" class="jm-btn" id="jm-empty-reset">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>重置全部筛选</span>
+              </button>
+            </div>
           </td>
         </tr>
       `;
       const emptyBtn = document.getElementById("jm-empty-reset");
       if (emptyBtn) emptyBtn.addEventListener("click", resetAll);
+      scheduleStickyHeadSync(true);
       return;
     }
 
@@ -755,7 +773,7 @@
     const ifBarsHtml = ifHistory
       .map((entry, idx) => {
         const hasNum = typeof entry.value === "number";
-        const pct = hasNum ? Math.max(12, Math.round((entry.value / maxIf) * 100)) : 0;
+        const pct = hasNum ? (entry.value / maxIf) * 100 : 0;
         return `
           <div class="jm-pop-if-row${idx === 0 ? " is-latest" : ""}">
             <span class="jm-pop-year">${escapeHtml(entry.year)}</span>
@@ -792,21 +810,18 @@
       : "";
 
     return `
-      <div class="jm-pop-head">
+      <header class="jm-pop-head">
         <div class="jm-pop-kicker-row">
           <span class="jm-pop-subject">${escapeHtml(item.subject)}</span>
           ${natureHtml}
           ${aliasesHtml}
         </div>
-        <button type="button" class="jm-pop-close" id="jm-popover-close" aria-label="关闭期刊详情卡片">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </div>
-      <h3 class="jm-pop-title" id="jm-popover-title" lang="en">${escapeHtml(item.name)}</h3>
+        <h3 class="jm-pop-title" id="jm-popover-title" lang="en">${escapeHtml(item.name)}</h3>
+      </header>
 
       <div class="jm-pop-section">
         <div class="jm-pop-sec-head">
-          <span>影响因子 · Impact Factor</span>
+          <span>影响因子 <span lang="en">Impact Factor</span></span>
           <small>${ifHistory.length} 年记录</small>
         </div>
         <div class="jm-pop-if-grid">
@@ -825,7 +840,7 @@
 
       <div class="jm-pop-section">
         <div class="jm-pop-sec-head">
-          <span>期刊分区 · Rankings</span>
+          <span>期刊分区 <span lang="en">Rankings</span></span>
           <small>历年记录</small>
         </div>
         <div class="jm-pop-rank-grid">
@@ -873,43 +888,47 @@
 
   function positionPopover() {
     if (!els.popover || els.popover.hidden || !activeTriggerEl) return;
-    const vw = window.innerWidth;
+    const vw = document.documentElement.clientWidth;
     const vh = window.innerHeight;
-    const isMobileSheet = vw <= 640;
+    const isMobileSheet = window.innerWidth <= 640;
+    els.popover.setAttribute("aria-modal", String(isMobileSheet));
+    els.popoverContent.style.removeProperty("max-height");
+    els.popover.classList.remove("is-compact");
 
     if (isMobileSheet) {
       els.popover.dataset.placement = "sheet";
       els.popover.style.left = "";
       els.popover.style.top = "";
-      els.popover.style.removeProperty("--caret-x");
+      els.popover.style.removeProperty("--caret");
       if (els.popoverBackdrop) els.popoverBackdrop.hidden = false;
       return;
     }
 
     if (els.popoverBackdrop) els.popoverBackdrop.hidden = true;
     const rect = activeTriggerEl.getBoundingClientRect();
-    if (rect.bottom < 68 || rect.top > vh) {
+    const scroller = scrollWrap.getBoundingClientRect();
+    if (rect.bottom < 68 || rect.top > vh || rect.right < scroller.left || rect.left > scroller.right) {
       closePopover(false);
       return;
     }
 
-    const popW = els.popover.offsetWidth || 400;
-    const popH = els.popover.offsetHeight || 320;
+    // Measure the desktop card after leaving the mobile sheet layout.
+    els.popover.dataset.placement = "bottom";
+    const popW = els.popover.offsetWidth;
     const margin = 14;
-    const topSafe = 78;
+    const topSafe = siteHeader.getBoundingClientRect().bottom + 9;
+    const left = Math.max(margin, Math.min(rect.left, vw - popW - margin));
+    const spaceBelow = vh - rect.bottom - margin - 10;
+    const spaceAbove = rect.top - topSafe - 10;
+    const fullHeight = els.popover.offsetHeight;
+    const above = spaceBelow < fullHeight && spaceAbove > spaceBelow;
+    const placement = above ? "top" : "bottom";
 
-    let left = Math.max(margin, Math.min(rect.left, vw - popW - margin));
-    const spaceBelow = vh - rect.bottom - margin;
-    const spaceAbove = rect.top - topSafe;
-
-    let placement = "bottom";
-    let top = rect.bottom + 10;
-    if (spaceBelow < popH + 12 && spaceAbove > spaceBelow) {
-      placement = "top";
-      top = Math.max(topSafe, rect.top - popH - 10);
-    } else if (top + popH > vh - margin) {
-      top = Math.max(topSafe, vh - popH - margin);
-    }
+    // Tighten spacing before resorting to scrolling inside the card.
+    const available = above ? spaceAbove : spaceBelow;
+    els.popover.classList.toggle("is-compact", available < fullHeight);
+    els.popoverContent.style.maxHeight = Math.max(0, available) + "px";
+    const top = above ? rect.top - els.popover.offsetHeight - 10 : rect.bottom + 10;
 
     const anchorCenter = rect.left + Math.min(rect.width * 0.35, 110);
     const caretX = Math.max(24, Math.min(anchorCenter - left, popW - 24));
@@ -917,7 +936,7 @@
     els.popover.dataset.placement = placement;
     els.popover.style.left = `${Math.round(left)}px`;
     els.popover.style.top = `${Math.round(top)}px`;
-    els.popover.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+    els.popover.style.setProperty("--caret", `${Math.round(caretX)}px`);
   }
 
   function openPopover(journalId, triggerEl) {
@@ -938,7 +957,8 @@
     if (row) row.classList.add("is-selected-row");
     triggerEl.setAttribute("aria-expanded", "true");
 
-    els.popover.innerHTML = renderPopoverContent(item);
+    els.popoverContent.innerHTML = renderPopoverContent(item);
+    els.popoverContent.scrollTop = 0;
     els.popover.hidden = false;
     positionPopover();
     requestAnimationFrame(() => {
@@ -947,9 +967,8 @@
       }
     });
 
-    const closeBtn = document.getElementById("jm-popover-close");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => closePopover(true));
+    if (!els.popover.hidden && (els.popover.dataset.placement === "sheet" || triggerEl.matches(":focus-visible"))) {
+      els.popoverContent.focus({ preventScroll: true });
     }
   }
 
@@ -979,7 +998,9 @@
   }
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && activeJournalId) {
+    if (!activeJournalId) return;
+    // Restore the trigger before Tab moves to the next or previous journal.
+    if (event.key === "Tab" || event.key === "Escape") {
       closePopover(true);
     }
   });

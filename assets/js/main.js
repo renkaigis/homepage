@@ -28,7 +28,7 @@ const paperDetails = {
   },
   "second-dimension-outliers": {
     title: "Second-dimension outliers for spatial prediction",
-    authors: "Ren, K., Song, Y.*, Yu, Q.*",
+    authors: "Kai Ren, Yongze Song*, Qiang Yu*",
     venue: "International Journal of Geographical Information Science, 2026",
     image: "image/paper/2025-ijgis-sdo/2025-ijgis-sdo-m.jpg",
     abstract:
@@ -70,7 +70,7 @@ const paperDetails = {
   },
   "aerosol-unmixing": {
     title:
-      "A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols",
+      "A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa",
     authors:
       "Longshan Yang, Peng Luo*, Zehua Zhang, Yongze Song*, Kai Ren, Ce Zhang, Joseph Awange, Peter M. Atkinson, Liqiu Meng",
     venue: "International Journal of Applied Earth Observation and Geoinformation, 2024",
@@ -94,8 +94,7 @@ const paperDetails = {
     doi: "https://doi.org/10.1016/j.jag.2024.104004",
     pdf: "#",
     code: "#",
-    data: "#",
-    readMore: "details/papers/2024-jag-xueyuan-oasisation/"
+    data: "#"
   }
 };
 
@@ -140,7 +139,7 @@ const projectDetails = {
     projectNumberLabel: "项目编号 / Project No.",
     period: "2027.01–2028.12",
     periodLabel: "研究周期 / Period",
-    topic: "极端气候扰动下稻麦生产空间韧性的地理空间智能诊断与模拟研究",
+    topic: "极端气候扰动下稻麦生产空间韧性的<wbr>地理空间智能诊断与模拟研究",
     topicEn:
       "Geospatial-intelligence diagnosis and simulation of the spatial resilience of rice–wheat production under extreme climate disturbance",
     topicLabel: "课题名称 / Research Topic",
@@ -501,30 +500,13 @@ function activeTheme() {
 
 function updateThemeButtons() {
   const isDark = activeTheme() === "dark";
-  const label = isChinesePage() ? (isDark ? "浅色" : "夜间") : isDark ? "Light" : "Dark";
   const title = isChinesePage()
-    ? isDark
-      ? "切换浅色模式"
-      : "切换夜间模式"
-    : isDark
-      ? "Switch to light mode"
-      : "Switch to dark mode";
+    ? (isDark ? "切换到日间模式" : "切换到夜间模式")
+    : (isDark ? "Switch to light mode" : "Switch to dark mode");
 
   document.querySelectorAll(".theme-toggle").forEach((button) => {
-    const icon = button.querySelector("i");
-    const text = button.querySelector(".theme-toggle-label");
-
     button.setAttribute("aria-pressed", isDark.toString());
-    button.setAttribute("aria-label", title);
-    button.setAttribute("title", title);
-
-    if (icon) {
-      icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-    }
-
-    if (text) {
-      text.textContent = label;
-    }
+    button.title = title;
   });
 }
 
@@ -545,7 +527,6 @@ function setupThemeToggle() {
       updateThemeButtons();
     });
   });
-
 }
 
 function setCurrentYear() {
@@ -616,29 +597,10 @@ function setupNavigation() {
   });
 }
 
-function openDialog(dialog, titleNode, contentNode, title, html, featuredCategory = "") {
-  dialog.classList.toggle("featured-project-dialog", Boolean(featuredCategory));
-
-  if (featuredCategory) {
-    const [primaryTitle, translatedTitle] = title.split(" | ");
-    const category = document.createElement("span");
-    const primary = document.createElement("span");
-    category.className = "dialog-title-category";
-    category.textContent = featuredCategory;
-    primary.className = "dialog-title-primary";
-    primary.textContent = primaryTitle;
-    titleNode.replaceChildren(category, primary);
-
-    if (translatedTitle) {
-      const translation = document.createElement("span");
-      translation.className = "dialog-title-translation";
-      translation.textContent = translatedTitle;
-      titleNode.append(translation);
-    }
-  } else {
-    titleNode.textContent = title;
-  }
-
+function openDialog(dialog, contentNode, html, project = null) {
+  dialog.classList.remove("dialog-image-expanded");
+  dialog.classList.toggle("project-dialog", Boolean(project));
+  dialog.classList.toggle("featured-project-dialog", Boolean(project?.projectNumber));
   contentNode.innerHTML = html;
 
   if (typeof dialog.showModal === "function") {
@@ -646,12 +608,13 @@ function openDialog(dialog, titleNode, contentNode, title, html, featuredCategor
   } else {
     dialog.setAttribute("open", "");
   }
+  dialog.scrollTop = 0;
 }
 
 function optionalPaperLinks(paper, text) {
   const doiLink =
     paper.doi && paper.doi !== "#"
-      ? `<a href="${paper.doi}" target="_blank" rel="noreferrer">${text.doi}</a>`
+      ? `<a href="${paper.doi}" target="_blank" rel="noreferrer">${text.doi}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
       : "";
 
   const supportingLinks = [
@@ -668,7 +631,12 @@ function optionalPaperLinks(paper, text) {
     })
     .join("");
 
-  return `${doiLink}${supportingLinks}`;
+  const detailsLink =
+    paper.readMore && paper.readMore !== "#"
+      ? `<a class="dialog-primary-link" href="${sitePath(paper.readMore)}">${text.readMore}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`
+      : "";
+
+  return `${doiLink}${supportingLinks}${detailsLink}`;
 }
 
 function optionalProjectLink(project, text) {
@@ -694,7 +662,7 @@ function optionalProjectActions(project, text) {
     return "";
   }
 
-  return `<div class="dialog-links dialog-actions" aria-label="Project links">${actions}</div>`;
+  return `<div class="dialog-actions" aria-label="Project links">${actions}</div>`;
 }
 
 function projectMetadata(project) {
@@ -715,29 +683,50 @@ function projectMetadata(project) {
       ${project.topic || project.topicEn ? `
         <div class="project-dialog-topic">
           <div class="project-dialog-topic-label">${project.topicLabel || "Research Topic"}</div>
-          ${project.topic ? `<p class="project-dialog-topic-primary">${project.topic}</p>` : ""}
-          ${project.topicEn ? `<p class="project-dialog-topic-translation">${project.topicEn}</p>` : ""}
+          ${project.topic ? `<p class="project-dialog-topic-primary" lang="zh-Hans">${project.topic}</p>` : ""}
+          ${project.topicEn ? `<p class="project-dialog-topic-translation" lang="en">${project.topicEn}</p>` : ""}
         </div>
       ` : ""}
     `;
   }
 
   return `
-    ${project.period ? `<p><strong>${project.periodLabel || "Period"}:</strong> ${project.period}</p>` : ""}
+    ${project.period ? `<p class="project-dialog-period"><i class="fa-regular fa-calendar" aria-hidden="true"></i><strong>${project.periodLabel || "Period"}:</strong> ${project.period}</p>` : ""}
     ${project.topic ? `<p><strong>${project.topicLabel || "Research Topic"}:</strong> ${project.topic}</p>` : ""}
     ${project.topicEn ? `<p class="dialog-translation">${project.topicEn}</p>` : ""}
   `;
 }
 
+function dialogImage(src, alt = "") {
+  return `
+    <button class="dialog-image-toggle" type="button" aria-label="${isChinesePage() ? "放大图片" : "Zoom image"}" aria-pressed="false">
+      <img class="dialog-hero-image" src="${sitePath(src)}" alt="${alt}" />
+    </button>
+  `;
+}
+
+function projectHeading(project) {
+  const [title, translation] = project.title.split(" | ");
+  const icon = project.projectNumber ? '<i class="fa-solid fa-building-columns" aria-hidden="true"></i>' : "";
+  return `
+    <h2 id="paper-dialog-title">
+      <span class="dialog-title-category">${icon}${project.category}</span>
+      <span class="dialog-title-primary">${title}</span>
+      ${translation ? `<span class="dialog-title-translation">${translation}</span>` : ""}
+    </h2>
+  `;
+}
+
 function renderProjectDialogMedia(project) {
+  const zoomLabel = isChinesePage() ? "放大图片" : "Zoom image";
   if (Array.isArray(project.images) && project.images.length > 1) {
     const slides = project.images
       .map(
         (img, idx) => `
           <figure class="dialog-carousel-slide" data-slide-index="${idx}">
-            <div class="dialog-carousel-stage">
+            <button class="dialog-image-toggle" type="button" aria-label="${zoomLabel}" aria-pressed="false" tabindex="${idx === 0 ? 0 : -1}">
               <img src="${sitePath(img.src)}" alt="${img.alt || ""}" loading="eager" />
-            </div>
+            </button>
             ${img.caption ? `<figcaption class="dialog-carousel-caption">${img.caption}</figcaption>` : ""}
           </figure>
         `
@@ -753,23 +742,24 @@ function renderProjectDialogMedia(project) {
       .join("");
 
     return `
-      <div class="dialog-carousel" data-carousel tabindex="0" aria-roledescription="carousel" aria-label="Project gallery">
+      <div class="dialog-carousel" data-carousel tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project gallery">
         <div class="dialog-carousel-viewport">
           <div class="dialog-carousel-track" data-carousel-track>${slides}</div>
+          <span class="dialog-carousel-counter" data-carousel-counter aria-live="polite" aria-atomic="true">1 / ${project.images.length}</span>
           <button class="dialog-carousel-nav is-prev" type="button" data-carousel-prev aria-label="Previous image">
             <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
           </button>
           <button class="dialog-carousel-nav is-next" type="button" data-carousel-next aria-label="Next image">
             <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
           </button>
-          <span class="dialog-carousel-counter" data-carousel-counter>1 / ${project.images.length}</span>
         </div>
-        <div class="dialog-carousel-dots" role="tablist" aria-label="Choose image">${dots}</div>
+        <div class="dialog-carousel-dots" role="group" aria-label="Choose image">${dots}</div>
       </div>
     `;
   }
 
-  return `<img class="dialog-hero-image project-dialog-image${project.imageFit === "contain" ? " image-contain" : ""}" src="${sitePath(project.image)}" alt="" />`;
+  const alt = project.projectNumber ? "研究框架图 / Research framework" : "";
+  return dialogImage(project.image, alt);
 }
 
 function bindDialogCarousel(container) {
@@ -781,18 +771,30 @@ function bindDialogCarousel(container) {
   const nextBtn = carousel.querySelector("[data-carousel-next]");
   const counter = carousel.querySelector("[data-carousel-counter]");
   const dots = Array.from(carousel.querySelectorAll("[data-carousel-goto]"));
+  const images = carousel.querySelectorAll(".dialog-image-toggle");
   const total = dots.length;
   if (!track || total < 2) return;
 
   let current = 0;
 
+  // Let a certificate or portrait use the available height instead of a landscape slot.
+  const fitSlide = () => {
+    const image = images[current].querySelector("img");
+    if (image.naturalWidth) {
+      carousel.style.setProperty("--slide-aspect", `${image.naturalWidth} / ${image.naturalHeight}`);
+    }
+  };
+  track.addEventListener("load", fitSlide, true);
+
   const updateIndicators = (idx) => {
     current = Math.max(0, Math.min(total - 1, idx));
+    fitSlide();
     if (counter) counter.textContent = `${current + 1} / ${total}`;
     dots.forEach((dot, i) => {
       const active = i === current;
       dot.classList.toggle("is-active", active);
       dot.setAttribute("aria-current", active ? "true" : "false");
+      images[i].tabIndex = active ? 0 : -1;
     });
     if (prevBtn) prevBtn.disabled = current === 0;
     if (nextBtn) nextBtn.disabled = current === total - 1;
@@ -801,7 +803,7 @@ function bindDialogCarousel(container) {
   const goTo = (idx) => {
     const target = Math.max(0, Math.min(total - 1, idx));
     const slideW = track.clientWidth || 1;
-    track.scrollTo({ left: target * slideW, behavior: "smooth" });
+    track.scrollTo({ left: target * slideW });
     updateIndicators(target);
   };
 
@@ -839,13 +841,41 @@ function bindDialogCarousel(container) {
   updateIndicators(0);
 }
 
+function fitPaperColumns(dialog) {
+  const citation = dialog.querySelector(".paper-citation");
+  // Hidden content (including image zoom) and single-column layouts need no sizing.
+  if (!citation?.offsetWidth || citation.offsetWidth === dialog.clientWidth) return;
+
+  const abstract = dialog.querySelector(".paper-abstract");
+  let low = 38;
+  let high = 68;
+  let best;
+
+  // Widening the citation shortens it and lengthens the abstract. Search for
+  // the crossover in at most five layouts, keeping the shortest overall row.
+  while (low <= high) {
+    const width = Math.floor((low + high) / 2);
+    dialog.style.setProperty("--paper-citation-width", width + "%");
+    const left = citation.offsetHeight;
+    const right = abstract.offsetHeight;
+    const height = Math.max(left, right);
+    const gap = Math.abs(left - right);
+    if (!best || height < best.height || (height === best.height && gap < best.gap)) {
+      best = { width, height, gap };
+    }
+    if (left === right) break;
+    if (left > right) low = width + 1;
+    else high = width - 1;
+  }
+  dialog.style.setProperty("--paper-citation-width", best.width + "%");
+}
+
 function setupDetailDialog() {
   const dialog = document.querySelector("#paper-dialog");
-  const title = document.querySelector("#paper-dialog-title");
   const content = document.querySelector("#paper-dialog-content");
   const closeButton = document.querySelector(".dialog-close");
 
-  if (!dialog || !title || !content) {
+  if (!dialog || !content) {
     return;
   }
 
@@ -853,32 +883,57 @@ function setupDetailDialog() {
   const papers = isChinesePage() ? { ...paperDetails, ...paperDetailsZh } : paperDetails;
   const projects = isChinesePage() ? { ...projectDetails, ...projectDetailsZh } : projectDetails;
 
-  document.querySelectorAll("[data-paper]").forEach((card) => {
-    card.addEventListener("click", () => {
-      const paper = papers[card.dataset.paper];
+  const paperTriggers = document.querySelectorAll("[data-paper]");
+  if (paperTriggers.length) {
+    let frame;
+    const scheduleFit = () => {
+      if (!dialog.open || dialog.classList.contains("project-dialog")) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => fitPaperColumns(dialog));
+    };
+    window.addEventListener("resize", scheduleFit);
+    document.fonts?.addEventListener("loadingdone", scheduleFit);
+  }
 
-      if (!paper) {
-        return;
+  paperTriggers.forEach((trigger) => {
+    const paper = papers[trigger.dataset.paper];
+    if (!paper) return;
+
+    const card = trigger.closest(".publication-summary-card") || trigger;
+    card.addEventListener("click", (event) => {
+      // A separate link or a drag to copy the citation should not open the preview.
+      if (event.target.closest("a")) return;
+      if (!trigger.contains(event.target)) {
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed && selection.containsNode(event.target, true)) return;
+        trigger.focus({ preventScroll: true });
       }
 
+      // Keep each name together, including the comma before an initial in "Ren, K.".
+      const authors = paper.authors
+        .split(/, (?![A-Z]\.)/)
+        .map((name) => `<span>${name.replace(/^(Kai Ren|Ren, K\.)/, "<strong>$1</strong>")}</span>`)
+        .join(", ");
       openDialog(
         dialog,
-        title,
         content,
-        paper.title,
         `
-          <img class="dialog-hero-image paper-dialog-image" src="${sitePath(paper.image)}" alt="" />
-          <div class="dialog-meta">
-            <p><strong>${text.authors}:</strong> ${paper.authors}</p>
-            <p><strong>${text.venue}:</strong> ${paper.venue}</p>
-          </div>
-          <p><strong>${text.abstract}:</strong> ${paper.abstract}</p>
-          <div class="dialog-links dialog-actions" aria-label="Publication links">
+          <div class="dialog-visual">${dialogImage(paper.image, card.querySelector("img")?.alt)}</div>
+          <header class="paper-citation" lang="en">
+            <p class="paper-venue"><span class="dialog-sr-only">${text.venue}: </span>${paper.venue}</p>
+            <h2 id="paper-dialog-title">${paper.title}</h2>
+            <p class="paper-authors"><span class="dialog-sr-only">${text.authors}: </span>${authors}</p>
+          </header>
+          <section class="paper-abstract">
+            <h3>${text.abstract}</h3>
+            <p>${paper.abstract}</p>
+          </section>
+          <div class="paper-resources" role="group" aria-label="${isChinesePage() ? "论文链接" : "Publication links"}">
             ${optionalPaperLinks(paper, text)}
-            <a class="dialog-primary-link" href="${sitePath(paper.readMore)}">${text.readMore}</a>
           </div>
         `
       );
+      fitPaperColumns(dialog);
     });
   });
 
@@ -892,33 +947,54 @@ function setupDetailDialog() {
 
       openDialog(
         dialog,
-        title,
         content,
-        project.title,
-        project.projectNumber ? `
-          <div class="featured-project-dialog-layout">
-            <div class="featured-project-dialog-visual">
-              <img class="dialog-hero-image project-dialog-image image-contain" src="${sitePath(project.image)}" alt="研究框架图 / Research framework" />
-            </div>
-            <div class="featured-project-dialog-details">${projectMetadata(project)}</div>
+        `
+          <div class="dialog-visual">${renderProjectDialogMedia(project)}</div>
+          ${projectHeading(project)}
+          <div class="project-dialog-details">
+            ${projectMetadata(project)}
+            ${project.summary ? `<p>${project.summary}</p>` : ""}
+            ${project.summaryEn ? `<p class="dialog-translation">${project.summaryEn}</p>` : ""}
+            ${project.methods ? `<p class="project-dialog-methods"><strong>${text.methods}:</strong> ${project.methods}</p>` : ""}
+            ${optionalProjectActions(project, text)}
           </div>
-          ${project.summary ? `<p>${project.summary}</p>` : ""}
-          ${project.summaryEn ? `<p class="dialog-translation">${project.summaryEn}</p>` : ""}
-          ${project.methods ? `<p><strong>${text.methods}:</strong> ${project.methods}</p>` : ""}
-          ${optionalProjectActions(project, text)}
-        ` : `
-          ${renderProjectDialogMedia(project)}
-          <p class="card-meta">${project.category}</p>
-          ${projectMetadata(project)}
-          ${project.summary ? `<p>${project.summary}</p>` : ""}
-          ${project.summaryEn ? `<p class="dialog-translation">${project.summaryEn}</p>` : ""}
-          ${project.methods ? `<p><strong>${text.methods}:</strong> ${project.methods}</p>` : ""}
-          ${optionalProjectActions(project, text)}
         `,
-        project.projectNumber ? project.category : ""
+        project
       );
       bindDialogCarousel(content);
     });
+  });
+
+  function setImageZoom(expanded, event) {
+    const image = content.querySelector('.dialog-image-toggle:not([tabindex="-1"]) img');
+    const rect = image.getBoundingClientRect();
+    const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+    const y = event?.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+    dialog.classList.toggle("dialog-image-expanded", expanded);
+    if (!expanded) fitPaperColumns(dialog);
+    content.querySelectorAll(".dialog-image-toggle").forEach((button) => {
+      button.setAttribute("aria-pressed", String(expanded));
+      if (expanded) {
+        // Center the point of interest, or the image center for keyboard activation.
+        const active = button === image.parentElement;
+        button.scrollLeft = button.scrollWidth * (active ? x : 0.5) - button.clientWidth / 2;
+        button.scrollTop = button.scrollHeight * (active ? y : 0.5) - button.clientHeight / 2;
+      }
+    });
+    dialog.scrollTop = 0;
+  }
+
+  content.addEventListener("click", (event) => {
+    if (event.target.closest(".dialog-image-toggle")) {
+      setImageZoom(!dialog.classList.contains("dialog-image-expanded"), event);
+    }
+  });
+
+  dialog.addEventListener("cancel", (event) => {
+    if (dialog.classList.contains("dialog-image-expanded")) {
+      event.preventDefault();
+      setImageZoom(false);
+    }
   });
 
   closeButton?.addEventListener("click", () => {
@@ -930,6 +1006,7 @@ function setupDetailDialog() {
   });
 
   dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     const clickedOutside =
       event.clientX < rect.left ||
@@ -967,6 +1044,7 @@ function setupGalleryLightbox() {
     const galleryItems = cards.map((card, idx) => {
       const figcaption = card.querySelector("figcaption");
       return {
+        isGroupPhoto: true,
         src: () => resolveMediaSrc(card.dataset.gallerySrc || ""),
         alt: card.dataset.galleryAlt || "",
         label: zh ? `合影 ${String(idx + 1).padStart(2, "0")}` : `Photo ${String(idx + 1).padStart(2, "0")}`,
@@ -1013,11 +1091,11 @@ function setupNewsPagination() {
     return;
   }
 
-  const entries = Array.from(list.children);
-  const cards = entries.filter((entry) => entry.classList.contains("note-card"));
-  const yearDividers = entries.filter((entry) => entry.classList.contains("note-year-divider"));
+  const cards = Array.from(list.querySelectorAll(".note-card"));
+  const years = Array.from(list.querySelectorAll("[data-news-year]"));
   const filterBar = document.querySelector(".news-tag-filter");
   const filterButtons = filterBar ? Array.from(filterBar.querySelectorAll("[data-filter]")) : [];
+  const entryTags = list.querySelectorAll(".note-tag[data-filter-tag]");
   const filterStatus = document.querySelector(".news-filter-status");
   const pageSize = Number.parseInt(list.dataset.pageSize || "10", 10);
   const validTags = new Set(filterButtons.map((button) => button.dataset.filter));
@@ -1027,6 +1105,11 @@ function setupNewsPagination() {
   const labelForTag = (tag) => {
     const button = filterButtons.find((item) => item.dataset.filter === tag);
     return button?.querySelector("span")?.textContent?.trim() || tag;
+  };
+
+  const showFilters = () => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    (filterBar || list).scrollIntoView({ behavior, block: "start" });
   };
 
   filterButtons.forEach((button) => {
@@ -1082,6 +1165,9 @@ function setupNewsPagination() {
     filterButtons.forEach((button) => {
       button.setAttribute("aria-pressed", (button.dataset.filter === currentTag).toString());
     });
+    entryTags.forEach((button) => {
+      button.setAttribute("aria-pressed", (button.dataset.filterTag === currentTag).toString());
+    });
 
     if (filterStatus) {
       const unit = matchingCards.length === 1 ? "post" : "posts";
@@ -1109,21 +1195,14 @@ function setupNewsPagination() {
       }
     });
 
-    yearDividers.forEach((divider) => {
-      const year = divider.dataset.newsYear || divider.textContent.trim().slice(0, 4);
-      const matchingInYear = matchingCards.filter((card) => {
-        const date = card.querySelector(".note-date");
-        return date?.dateTime?.startsWith(year);
-      }).length;
-      const visibleInYear = matchingCards.some((card) => {
-        const date = card.querySelector(".note-date");
-        return visibleCards.has(card) && date?.dateTime?.startsWith(year);
-      });
-
-      divider.hidden = !visibleInYear;
-      const countLabel = divider.querySelector("small");
+    years.forEach((year) => {
+      const matching = matchingCards.filter((card) => year.contains(card));
+      const shown = matching.filter((card) => visibleCards.has(card)).length;
+      year.hidden = !shown;
+      const countLabel = year.querySelector(".note-year-divider small");
       if (countLabel) {
-        countLabel.textContent = `${matchingInYear} ${matchingInYear === 1 ? "update" : "updates"}`;
+        const count = shown < matching.length ? `${shown} of ${matching.length}` : shown;
+        countLabel.textContent = `${count} ${matching.length === 1 ? "update" : "updates"}`;
       }
     });
 
@@ -1153,7 +1232,7 @@ function setupNewsPagination() {
         currentPage = page;
         render({ animate: true });
         syncUrl();
-        list.scrollIntoView({ behavior: "smooth", block: "start" });
+        showFilters();
       });
 
       return button;
@@ -1239,10 +1318,8 @@ function setupNewsPagination() {
     syncUrl();
 
     if (scrollToFilter && filterBar) {
-      const rect = filterBar.getBoundingClientRect();
-      if (rect.top < 72) {
-        filterBar.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      filterBar.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+      if (filterBar.getBoundingClientRect().top < 72) showFilters();
     }
   };
 
@@ -1252,12 +1329,8 @@ function setupNewsPagination() {
     });
   });
 
-  list.querySelectorAll(".note-tag[data-filter-tag]").forEach((tagPill) => {
-    tagPill.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      selectTag(tagPill.dataset.filterTag || "all", true);
-    });
+  entryTags.forEach((button) => {
+    button.addEventListener("click", () => selectTag(button.dataset.filterTag || "all", true));
   });
 
   render();
@@ -1462,6 +1535,7 @@ function getStudioFigureViewer() {
     const src = item.src();
     const alt = item.alt || "";
 
+    dialog.classList.toggle("is-group-photo", Boolean(item.isGroupPhoto));
     setZoom(false);
     if (img) {
       img.src = src;
@@ -1676,11 +1750,11 @@ function setupJustifiedPhotoGrids() {
 
 const newsTimelinePosts = [
   {
-    path: "news/posts/20260611-papers-2026/",
+    path: "news/posts/20261225-papers-2026/",
     date: "25 Dec 2026",
     category: "Publication News · Journal Articles",
     title: "Journal Publications in 2026",
-    thumb: "news/posts/20260611-papers-2026/2026-ijgis-soh-00.jpg"
+    thumb: "news/posts/20261225-papers-2026/2026-ijgis-soh-00.jpg"
   },
   {
     path: "tools/journal-metrics/",

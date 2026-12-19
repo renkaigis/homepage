@@ -11,9 +11,11 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210h" />
-  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210g"></script>
-  <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=reading-v1" />
+  <link rel="stylesheet" href="../../../assets/css/articles.css?v=annual-2" />
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
+  <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+  <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
 </head>
 
 <body class="note-showcase-page">
@@ -33,204 +35,147 @@
             aria-hidden="true"></i><span>Projects</span></a>
         <a href="../../" aria-current="page"><i class="fa-solid fa-newspaper"
             aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
   <main id="main">
-    <article class="note-article shell">
+    <article class="note-article annual-report shell">
       <div class="paper-topbar">
-          <a class="paper-back-crumb" href="../../">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            <span>Back to news</span>
+        <a class="paper-back-crumb" href="../../">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to news</span>
+        </a>
+        <div class="annual-date">
+          <a class="note-tag" data-filter-tag="annual-summary" href="../../../news/?tag=annual-summary" title="Browse posts in this category">
+            <svg width="15" height="15" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#calendar-check"/></svg>
+            Annual Review
           </a>
-          <span class="paper-venue-stamp">Publication News</span>
+          <time class="paper-post-date" datetime="2025-11-25">25 November 2025</time>
         </div>
-      <header class="note-article-header">
-        <div class="note-article-hero">
-          <div class="note-article-hero-copy">
-            <div class="paper-hero-dateline">
-                <p class="about-kicker">Publication News</p>
-                <time class="paper-post-date" datetime="2025-11-25">
-                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                  <span>25 November 2025</span>
-                </time>
-              </div>
-            <h1>Journal Publications in 2025</h1>
-            <p class="lead narrow">
-              A record of my first-author and co-authored journal publications in 2025.
-            </p>
-          </div>
-          <figure class="note-article-cover">
-            <img src="2025-two-papers_00.jpg" alt="Two 2025 journal papers cover" loading="lazy" />
-          </figure>
-        </div>
-        <dl class="note-meta">
+        <nav class="annual-years" aria-label="Annual Review years">
+          <span aria-current="page">2025</span>
+          <a href="../20261225-papers-2026/">2026</a>
+        </nav>
+      </div>
+
+      <header class="annual-masthead">
+        <h1>Journal Publications <em>in 2025</em></h1>
+        <p>A record of my first-author and co-authored journal publications in 2025.</p>
+        <nav class="annual-index" aria-label="Publications in 2025">
           <div>
-            <dt>Paper 1</dt>
-            <dd>IJGIS, November 2025</dd>
+            <span><b>2</b> First-author papers</span>
+            <a href="#ijgis">IJGIS <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            <a href="#grs">GRS <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
           </div>
-          <div>
-            <dt>Paper 2</dt>
-            <dd>GRS, July 2025</dd>
-          </div>
-          <div>
-            <dt>Record</dt>
-            <dd>2 first-author · 1 co-authored</dd>
-          </div>
-        </dl>
+          <a href="#coauthored-papers"><b>1</b> Co-authored paper <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        </nav>
+        <svg class="annual-landscape" viewBox="0 0 1440 176" aria-hidden="true" focusable="false">
+          <use href="../../../assets/css/annual-fields.svg#harvest"/>
+        </svg>
       </header>
 
-      <div class="note-article-layout">
-        <div class="note-content">
-          <div class="publication-note-stack">
-            <section class="publication-note-paper publication-note-paper-ijgis" id="ijgis">
-              <header class="publication-note-paper-header">
-                <span class="publication-note-index" aria-hidden="true">01</span>
-                <div class="publication-note-journal">
-                  <span>IJGIS</span>
-                  <strong>International Journal of Geographical Information Science</strong>
-                </div>
-                <span class="publication-note-if">IF = 5.9</span>
-              </header>
-
-              <h2>Second-dimension outliers for spatial prediction</h2>
-              <p class="publication-note-summary">
-                Introduces second-dimension outliers (SDO) to capture local spatial anomaly context and improve
-                wheat-production prediction across Australia.
-              </p>
-
-              <div class="publication-note-citation">
-                <strong>Citation</strong>
-                <p>
-                  <strong>Ren, K.</strong>, Song, Y.*, Yu, Q.*, 2025. Second-dimension outliers
-                  for spatial prediction.
-                  <em>International Journal of Geographical Information Science</em>, 40(6), 1915–1942.
-                </p>
-              </div>
-
-              <figure class="publication-note-figure">
-                <a href="../../../details/papers/2026-ijgis-kai-sdo/"
-                  aria-label="View details for Second-dimension outliers for spatial prediction">
-                  <img src="Fig-SDO.jpg" alt="Research figures from the second-dimension outliers paper"
-                    loading="lazy" />
-                </a>
-                <figcaption>Selected results from the SDO study.</figcaption>
-              </figure>
-
-              <div class="publication-note-actions">
-                <a class="publication-note-action publication-note-action-primary"
-                  href="../../../details/papers/2026-ijgis-kai-sdo/">
-                  View paper details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-                <a class="publication-note-action" href="https://doi.org/10.1080/13658816.2025.2580414" target="_blank"
-                  rel="noreferrer">
-                  DOI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a class="publication-note-action publication-note-action-tutorial" href="https://heterra.org/"
-                  target="_blank" rel="noreferrer" aria-label="Tutorial for the SDO paper">
-                  <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
-                  Tutorial <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              </div>
-            </section>
-
-            <section class="publication-note-paper publication-note-paper-grs" id="grs">
-              <header class="publication-note-paper-header">
-                <span class="publication-note-index" aria-hidden="true">02</span>
-                <div class="publication-note-journal">
-                  <span>GRS</span>
-                  <strong>GIScience &amp; Remote Sensing</strong>
-                </div>
-                <span class="publication-note-if">IF = 6.8</span>
-              </header>
-
-              <h2>Identifying climate and environmental determinants of spatial disparities in wheat production using a
-                geospatial machine learning model</h2>
-              <p class="publication-note-summary">
-                Combines hotspot detection, GOZH, and machine learning to identify the climate, environmental, and soil
-                controls behind spatial disparities in Australian wheat production.
-              </p>
-
-              <div class="publication-note-citation">
-                <strong>Citation</strong>
-                <p>
-                  <strong>Ren, K.</strong>, Song, Y.*, Li, L., Mancini, F., Xiao, Z., Zhang, X., Qu, R., Yu,
-                  Q.*, 2025.
-                  Identifying climate and environmental determinants of spatial disparities in wheat production using a
-                  geospatial machine learning model.
-                  <em>GIScience &amp; Remote Sensing</em>, 62(1), 2533487.
-                </p>
-              </div>
-
-              <figure class="publication-note-figure">
-                <a href="../../../details/papers/2025-grs-kai-gozh-wheat/"
-                  aria-label="View details for the geospatial machine learning wheat-production paper">
-                  <img src="Fig-GOZH.jpg"
-                    alt="Research figures from the geospatial machine learning wheat-production paper" loading="lazy" />
-                </a>
-                <figcaption>Selected results from the GOZH study.</figcaption>
-              </figure>
-
-              <div class="publication-note-actions">
-                <a class="publication-note-action publication-note-action-primary"
-                  href="../../../details/papers/2025-grs-kai-gozh-wheat/">
-                  View paper details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-                <a class="publication-note-action" href="https://doi.org/10.1080/15481603.2025.2533487" target="_blank"
-                  rel="noreferrer">
-                  DOI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              </div>
-            </section>
-
-            <section class="publication-note-paper publication-note-coauthored" id="coauthored-papers">
-              <header class="publication-note-paper-header">
-                <span class="publication-note-index" aria-hidden="true">03</span>
-                <div class="publication-note-journal">
-                  <span>Co-authored</span>
-                  <strong>Collaborative Journal Publication in 2025</strong>
-                </div>
-                <span class="publication-note-if">1 Paper</span>
-              </header>
-
-              <h2>Co-authored Publication</h2>
-              <p class="publication-note-summary">
-                Collaborative journal article published in 2025 on surface urban heat island footprint modeling.
-              </p>
-
-              <ol class="publication-list">
-                <li>Yang, X., Song, Y., Yoo, C., <strong>Ren, K.</strong>, Wu, P., 2025. <span
-                    class="publication-title">Irregular anisotropy in surface urban heat island footprint</span>.
-                  <em>Sustainable Cities and Society</em>, p.106779.
-                  <a class="publication-details-link" href="../../../details/papers/2025-scs-xinyue-suhi-footprint/"
-                    aria-label="Details: Irregular anisotropy in surface urban heat island footprint">Details</a>
-                  <a class="publication-doi" href="https://doi.org/10.1016/j.scs.2025.106779" target="_blank"
-                    rel="noreferrer">DOI</a>
-                </li>
-              </ol>
-
-              <div class="publication-note-actions">
-                <a class="publication-note-action" href="../../../publications/">
-                  Full publications list <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </section>
+      <div class="annual-papers">
+        <section class="annual-study" id="ijgis" aria-labelledby="ijgis-title">
+          <header class="annual-journal">
+            <strong>IJGIS</strong>
+            <cite>International Journal of Geographical Information Science</cite>
+            <span class="annual-month">November 2025</span>
+            <span class="annual-if">IF <b>5.9</b></span>
+          </header>
+          <div class="annual-results">
+            <h2 id="ijgis-title">Second-dimension outliers for spatial prediction</h2>
+            <figure class="annual-figure" role="button" tabindex="0" aria-label="Enlarge IJGIS research figures"
+              data-fig-src="news/posts/20251125-two-top-journal-papers-2025/Fig-SDO.jpg" data-fig-alt="Research figures from the second-dimension outliers paper" data-fig-label="IJGIS">
+              <img src="Fig-SDO.jpg" width="1160" height="810" alt="Research figures from the second-dimension outliers paper" loading="eager" />
+              <figcaption>Selected results from the SDO study. <i class="fa-solid fa-expand" aria-hidden="true"></i></figcaption>
+            </figure>
           </div>
-        </div>
+          <p class="annual-summary">Introduces second-dimension outliers (SDO) to capture local spatial anomaly context and improve wheat-production prediction across Australia.</p>
+          <footer class="annual-resources">
+            <div class="publication-note-actions">
+              <a class="publication-note-action publication-note-action-primary"
+                href="../../../details/papers/2026-ijgis-kai-sdo/">
+                <span><span class="annual-action-prefix">View paper </span>details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="publication-note-action" href="https://doi.org/10.1080/13658816.2025.2580414" target="_blank"
+                rel="noreferrer">
+                DOI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              <a class="publication-note-action publication-note-action-tutorial" href="https://heterra.org/"
+                target="_blank" rel="noreferrer" aria-label="Tutorial for the SDO paper">
+                <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                Tutorial <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+            <details class="publication-note-citation">
+              <summary>Citation</summary>
+              <p><strong>Ren, K.</strong>, Song, Y.*, Yu, Q.*, 2025. Second-dimension outliers for spatial prediction. <em>International Journal of Geographical Information Science</em>, 40(6), 1915–1942.</p>
+            </details>
+          </footer>
+        </section>
 
-        <aside class="note-toc" aria-label="Article table of contents">
-          <h2>Contents</h2>
-          <a href="#ijgis">IJGIS paper</a>
-          <a href="#grs">GRS paper</a>
-          <a href="#coauthored-papers">Co-authored paper</a>
-        </aside>
+        <section class="annual-study" id="grs" aria-labelledby="grs-title">
+          <header class="annual-journal">
+            <strong>GRS</strong>
+            <cite>GIScience &amp; Remote Sensing</cite>
+            <span class="annual-month">July 2025</span>
+            <span class="annual-if">IF <b>6.8</b></span>
+          </header>
+          <div class="annual-results">
+            <h2 id="grs-title">Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model</h2>
+            <figure class="annual-figure" role="button" tabindex="0" aria-label="Enlarge GRS research figures"
+              data-fig-src="news/posts/20251125-two-top-journal-papers-2025/Fig-GOZH.jpg" data-fig-alt="Research figures from the geospatial machine learning wheat-production paper" data-fig-label="GRS">
+              <img src="Fig-GOZH.jpg" width="1159" height="1001" alt="Research figures from the geospatial machine learning wheat-production paper" loading="lazy" />
+              <figcaption>Selected results from the GOZH study. <i class="fa-solid fa-expand" aria-hidden="true"></i></figcaption>
+            </figure>
+          </div>
+          <p class="annual-summary">Combines hotspot detection, GOZH, and machine learning to identify the climate, environmental, and soil controls behind spatial disparities in Australian wheat production.</p>
+          <footer class="annual-resources">
+            <div class="publication-note-actions">
+              <a class="publication-note-action publication-note-action-primary"
+                href="../../../details/papers/2025-grs-kai-gozh-wheat/">
+                <span><span class="annual-action-prefix">View paper </span>details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="publication-note-action" href="https://doi.org/10.1080/15481603.2025.2533487" target="_blank"
+                rel="noreferrer">
+                DOI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+            <details class="publication-note-citation">
+              <summary>Citation</summary>
+              <p><strong>Ren, K.</strong>, Song, Y.*, Li, L., Mancini, F., Xiao, Z., Zhang, X., Qu, R., Yu, Q.*, 2025. Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model. <em>GIScience &amp; Remote Sensing</em>, 62(1), 2533487.</p>
+            </details>
+          </footer>
+        </section>
       </div>
+
+      <section class="annual-collaborations" id="coauthored-papers" aria-labelledby="coauthored-heading">
+        <header>
+          <h2 id="coauthored-heading">Co-authored Publication</h2>
+          <p>Collaborative journal article published in 2025 on surface urban heat island footprint modeling.</p>
+          <a class="publication-note-action" href="../../../publications/">
+            Full publications list <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </header>
+        <ol>
+          <li>
+            <div>
+              <h3>Irregular anisotropy in surface urban heat island footprint</h3>
+              <p>Yang, X., Song, Y., Yoo, C., <strong>Ren, K.</strong>, Wu, P., 2025. <em>Sustainable Cities and Society</em>, p.106779.</p>
+            </div>
+            <div class="annual-links">
+              <a class="publication-note-action" href="../../../details/papers/2025-scs-xinyue-suhi-footprint/"
+                aria-label="Details: Irregular anisotropy in surface urban heat island footprint">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="publication-note-action" href="https://doi.org/10.1016/j.scs.2025.106779" target="_blank" rel="noreferrer">DOI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </li>
+        </ol>
+      </section>
     </article>
   </main>
 

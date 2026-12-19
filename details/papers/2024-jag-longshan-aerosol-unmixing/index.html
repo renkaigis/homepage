@@ -12,9 +12,11 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210h" />
-  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210g"></script>
-  <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=reading-v1" />
+  <link rel="stylesheet" href="../../../assets/css/articles.css?v=2" />
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
+  <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+  <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
 </head>
 
 <body class="paper-showcase-page">
@@ -33,12 +35,11 @@
         <a href="../../../projects/"><i class="fa-solid fa-diagram-project"
             aria-hidden="true"></i><span>Projects</span></a>
         <a href="../../../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -210,8 +211,8 @@
                   <span class="paper-fig-badge">Fig. 02</span>
                 </div>
                 <figcaption>
-                  <span>Figure 2. Spatial and temporal statistics on African AOD. (a) Spatial distribution of annual average AOD; (b) temporal trends of AOD by year; (c) AOD statistics by region; and (d) spatial distribution of AOD slope.</span>
-                  <span class="caption-zh">图 2. 非洲 AOD 的时空统计。(a) 年平均 AOD 的空间分布；(b) 按年份统计的 AOD 时间变化趋势；(c) 分区域 AOD 统计；(d) AOD 斜率的空间分布。</span>
+                  <span><b class="figure-number">Figure 2.</b> Spatial and temporal statistics on African AOD. (a) Spatial distribution of annual average AOD; (b) temporal trends of AOD by year; (c) AOD statistics by region; and (d) spatial distribution of AOD slope.</span>
+                  <span class="caption-zh"><b class="figure-number">图 2.</b> 非洲 AOD 的时空统计。(a) 年平均 AOD 的空间分布；(b) 按年份统计的 AOD 时间变化趋势；(c) 分区域 AOD 统计；(d) AOD 斜率的空间分布。</span>
                 </figcaption>
               </figure>
 
@@ -225,8 +226,8 @@
                   <span class="paper-fig-badge">Fig. 03</span>
                 </div>
                 <figcaption>
-                  <span>Figure 3. Spatial patterns of explanatory variables presented by the annual average values over 15 years: NO<sub>x</sub>, SO<sub>2</sub>, PM<sub>2.5</sub>, OC, VOC, BC, NDVI, EVI, LST, and precipitation.</span>
-                  <span class="caption-zh">图 3. 以 15 年年平均值表示的解释变量空间格局：NO<sub>x</sub>、SO<sub>2</sub>、PM<sub>2.5</sub>、OC、VOC、BC、NDVI、EVI、LST 和降水。</span>
+                  <span><b class="figure-number">Figure 3.</b> Spatial patterns of explanatory variables presented by the annual average values over 15 years: NO<sub>x</sub>, SO<sub>2</sub>, PM<sub>2.5</sub>, OC, VOC, BC, NDVI, EVI, LST, and precipitation.</span>
+                  <span class="caption-zh"><b class="figure-number">图 3.</b> 以 15 年年平均值表示的解释变量空间格局：NO<sub>x</sub>、SO<sub>2</sub>、PM<sub>2.5</sub>、OC、VOC、BC、NDVI、EVI、LST 和降水。</span>
                 </figcaption>
               </figure>
 
@@ -240,8 +241,8 @@
                   <span class="paper-fig-badge">Fig. 04</span>
                 </div>
                 <figcaption>
-                  <span>Figure 4. Temporal patterns of explanatory variables presented by the slope of annual values among 15 years: NO<sub>x</sub>, SO<sub>2</sub>, PM<sub>2.5</sub>, OC, VOC, BC, NDVI, EVI, LST, and precipitation.</span>
-                  <span class="caption-zh">图 4. 以 15 年年值斜率表示的解释变量时间变化格局：NO<sub>x</sub>、SO<sub>2</sub>、PM<sub>2.5</sub>、OC、VOC、BC、NDVI、EVI、LST 和降水。</span>
+                  <span><b class="figure-number">Figure 4.</b> Temporal patterns of explanatory variables presented by the slope of annual values among 15 years: NO<sub>x</sub>, SO<sub>2</sub>, PM<sub>2.5</sub>, OC, VOC, BC, NDVI, EVI, LST, and precipitation.</span>
+                  <span class="caption-zh"><b class="figure-number">图 4.</b> 以 15 年年值斜率表示的解释变量时间变化格局：NO<sub>x</sub>、SO<sub>2</sub>、PM<sub>2.5</sub>、OC、VOC、BC、NDVI、EVI、LST 和降水。</span>
                 </figcaption>
               </figure>
 
@@ -255,8 +256,8 @@
                   <span class="paper-fig-badge">Fig. 06</span>
                 </div>
                 <figcaption>
-                  <span>Figure 6. Spatial distributions of impacts of different human variables on AOD quantified using the abundance-based &Omega;, including impacts of (a) NO<sub>x</sub>, (b) SO<sub>2</sub>, (c) PM<sub>2.5</sub>, (d) OC, (e) VOC, and (f) BC.</span>
-                  <span class="caption-zh">图 6. 基于丰度的 &Omega; 量化不同人为变量对 AOD 影响的空间分布，包括 (a) NO<sub>x</sub>、(b) SO<sub>2</sub>、(c) PM<sub>2.5</sub>、(d) OC、(e) VOC 和 (f) BC 的影响。</span>
+                  <span><b class="figure-number">Figure 6.</b> Spatial distributions of impacts of different human variables on AOD quantified using the abundance-based &Omega;, including impacts of (a) NO<sub>x</sub>, (b) SO<sub>2</sub>, (c) PM<sub>2.5</sub>, (d) OC, (e) VOC, and (f) BC.</span>
+                  <span class="caption-zh"><b class="figure-number">图 6.</b> 基于丰度的 &Omega; 量化不同人为变量对 AOD 影响的空间分布，包括 (a) NO<sub>x</sub>、(b) SO<sub>2</sub>、(c) PM<sub>2.5</sub>、(d) OC、(e) VOC 和 (f) BC 的影响。</span>
                 </figcaption>
               </figure>
 
@@ -270,8 +271,8 @@
                   <span class="paper-fig-badge">Fig. 07</span>
                 </div>
                 <figcaption>
-                  <span>Figure 7. Spatial distributions of impacts of different natural variables on AOD quantified using the abundance-based &Omega;, including impacts of (a) NDVI, (b) EVI, (c) LST, and (d) precipitation.</span>
-                  <span class="caption-zh">图 7. 基于丰度的 &Omega; 量化不同自然变量对 AOD 影响的空间分布，包括 (a) NDVI、(b) EVI、(c) LST 和 (d) 降水的影响。</span>
+                  <span><b class="figure-number">Figure 7.</b> Spatial distributions of impacts of different natural variables on AOD quantified using the abundance-based &Omega;, including impacts of (a) NDVI, (b) EVI, (c) LST, and (d) precipitation.</span>
+                  <span class="caption-zh"><b class="figure-number">图 7.</b> 基于丰度的 &Omega; 量化不同自然变量对 AOD 影响的空间分布，包括 (a) NDVI、(b) EVI、(c) LST 和 (d) 降水的影响。</span>
                 </figcaption>
               </figure>
             </div>

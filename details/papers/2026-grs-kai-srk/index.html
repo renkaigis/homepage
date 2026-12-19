@@ -11,7 +11,9 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=paper-showcase-20261210h" />
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=reading-v1" />
+  <link rel="stylesheet" href="../../../assets/css/articles.css?v=annual-1" />
+  <link rel="stylesheet" href="../../../assets/css/theme-toggle.css?v=3" />
   <script>
     window.MathJax = {
       tex: {
@@ -22,8 +24,8 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script defer src="../../../assets/js/main.js?v=paper-showcase-20261210g"></script>
-  <script defer src="../../../assets/js/footer.js?v=20261206"></script>
+  <script defer src="../../../assets/js/main.js?v=theme-switch-v1"></script>
+  <script defer src="../../../assets/js/footer.js?v=footer-v4"></script>
 </head>
 
 <body class="paper-showcase-page">
@@ -42,12 +44,11 @@
         <a href="../../../projects/"><i class="fa-solid fa-diagram-project"
             aria-hidden="true"></i><span>Projects</span></a>
         <a href="../../../news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
-          title="Toggle dark mode">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#moon"/></svg>
+      </button>
     </nav>
   </header>
 
@@ -58,7 +59,13 @@
           <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
           <span>Back to publications</span>
         </a>
-        <span class="paper-venue-stamp">GIScience &amp; Remote Sensing</span>
+        <div class="paper-context">
+          <span class="paper-venue-stamp">GIScience &amp; Remote Sensing</span>
+          <a class="note-tag" data-filter-tag="publications" href="../../../news/?tag=publications" title="Browse posts in this category">
+            <svg width="15" height="15" aria-hidden="true"><use href="../../../assets/icons/overview.svg?v=6#book"/></svg>
+            Publications
+          </a>
+        </div>
       </div>
 
       <header class="paper-hero-grid">
@@ -434,8 +441,8 @@
                   <span class="paper-fig-badge">Fig. 01</span>
                 </div>
                 <figcaption>
-                  <span>Figure 1. Spatial distributions and histograms of the three simulated datasets: (a) normal, (b) skewed, and (c) long-tailed.</span>
-                  <span class="caption-zh">图 1. 正态、偏态和长尾情景下的模拟空间场及数值分布。</span>
+                  <span><b class="figure-number">Figure 1.</b> Spatial distributions and histograms of the three simulated datasets: (a) normal, (b) skewed, and (c) long-tailed.</span>
+                  <span class="caption-zh"><b class="figure-number">图 1.</b> 正态、偏态和长尾情景下的模拟空间场及数值分布。</span>
                 </figcaption>
               </figure>
 
@@ -449,8 +456,8 @@
                   <span class="paper-fig-badge">Fig. 02</span>
                 </div>
                 <figcaption>
-                  <span>Figure 2. Illustration of the SRK modelling process using three simulated datasets, including the normal (a–d), skewed (e–h), and long-tailed (i–l) cases, showing the spatial distribution of the covariate singularity index (a, e, i), the relationship between the singularity index and the response variable for training samples (b, f, j), the random forest variable importance comparing original covariate and singularity features (c, g, k), and comparisons between SRK and ordinary kriging predictions (d, h, l).</span>
-                  <span class="caption-zh">图 2. 模拟情景中的协变量奇异性特征、响应关系、随机森林重要性及普通克里金与奇异回归克里金（SRK）预测对比。</span>
+                  <span><b class="figure-number">Figure 2.</b> Illustration of the SRK modelling process using three simulated datasets, including the normal (a–d), skewed (e–h), and long-tailed (i–l) cases, showing the spatial distribution of the covariate singularity index (a, e, i), the relationship between the singularity index and the response variable for training samples (b, f, j), the random forest variable importance comparing original covariate and singularity features (c, g, k), and comparisons between SRK and ordinary kriging predictions (d, h, l).</span>
+                  <span class="caption-zh"><b class="figure-number">图 2.</b> 模拟情景中的协变量奇异性特征、响应关系、随机森林重要性及普通克里金与奇异回归克里金（SRK）预测对比。</span>
                 </figcaption>
               </figure>
 
@@ -464,8 +471,8 @@
                   <span class="paper-fig-badge">Fig. 03</span>
                 </div>
                 <figcaption>
-                  <span>Figure 3. Study area in Western Australia (b), lithological distribution (a), and spatial distributions of Zn (c) and Co (d) samples within the study area.</span>
-                  <span class="caption-zh">图 3. 西澳大利亚研究区的位置、地质背景以及 Zn 和 Co 观测值的空间分布。</span>
+                  <span><b class="figure-number">Figure 3.</b> Study area in Western Australia (b), lithological distribution (a), and spatial distributions of Zn (c) and Co (d) samples within the study area.</span>
+                  <span class="caption-zh"><b class="figure-number">图 3.</b> 西澳大利亚研究区的位置、地质背景以及 Zn 和 Co 观测值的空间分布。</span>
                 </figcaption>
               </figure>
 
@@ -479,8 +486,8 @@
                   <span class="paper-fig-badge">Fig. 04</span>
                 </div>
                 <figcaption>
-                  <span>Figure 4. Workflow of the singularity regression kriging (SRK) model for trace element prediction in a mining region.</span>
-                  <span class="caption-zh">图 4. 矿区微量元素预测的奇异回归克里金（SRK）模型工作流程。</span>
+                  <span><b class="figure-number">Figure 4.</b> Workflow of the singularity regression kriging (SRK) model for trace element prediction in a mining region.</span>
+                  <span class="caption-zh"><b class="figure-number">图 4.</b> 矿区微量元素预测的奇异回归克里金（SRK）模型工作流程。</span>
                 </figcaption>
               </figure>
 
@@ -494,8 +501,8 @@
                   <span class="paper-fig-badge">Fig. 05</span>
                 </div>
                 <figcaption>
-                  <span>Figure 5. Spearman correlation matrices between trace elements and explanatory variables for (a) Zn and (b) Co.</span>
-                  <span class="caption-zh">图 5. Zn、Co、岩性变量、高程、坡度和坡向之间的 Spearman 相关矩阵。</span>
+                  <span><b class="figure-number">Figure 5.</b> Spearman correlation matrices between trace elements and explanatory variables for (a) Zn and (b) Co.</span>
+                  <span class="caption-zh"><b class="figure-number">图 5.</b> Zn、Co、岩性变量、高程、坡度和坡向之间的 Spearman 相关矩阵。</span>
                 </figcaption>
               </figure>
 
@@ -509,8 +516,8 @@
                   <span class="paper-fig-badge">Fig. 06</span>
                 </div>
                 <figcaption>
-                  <span>Figure 6. Analysis of covariate singularity features and residual improvement in the SRK model for Zn (a–d) and Co (e–h). (a, e) Spatial distributions of the selected covariate singularity feature, <em>sv(hm)</em>. (b, f) Random forest variable importance, showing the relative contribution of original covariates and singularity features. (c, g) Residual density distributions for RF and SRK, illustrating the effect of singularity feature augmentation on residual concentration and spread. (d, h) Relationships between the singularity feature <em>sv_hm</em> and the observed element concentration, with the fitted trend line and correlation coefficient shown.</span>
-                  <span class="caption-zh">图 6. Zn 和 Co 的协变量奇异性特征、随机森林重要性、残差分布及奇异性值与观测值的关系。</span>
+                  <span><b class="figure-number">Figure 6.</b> Analysis of covariate singularity features and residual improvement in the SRK model for Zn (a–d) and Co (e–h). (a, e) Spatial distributions of the selected covariate singularity feature, <em>sv(hm)</em>. (b, f) Random forest variable importance, showing the relative contribution of original covariates and singularity features. (c, g) Residual density distributions for RF and SRK, illustrating the effect of singularity feature augmentation on residual concentration and spread. (d, h) Relationships between the singularity feature <em>sv_hm</em> and the observed element concentration, with the fitted trend line and correlation coefficient shown.</span>
+                  <span class="caption-zh"><b class="figure-number">图 6.</b> Zn 和 Co 的协变量奇异性特征、随机森林重要性、残差分布及奇异性值与观测值的关系。</span>
                 </figcaption>
               </figure>
 
@@ -524,8 +531,8 @@
                   <span class="paper-fig-badge">Fig. 07</span>
                 </div>
                 <figcaption>
-                  <span>Figure 7. Sensitivity analysis of the SRK model under different parameter combinations for Zn and Co. (a, c) Heatmaps of mean R<sup>2</sup> for Zn and Co, respectively, across combinations of maximum singularity scale and singularity feature selection threshold. (b, d) Heatmaps of mean RMSE for Zn and Co, respectively, under the same parameter settings. (e) Relative changes in R<sup>2</sup> and RMSE with respect to the baseline parameter settings with the maximum singularity scale of 20 km and singularity selection threshold of 0.5 for Zn and Co, with dashed lines indicating the ±5% range used to assess model robustness.</span>
-                  <span class="caption-zh">图 7. Zn 和 Co 预测性能对最大奇异性尺度与奇异性阈值参数的敏感性。</span>
+                  <span><b class="figure-number">Figure 7.</b> Sensitivity analysis of the SRK model under different parameter combinations for Zn and Co. (a, c) Heatmaps of mean R<sup>2</sup> for Zn and Co, respectively, across combinations of maximum singularity scale and singularity feature selection threshold. (b, d) Heatmaps of mean RMSE for Zn and Co, respectively, under the same parameter settings. (e) Relative changes in R<sup>2</sup> and RMSE with respect to the baseline parameter settings with the maximum singularity scale of 20 km and singularity selection threshold of 0.5 for Zn and Co, with dashed lines indicating the ±5% range used to assess model robustness.</span>
+                  <span class="caption-zh"><b class="figure-number">图 7.</b> Zn 和 Co 预测性能对最大奇异性尺度与奇异性阈值参数的敏感性。</span>
                 </figcaption>
               </figure>
 
@@ -539,8 +546,8 @@
                   <span class="paper-fig-badge">Fig. 08</span>
                 </div>
                 <figcaption>
-                  <span>Figure 8. Comparisons between observations and predictions of Zn and Co concentrations for the validation data under spatial block cross-validation of the SRK and benchmark models (OK, IDW, LM, RF, and RFK).</span>
-                  <span class="caption-zh">图 8. 普通克里金、反距离加权、线性模型、随机森林、随机森林克里金与 SRK 的 Zn 和 Co 观测值与预测值对比。</span>
+                  <span><b class="figure-number">Figure 8.</b> Comparisons between observations and predictions of Zn and Co concentrations for the validation data under spatial block cross-validation of the SRK and benchmark models (OK, IDW, LM, RF, and RFK).</span>
+                  <span class="caption-zh"><b class="figure-number">图 8.</b> 普通克里金、反距离加权、线性模型、随机森林、随机森林克里金与 SRK 的 Zn 和 Co 观测值与预测值对比。</span>
                 </figcaption>
               </figure>
 
@@ -554,8 +561,8 @@
                   <span class="paper-fig-badge">Fig. 09</span>
                 </div>
                 <figcaption>
-                  <span>Figure 9. Spatial predictions of trace elements, Zn (a) and Co (b), in the study area using the SRK model and benchmark methods (OK, IDW, LM, RF, and RFK). For each element, the six prediction maps are displayed using a unified colour scale to ensure direct visual comparability across models.</span>
-                  <span class="caption-zh">图 9. SRK 与五种对比方法生成的 Zn 和 Co 空间预测图。</span>
+                  <span><b class="figure-number">Figure 9.</b> Spatial predictions of trace elements, Zn (a) and Co (b), in the study area using the SRK model and benchmark methods (OK, IDW, LM, RF, and RFK). For each element, the six prediction maps are displayed using a unified colour scale to ensure direct visual comparability across models.</span>
+                  <span class="caption-zh"><b class="figure-number">图 9.</b> SRK 与五种对比方法生成的 Zn 和 Co 空间预测图。</span>
                 </figcaption>
               </figure>
 
@@ -569,8 +576,8 @@
                   <span class="paper-fig-badge">Fig. 10</span>
                 </div>
                 <figcaption>
-                  <span>Figure 10. Comparisons of predicted Zn and Co concentrations derived from SRK and benchmark models along a horizontal cross-section at <em>y</em> = −3733945 m in the study area.</span>
-                  <span class="caption-zh">图 10. 六种空间预测方法得到的 Zn 和 Co 预测结果剖面对比。</span>
+                  <span><b class="figure-number">Figure 10.</b> Comparisons of predicted Zn and Co concentrations derived from SRK and benchmark models along a horizontal cross-section at <em>y</em> = −3733945 m in the study area.</span>
+                  <span class="caption-zh"><b class="figure-number">图 10.</b> 六种空间预测方法得到的 Zn 和 Co 预测结果剖面对比。</span>
                 </figcaption>
               </figure>
 
@@ -584,8 +591,8 @@
                   <span class="paper-fig-badge">Fig. 11</span>
                 </div>
                 <figcaption>
-                  <span>Figure 11. Uncertainty analysis and comparison between the SRK and RFK models for Zn and Co prediction. (a, d) Spatial distributions of prediction uncertainty derived from the RFK and SRK models for Zn and Co, respectively. (b, e) Probability density distributions of uncertainty values for RFK and SRK, with dashed lines indicating mean uncertainty levels. (c, f) Spatial differences in uncertainty, defined as Δ = δ<sub>RFK</sub> − δ<sub>SRK</sub>, where positive values indicate lower uncertainty for SRK than for RFK.</span>
-                  <span class="caption-zh">图 11. Zn 和 Co 预测中随机森林克里金与 SRK 不确定性的空间分布及统计分布对比。</span>
+                  <span><b class="figure-number">Figure 11.</b> Uncertainty analysis and comparison between the SRK and RFK models for Zn and Co prediction. (a, d) Spatial distributions of prediction uncertainty derived from the RFK and SRK models for Zn and Co, respectively. (b, e) Probability density distributions of uncertainty values for RFK and SRK, with dashed lines indicating mean uncertainty levels. (c, f) Spatial differences in uncertainty, defined as Δ = δ<sub>RFK</sub> − δ<sub>SRK</sub>, where positive values indicate lower uncertainty for SRK than for RFK.</span>
+                  <span class="caption-zh"><b class="figure-number">图 11.</b> Zn 和 Co 预测中随机森林克里金与 SRK 不确定性的空间分布及统计分布对比。</span>
                 </figcaption>
               </figure>
             </div>
