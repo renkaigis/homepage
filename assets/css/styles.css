@@ -1586,7 +1586,6 @@ h3 {
     "institutions globe details";
   align-items: center;
   row-gap: 1.2rem;
-  padding-block: clamp(1.6rem, 3vw, 2.75rem);
 }
 
 .about-page .section {
@@ -1614,10 +1613,11 @@ h3 {
 
 .about-identity {
   grid-area: identity;
-  align-self: end;
+  align-self: start;
 }
 
-.about-identity .about-kicker {
+.about-identity .about-kicker,
+.compact-page-hero .about-kicker {
   display: block;
   margin-bottom: 0.38rem;
   font-size: 0.67rem;
@@ -1632,6 +1632,7 @@ h3 {
 }
 
 .about-identity .about-name-row h1 {
+  align-self: start;
   font-size: clamp(2.05rem, 3.5vw, 2.75rem);
   line-height: 1.08;
 }
@@ -2009,8 +2010,13 @@ h3 {
   padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
+.about-page .about-hero,
 .compact-page-hero {
-  padding-block: clamp(2.7rem, 6vw, 3.8rem) clamp(0.8rem, 2vw, 1.2rem);
+  padding-block: clamp(1.6rem, 3vw, 2.75rem);
+}
+
+.compact-page-hero {
+  padding-bottom: clamp(0.8rem, 2vw, 1.2rem);
 }
 
 .page-content-section {
@@ -2023,9 +2029,9 @@ h3 {
   font-size: clamp(1.72rem, 3.8vw, 2.65rem);
 }
 
-.compact-page-hero h1,
-.projects-hero-title {
+.compact-page-hero h1 {
   font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.08;
 }
 
 .project-detail,
@@ -6683,28 +6689,15 @@ code {
 
 .projects-hero {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem 2rem;
-  padding: clamp(1.5rem, 3vw, 2rem) 0;
-}
-
-.projects-hero .about-kicker {
-  margin-bottom: 0.35rem;
-}
-
-.projects-hero-title {
-  margin: 0.14rem 0 0;
-  color: var(--ink);
-  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  padding-bottom: clamp(1.5rem, 3vw, 2rem);
 }
 
 .projects-hero-lead {
   max-width: 24rem;
-  margin: 0;
+  margin: auto 0 0;
   text-wrap: pretty;
   color: var(--muted);
   font-size: 0.88rem;
@@ -7102,7 +7095,6 @@ code {
 
 @media (max-width: 600px) {
   .projects-hero {
-    align-items: flex-start;
     flex-direction: column;
     gap: 0.5rem;
   }
@@ -7484,28 +7476,23 @@ button.research-card-action {
 }
 
 .news-page .notes-hero {
-  padding-block: clamp(1.7rem, 3vw, 2.65rem) 1.1rem;
+  padding-bottom: 1.1rem;
 }
 
 .news-hero-panel {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 1.5rem;
 }
 
-.news-hero-copy .about-kicker {
-  margin: 0 0 0.45rem;
-}
-
 .news-hero-copy h1 {
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .news-hero-lead {
   max-width: 24rem;
-  margin: 0 0 0.1rem;
+  margin: auto 0 0.1rem;
   font-size: 0.86rem;
   color: var(--muted);
   line-height: 1.6;
@@ -8055,7 +8042,7 @@ button.research-card-action {
   }
 
   .news-page .notes-hero {
-    padding-block: 1.4rem 0.75rem;
+    padding-bottom: 0.75rem;
   }
 
   .news-year:not([hidden]) {
