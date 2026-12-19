@@ -3338,7 +3338,7 @@ h3 {
   display: block;
   margin-top: 0.25rem;
   color: var(--ink);
-  font: 700 1.25rem/1.35 Georgia, "Songti SC", serif;
+  font: 700 1rem/1.35 Georgia, "Songti SC", serif;
 }
 
 @media (900px < width <= 1100px) {

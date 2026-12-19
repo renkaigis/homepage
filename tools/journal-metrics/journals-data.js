@@ -1227,7 +1227,8 @@ window.JOURNAL_METRICS_DATA = [
       "EI"
     ],
     "aliases": [
-      "Nat Sustain"
+      "Nat Sustain",
+      "NS"
     ]
   },
   {
@@ -1280,7 +1281,8 @@ window.JOURNAL_METRICS_DATA = [
       "SCIE"
     ],
     "aliases": [
-      "Nat Food"
+      "Nat Food",
+      "NF"
     ]
   },
   {
@@ -1297,7 +1299,8 @@ window.JOURNAL_METRICS_DATA = [
       "SCIE"
     ],
     "aliases": [
-      "Nat Geosci"
+      "Nat Geosci",
+      "NG"
     ]
   },
   {
@@ -1332,7 +1335,8 @@ window.JOURNAL_METRICS_DATA = [
       "ESCI"
     ],
     "aliases": [
-      "Nat Cities"
+      "Nat Cities",
+      "NC"
     ]
   },
   {
@@ -1460,7 +1464,8 @@ window.JOURNAL_METRICS_DATA = [
       "EI"
     ],
     "aliases": [
-      "CaGIS"
+      "CaGIS",
+      "CGIS"
     ]
   },
   {
@@ -1478,7 +1483,8 @@ window.JOURNAL_METRICS_DATA = [
       "EI"
     ],
     "aliases": [
-      "CAGEO"
+      "CAGEO",
+      "CG"
     ]
   }
 ];
