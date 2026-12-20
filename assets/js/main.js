@@ -611,17 +611,24 @@ function setupNavigation() {
     return;
   }
 
-  button.addEventListener("click", () => {
-    const isOpen = menu.classList.toggle("is-open");
-    button.setAttribute("aria-expanded", isOpen.toString());
-  });
+  const setOpen = (open) => {
+    menu.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
 
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu.classList.remove("is-open");
-      button.setAttribute("aria-expanded", "false");
-    });
+  button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+  document.addEventListener("click", (event) => {
+    if (menu.classList.contains("is-open") && !button.contains(event.target)) {
+      setOpen(false);
+    }
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  window.matchMedia("(max-width: 720px)").addEventListener("change", () => setOpen(false));
 }
 
 function openDialog(dialog, contentNode, html, project = null) {

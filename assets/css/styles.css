@@ -75,12 +75,14 @@ textarea {
 }
 
 .site-header {
+  --nav-marker: #e4002b;
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
+  background: rgb(255 255 255 / 91%);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  backdrop-filter: saturate(125%) blur(20px);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .nav {
@@ -99,8 +101,8 @@ textarea {
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
   border-radius: 50%;
 }
@@ -121,23 +123,20 @@ textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: clamp(0.2rem, 2vw - 0.5rem, 1.05rem);
   margin-left: auto;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  letter-spacing: 0.012em;
+  color: var(--body);
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
 }
 
 .nav-links a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  border: 0;
-  border-radius: 0;
-  padding: 0.45rem 0.72rem;
+  min-height: 44px;
+  padding: 0.5rem 0.625rem;
   text-decoration: none;
-  transition: color 160ms ease;
 }
 
 .nav-links a i {
@@ -147,58 +146,99 @@ textarea {
 .nav-links a::after {
   content: "";
   position: absolute;
-  right: 0.72rem;
-  bottom: 0.1rem;
-  left: 0.72rem;
+  inset: auto 0.625rem 6px;
   height: 1px;
-  background: transparent;
-  transition: background 160ms ease;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
 }
 
-.nav-links a:hover {
-  color: var(--accent-strong);
+.nav-links a:is(:hover, :focus-visible, [aria-current="page"]) {
+  color: var(--ink);
 }
 
-.nav-links a:hover::after {
-  background: var(--accent);
+.nav-links a:is(:hover, :focus-visible, [aria-current="page"])::after {
+  transform: scaleX(1);
 }
 
 .nav-links a[aria-current="page"] {
-  color: var(--accent-strong);
-  font-weight: 850;
+  font-weight: 600;
+}
+
+.nav-links a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4.5px;
+  width: 4px;
+  height: 4px;
+  background: var(--nav-marker);
+  transform: translateX(-50%) rotate(45deg);
 }
 
 .nav-links a[aria-current="page"]::after {
-  height: 2px;
-  background: var(--accent);
+  background: linear-gradient(to right,
+    currentColor calc(50% - 6px),
+    transparent calc(50% - 6px) calc(50% + 6px),
+    currentColor calc(50% + 6px));
 }
 
 .nav-toggle {
+  position: relative;
   display: none;
   align-items: center;
-  justify-content: center;
-  gap: 0.42rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 2px;
-  padding: 0.4rem 0.65rem;
+  border: 0;
+  background: transparent;
+  padding: 0 0.65rem 0 1.65rem;
   color: var(--ink);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
 }
 
-.nav-toggle::before {
-  content: "\f0c9";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1em;
-  height: 1em;
-  font: var(--fa-font-solid);
-  line-height: 1;
-  color: var(--accent-warm);
+.nav-toggle::before,
+.nav-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 17px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translateY(calc(-50% - 3px));
+}
+
+.nav-toggle::after {
+  transform: translateY(calc(-50% + 3px));
+}
+
+.nav-toggle[aria-expanded="true"]::before {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a::after,
+  .nav-toggle::before,
+  .nav-toggle::after {
+    transition: transform 200ms ease;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 68px;
+    }
+  }
+}
+
+@keyframes header-depth {
+  to { box-shadow: 0 5px 18px rgb(0 0 0 / 4%); }
 }
 
 .language-link {
@@ -5416,6 +5456,7 @@ code {
 }
 
 :root[data-theme="dark"] .site-header {
+  --nav-marker: #ff7180;
   background: rgba(17, 22, 20, 0.92);
 }
 
@@ -5668,8 +5709,12 @@ code {
 
   .nav {
     min-height: 64px;
-    align-items: center;
     gap: 0.65rem;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
   }
 
   .nav-toggle {
@@ -5680,16 +5725,18 @@ code {
 
   .nav-links {
     position: absolute;
-    inset: 64px 14px auto 14px;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0.5rem;
+    padding: 0 var(--page-gutter) 0.5rem;
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    box-shadow: var(--shadow);
+    border-block: 1px solid var(--line);
+    box-shadow: 0 14px 20px rgb(0 0 0 / 4%);
   }
 
   .nav-links.is-open {
@@ -5697,16 +5744,23 @@ code {
   }
 
   .nav-links a {
-    min-height: 44px;
-    padding: 0.75rem;
+    flex-shrink: 0;
+    padding: 0.75rem 0.2rem;
+  }
+
+  .nav-links a + a {
+    border-top: 1px solid var(--line);
   }
 
   .nav-links a::after {
     display: none;
   }
 
-  .nav-links a[aria-current="page"] {
-    box-shadow: inset 2px 0 var(--accent);
+  .nav-links a[aria-current="page"]::before {
+    inset: 50% 0.875rem auto auto;
+    width: 5px;
+    height: 5px;
+    transform: translateY(-50%) rotate(45deg);
   }
 
   .section-heading.with-link {
@@ -6008,7 +6062,7 @@ code {
   font-size: 0.73rem;
   font-weight: 400;
   line-height: 1.5;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 
 .activity-list a {

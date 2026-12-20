@@ -14,16 +14,6 @@ main {
   scroll-margin-top: 4.5rem;
 }
 
-/* The error page needs no external fonts, even for the menu button. */
-.nav-toggle::before {
-  content: "";
-  width: 1em;
-  height: 0.8em;
-  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat;
-  border-block: 1.5px solid;
-  font: inherit;
-}
-
 .lake {
   --paper: #fcf9f2;
   --pine: #193f37;
