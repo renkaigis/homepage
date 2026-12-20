@@ -1,731 +1,112 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 — Off the Map | Kai Ren</title>
+  <title>404 · Page not found | Kai Ren</title>
   <meta name="robots" content="noindex, follow" />
-  <meta name="description"
-    content="Page not found on Dr. Kai Ren's academic homepage. Return home or explore About, Publications, Projects, News, Journal Metrics, and CV." />
-  <link rel="icon" href="/image/mine/favicon.ico" type="image/x-icon" />
+  <meta name="description" content="Page not found. Return to Kai Ren’s homepage or browse publications, projects and research notes." />
+  <base href="/" />
   <script>
-    (() => {
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme) document.documentElement.dataset.theme = theme;
-      } catch { }
-    })();
+    // A missing URL can be nested at any depth on either host.
+    if (location.pathname.startsWith("/homepage/") &&
+        (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.hostname.endsWith(".github.io"))) {
+      document.querySelector("base").href = "/homepage/";
+    }
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=theme-switch-v1" />
-  <link rel="stylesheet" href="/assets/css/theme-toggle.css?v=3" />
-  <script defer src="/assets/js/main.js?v=theme-switch-v1"></script>
-  <script defer src="/assets/js/footer.js?v=footer-v4"></script>
-  <style>
-    .nf-canvas {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 68% 54% at 78% 18%, rgba(49, 92, 82, 0.065), transparent 68%),
-        radial-gradient(ellipse 52% 46% at 14% 82%, rgba(154, 91, 63, 0.05), transparent 70%),
-        var(--bg);
-    }
-
-    .nf-main {
-      position: relative;
-      z-index: 1;
-      padding-block: clamp(2.6rem, 6vw, 4.4rem) clamp(3.4rem, 7vw, 5.2rem);
-    }
-
-    /* Editorial Split Stage */
-    .nf-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
-      align-items: center;
-      gap: clamp(2rem, 5vw, 4.5rem);
-      padding-bottom: clamp(2.6rem, 5.5vw, 3.8rem);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nf-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin: 0 0 1.05rem;
-      color: var(--accent-warm);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .nf-kicker::before {
-      content: "";
-      width: 22px;
-      height: 1px;
-      background: currentColor;
-      opacity: 0.7;
-    }
-
-    .nf-headline {
-      margin: 0 0 1rem;
-      color: var(--ink);
-      font-family: "Cormorant Garamond", Georgia, "Noto Serif SC", serif;
-      font-size: clamp(2.3rem, 4.6vw, 3.65rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-    }
-
-    .nf-headline em {
-      font-style: italic;
-      color: var(--accent);
-      font-weight: 400;
-    }
-
-    .nf-lead {
-      margin: 0;
-      max-width: 52ch;
-      color: var(--body);
-      font-size: 0.94rem;
-      line-height: 1.75;
-    }
-
-    .nf-lead-zh {
-      margin: 0.45rem 0 0;
-      color: var(--muted);
-      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
-      font-size: 0.86rem;
-      line-height: 1.7;
-    }
-
-    .nf-path-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      max-width: 100%;
-      margin-top: 1.15rem;
-      padding: 0.34rem 0.75rem;
-      border-left: 2px solid var(--accent-warm);
-      background: rgba(154, 91, 63, 0.055);
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .nf-path-row[hidden],
-    .nf-action-link[hidden] {
-      display: none;
-    }
-
-    .nf-path-row code {
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.77rem;
-      overflow-wrap: anywhere;
-      background: transparent;
-      padding: 0;
-    }
-
-    .nf-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem 1rem;
-      margin-top: 1.85rem;
-    }
-
-    .nf-cta-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.68rem 1.38rem;
-      border: 1px solid var(--accent-strong);
-      border-radius: 999px;
-      background: var(--accent-strong);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      transition:
-        background-color 180ms ease,
-        border-color 180ms ease,
-        transform 180ms ease,
-        box-shadow 180ms ease;
-    }
-
-    .nf-cta-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(31, 67, 60, 0.18);
-    }
-
-    .nf-cta-primary i {
-      font-size: 0.74rem;
-      transition: transform 180ms ease;
-    }
-
-    .nf-cta-primary:hover i {
-      transform: translateX(-2px);
-    }
-
-    .nf-action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      padding: 0.58rem 1.05rem;
-      border: 1px solid rgba(29, 37, 40, 0.14);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--ink);
-      font-size: 0.83rem;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
-    }
-
-    .nf-action-link:hover {
-      border-color: var(--accent);
-      color: var(--accent-strong);
-      background: rgba(49, 92, 82, 0.045);
-    }
-
-    /* Bespoke Cartographic Graticule / Astrolabe Emblem */
-    .nf-visual {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1 / 1;
-      width: min(100%, 340px);
-      justify-self: center;
-      user-select: none;
-    }
-
-    .nf-astrolabe {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .nf-ring-outer {
-      stroke: rgba(49, 92, 82, 0.22);
-      stroke-width: 0.9;
-      fill: none;
-    }
-
-    .nf-ring-dash {
-      stroke: rgba(49, 92, 82, 0.26);
-      stroke-width: 0.8;
-      stroke-dasharray: 2.5 5.5;
-      fill: none;
-      transform-origin: 160px 160px;
-      animation: nf-orbit-slow 90s linear infinite;
-    }
-
-    .nf-ring-inner {
-      stroke: rgba(154, 91, 63, 0.28);
-      stroke-width: 0.85;
-      fill: none;
-      transform-origin: 160px 160px;
-      animation: nf-orbit-rev 64s linear infinite;
-    }
-
-    .nf-meridian {
-      stroke: rgba(49, 92, 82, 0.14);
-      stroke-width: 0.8;
-      fill: none;
-    }
-
-    .nf-axis {
-      stroke: rgba(49, 92, 82, 0.18);
-      stroke-width: 0.75;
-    }
-
-    .nf-beacon-halo {
-      fill: rgba(154, 91, 63, 0.2);
-      transform-origin: 238px 92px;
-      animation: nf-pulse 3.4s ease-in-out infinite;
-    }
-
-    .nf-beacon-dot {
-      fill: var(--accent-warm);
-    }
-
-    .nf-pearl {
-      fill: var(--accent);
-      opacity: 0.65;
-    }
-
-    .nf-center-mark {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .nf-numeral {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(4.6rem, 7.5vw, 5.8rem);
-      font-weight: 400;
-      line-height: 0.88;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-
-    .nf-coord-readout {
-      margin-top: 0.55rem;
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(49, 92, 82, 0.14);
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.1em;
-      backdrop-filter: blur(6px);
-    }
-
-    @keyframes nf-orbit-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes nf-orbit-rev {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes nf-pulse {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50% { transform: scale(1.65); opacity: 0.12; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nf-ring-dash,
-      .nf-ring-inner,
-      .nf-beacon-halo {
-        animation: none;
-      }
-    }
-
-    /* Architectural Editorial Index Directory */
-    .nf-directory {
-      padding-top: clamp(2.2rem, 4.5vw, 3.1rem);
-    }
-
-    .nf-dir-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .nf-dir-header h2 {
-      margin: 0;
-      color: var(--ink);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.38rem, 2.2vw, 1.65rem);
-      font-weight: 600;
-      letter-spacing: 0.005em;
-    }
-
-    .nf-dir-header span {
-      color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .nf-index-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 2.2rem;
-    }
-
-    .nf-index-item {
-      position: relative;
-      display: grid;
-      grid-template-columns: 2rem minmax(0, 1fr) auto;
-      align-items: start;
-      gap: 0.35rem 0.7rem;
-      padding: 1.15rem 0.35rem 1.2rem;
-      border-top: 1px solid var(--line);
-      color: inherit;
-      text-decoration: none;
-      transition: background-color 180ms ease, padding-inline 180ms ease;
-    }
-
-    .nf-index-item::after {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 0;
-      width: 0;
-      height: 1.5px;
-      background: var(--accent);
-      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .nf-index-item.is-warm::after {
-      background: var(--accent-warm);
-    }
-
-    .nf-index-item:hover::after {
-      width: 100%;
-    }
-
-    .nf-index-item:hover {
-      background: linear-gradient(180deg, rgba(49, 92, 82, 0.035) 0%, transparent 100%);
-    }
-
-    .nf-index-item.is-warm:hover {
-      background: linear-gradient(180deg, rgba(154, 91, 63, 0.045) 0%, transparent 100%);
-    }
-
-    .nf-index-num {
-      padding-top: 0.22rem;
-      color: var(--accent-warm);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-    }
-
-    .nf-index-body {
-      min-width: 0;
-    }
-
-    .nf-index-title {
-      display: block;
-      color: var(--ink);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.24rem;
-      font-weight: 600;
-      line-height: 1.22;
-      transition: color 160ms ease;
-    }
-
-    .nf-index-item:hover .nf-index-title {
-      color: var(--accent-strong);
-    }
-
-    .nf-index-item.is-warm:hover .nf-index-title {
-      color: var(--accent-warm);
-    }
-
-    .nf-index-desc {
-      display: block;
-      margin-top: 0.28rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-      line-height: 1.55;
-    }
-
-    .nf-index-arrow {
-      padding-top: 0.28rem;
-      color: var(--muted);
-      font-size: 0.74rem;
-      opacity: 0.55;
-      transition: opacity 180ms ease, transform 180ms ease, color 180ms ease;
-    }
-
-    .nf-index-item:hover .nf-index-arrow {
-      opacity: 1;
-      color: var(--accent-strong);
-      transform: translate(3px, -2px);
-    }
-
-    .nf-index-item.is-warm:hover .nf-index-arrow {
-      color: var(--accent-warm);
-    }
-
-    /* Dark Mode Craftsmanship */
-    :root[data-theme="dark"] .nf-canvas {
-      background:
-        radial-gradient(ellipse 68% 54% at 78% 18%, rgba(131, 183, 168, 0.11), transparent 68%),
-        radial-gradient(ellipse 52% 46% at 14% 82%, rgba(214, 163, 109, 0.08), transparent 70%),
-        var(--bg);
-    }
-
-    :root[data-theme="dark"] .nf-cta-primary {
-      border-color: var(--accent-strong);
-      background: var(--accent-strong);
-      color: #111614;
-    }
-
-    :root[data-theme="dark"] .nf-cta-primary:hover {
-      background: #9bc9bc;
-      border-color: #9bc9bc;
-      color: #111614;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-    }
-
-    :root[data-theme="dark"] .nf-action-link {
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    :root[data-theme="dark"] .nf-action-link:hover {
-      border-color: #83b7a8;
-      color: #a8dccb;
-      background: rgba(131, 183, 168, 0.08);
-    }
-
-    :root[data-theme="dark"] .nf-path-row {
-      background: rgba(214, 163, 109, 0.09);
-    }
-
-    :root[data-theme="dark"] .nf-ring-outer {
-      stroke: rgba(131, 183, 168, 0.28);
-    }
-
-    :root[data-theme="dark"] .nf-ring-dash {
-      stroke: rgba(131, 183, 168, 0.34);
-    }
-
-    :root[data-theme="dark"] .nf-ring-inner {
-      stroke: rgba(214, 163, 109, 0.36);
-    }
-
-    :root[data-theme="dark"] .nf-meridian {
-      stroke: rgba(131, 183, 168, 0.16);
-    }
-
-    :root[data-theme="dark"] .nf-axis {
-      stroke: rgba(131, 183, 168, 0.22);
-    }
-
-    :root[data-theme="dark"] .nf-coord-readout {
-      background: rgba(17, 22, 20, 0.8);
-      border-color: rgba(131, 183, 168, 0.24);
-      color: #a6b9b3;
-    }
-
-    :root[data-theme="dark"] .nf-index-item:hover {
-      background: linear-gradient(180deg, rgba(131, 183, 168, 0.07) 0%, transparent 100%);
-    }
-
-    :root[data-theme="dark"] .nf-index-item.is-warm:hover {
-      background: linear-gradient(180deg, rgba(214, 163, 109, 0.08) 0%, transparent 100%);
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .nf-index-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 1.6rem;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .nf-stage {
-        grid-template-columns: 1fr;
-        gap: 1.8rem;
-      }
-
-      .nf-visual {
-        order: -1;
-        width: min(74vw, 240px);
-        justify-self: start;
-      }
-
-      .nf-index-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="icon" href="image/mine/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=about-profiles-v2" />
+  <link rel="stylesheet" href="assets/css/theme-toggle.css?v=3" />
+  <link rel="stylesheet" href="assets/css/404.css" />
+  <script defer src="assets/js/main.js?v=project-roles-v1"></script>
+  <script defer src="assets/js/footer.js?v=footer-v4"></script>
+  <script defer src="assets/js/404.js"></script>
 </head>
 
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="/" aria-label="Homepage"><img class="brand-logo brand-logo-day"
-          src="/image/mine/logo_day.png" alt="" /><img class="brand-logo brand-logo-night"
-          src="/image/mine/logo_night.png" alt="" /><span class="brand-name">Kai Ren</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-        Menu
-      </button>
+      <a class="brand" href="./" aria-label="Homepage">
+        <img class="brand-logo brand-logo-day" src="image/mine/logo_day.png" alt="" />
+        <img class="brand-logo brand-logo-night" src="image/mine/logo_night.png" alt="" />
+        <span class="brand-name">Kai Ren</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
       <div class="nav-links" id="site-menu">
-        <a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
-        <a href="/about/"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About</span></a>
-        <a href="/publications/"><i class="fa-solid fa-book-open"
-            aria-hidden="true"></i><span>Publications</span></a>
-        <a href="/projects/"><i class="fa-solid fa-diagram-project"
-            aria-hidden="true"></i><span>Projects</span></a>
-        <a href="/news/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>News</span></a>
+        <a href="./">Home</a>
+        <a href="about/">About</a>
+        <a href="publications/">Publications</a>
+        <a href="projects/">Projects</a>
+        <a href="news/">News</a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
-        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="/assets/icons/overview.svg?v=6#sun"/></svg>
-        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="/assets/icons/overview.svg?v=6#moon"/></svg>
+        <svg class="theme-sun" width="19" height="19" aria-hidden="true"><use href="assets/icons/overview.svg?v=6#sun"/></svg>
+        <svg class="theme-moon" width="19" height="19" aria-hidden="true"><use href="assets/icons/overview.svg?v=6#moon"/></svg>
       </button>
     </nav>
   </header>
 
-  <div class="nf-canvas">
-    <main id="main" class="nf-main shell">
-      <section class="nf-stage" aria-labelledby="nf-title">
-        <div class="nf-copy">
-          <p class="nf-kicker">Error 404 · Unmapped Coordinate</p>
-          <h1 id="nf-title" class="nf-headline">This page lies <em>beyond the map.</em></h1>
-          <p class="nf-lead">
-            The requested address could not be located on renkaigis.cn—it may have been moved, renamed, or mistyped.
-            Return to the homepage or continue from the curated directory below.
-          </p>
-          <p class="nf-lead-zh" lang="zh-Hans">
-            您访问的地址暂无对应页面，可能已迁移或输入有误。可返回主页，或从下方目录前往主要栏目。
-          </p>
-
-          <div class="nf-path-row" id="nf-path-pill" hidden>
-            <span>Requested:</span>
-            <code id="nf-path-code"></code>
-          </div>
-
-          <div class="nf-actions">
-            <a class="nf-cta-primary" href="/">
-              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-              <span>Return Home</span>
-            </a>
-            <a class="nf-action-link" href="/zh/" lang="zh-Hans">
-              <span>中文主页</span>
-            </a>
-            <button class="nf-action-link" type="button" id="nf-go-back" hidden>
-              <span>Previous Page</span>
-            </button>
-          </div>
+  <main id="main">
+    <section class="lake" aria-labelledby="missing-title">
+      <div class="missing-copy shell">
+        <svg class="compass" viewBox="0 0 448 176" fill="none" aria-hidden="true">
+          <g fill="currentColor" fill-rule="evenodd">
+            <path d="M85 14h12v97h22v9H97v22q0 12 18 12v4H56v-4q20 0 20-12v-22H4v-8Zm-9 23-63 74h63Z"/>
+            <path transform="translate(325)" d="M85 14h12v97h22v9H97v22q0 12 18 12v4H56v-4q20 0 20-12v-22H4v-8Zm-9 23-63 74h63Z"/>
+          </g>
+          <g transform="translate(224 87)">
+            <g stroke="currentColor">
+              <circle r="78" stroke-width="1.6"/>
+              <circle r="74" stroke-width=".7"/>
+              <circle r="69" pathLength="120" stroke-dasharray=".15 .85" stroke-width="4" opacity=".62"/>
+              <circle r="67" pathLength="24" stroke-dasharray=".07 .93" stroke-width="8"/>
+              <circle r="44" stroke-width=".6" opacity=".48"/>
+              <path d="M-41 0H41M0-41v82M-31-31l62 62M-31 31l62-62" stroke-width=".65" opacity=".65"/>
+            </g>
+            <g fill="currentColor" font-family="Georgia, serif" font-size="13" text-anchor="middle">
+              <text y="-49" fill="var(--vermilion)">N</text>
+              <text x="55" y="4.5">E</text>
+              <text y="59">S</text>
+              <text x="-55" y="4.5">W</text>
+            </g>
+            <path fill="currentColor" opacity=".22" d="M-43 0-6-6 0-43 6-6 43 0 6 6 0 43-6 6Z"/>
+            <g class="needle">
+              <path d="M0-59 10 0H-10Z" fill="var(--vermilion)"/>
+              <path d="M0 59 10 0H-10Z" fill="currentColor"/>
+              <path d="M0-59 10 0 0 59Z" fill="#101f1c" opacity=".3"/>
+              <circle r="6.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.4"/>
+              <circle r="3.5" fill="currentColor"/>
+            </g>
+          </g>
+        </svg>
+        <h1 id="missing-title"><span class="visually-hidden">404 — </span>Page not found</h1>
+        <p class="explanation">The page may have moved or the link may be out of date.</p>
+        <p class="translation" lang="zh-Hans">您访问的页面可能已迁移，或链接已失效。</p>
+        <code class="missing-path" hidden></code>
+        <div class="recovery">
+          <a class="home-link" href="./">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+            Return home
+          </a>
+          <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文首页</a>
+          <button type="button" hidden>Previous page</button>
         </div>
+      </div>
+    </section>
 
-        <div class="nf-visual" aria-hidden="true">
-          <svg class="nf-astrolabe" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-            <circle class="nf-ring-outer" cx="160" cy="160" r="146" />
-            <circle class="nf-ring-dash" cx="160" cy="160" r="126" />
-            <circle class="nf-ring-inner" cx="160" cy="160" r="98" />
-            <ellipse class="nf-meridian" cx="160" cy="160" rx="146" ry="56" transform="rotate(-18 160 160)" />
-            <ellipse class="nf-meridian" cx="160" cy="160" rx="64" ry="146" transform="rotate(14 160 160)" />
-            <line class="nf-axis" x1="160" y1="6" x2="160" y2="38" />
-            <line class="nf-axis" x1="160" y1="282" x2="160" y2="314" />
-            <line class="nf-axis" x1="6" y1="160" x2="38" y2="160" />
-            <line class="nf-axis" x1="282" y1="160" x2="314" y2="160" />
-            <circle class="nf-pearl" cx="62" cy="222" r="2.6" />
-            <circle class="nf-pearl" cx="112" cy="44" r="2.2" />
-            <circle class="nf-beacon-halo" cx="238" cy="92" r="10" />
-            <circle class="nf-beacon-dot" cx="238" cy="92" r="3.4" />
-          </svg>
-          <div class="nf-center-mark">
-            <span class="nf-numeral">404</span>
-            <span class="nf-coord-readout" id="nf-coord-readout">32.06° N · 118.78° E</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="nf-directory" aria-labelledby="nf-dir-title">
-        <div class="nf-dir-header">
-          <h2 id="nf-dir-title">Where would you like to go?</h2>
-          <span>Selected Destinations</span>
-        </div>
-
-        <nav class="nf-index-grid" aria-label="Recommended pages">
-          <a class="nf-index-item" href="/about/">
-            <span class="nf-index-num">01</span>
-            <span class="nf-index-body">
-              <strong class="nf-index-title">About</strong>
-              <span class="nf-index-desc">Biography, appointments, education, awards, and academic gallery.</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square nf-index-arrow" aria-hidden="true"></i>
-          </a>
-
-          <a class="nf-index-item" href="/publications/">
-            <span class="nf-index-num">02</span>
-            <span class="nf-index-body">
-              <strong class="nf-index-title">Publications</strong>
-              <span class="nf-index-desc">Journal articles in IJGIS, GRS &amp; more, conferences, and software copyrights.</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square nf-index-arrow" aria-hidden="true"></i>
-          </a>
-
-          <a class="nf-index-item" href="/projects/">
-            <span class="nf-index-num">03</span>
-            <span class="nf-index-body">
-              <strong class="nf-index-title">Projects</strong>
-              <span class="nf-index-desc">Research grants and GIS systems for spatial prediction and agricultural resilience.</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square nf-index-arrow" aria-hidden="true"></i>
-          </a>
-
-          <a class="nf-index-item" href="/news/">
-            <span class="nf-index-num">04</span>
-            <span class="nf-index-body">
-              <strong class="nf-index-title">News &amp; Notes</strong>
-              <span class="nf-index-desc">Annual publication summaries, conference reports, R tutorials, and research notes.</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square nf-index-arrow" aria-hidden="true"></i>
-          </a>
-
-          <a class="nf-index-item" href="/tools/journal-metrics/">
-            <span class="nf-index-num">05</span>
-            <span class="nf-index-body">
-              <strong class="nf-index-title">Journal Metrics</strong>
-              <span class="nf-index-desc">Interactive explorer for GIS, remote sensing, environmental &amp; agricultural journals.</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square nf-index-arrow" aria-hidden="true"></i>
-          </a>
-
-          <a class="nf-index-item is-warm" href="/cv/">
-            <span class="nf-index-num">06</span>
-            <span class="nf-index-body">
-              <strong class="nf-index-title">Curriculum Vitae</strong>
-              <span class="nf-index-desc">Interactive bilingual CV studio with full-screen reader and PDF download.</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square nf-index-arrow" aria-hidden="true"></i>
-          </a>
-        </nav>
-      </section>
-    </main>
-  </div>
-
+    <nav class="destinations shell" aria-label="Explore the site">
+      <a href="about/">About<span lang="zh-Hans">个人简介</span></a>
+      <a href="publications/">Publications<span lang="zh-Hans">学术论文</span></a>
+      <a href="projects/">Projects<span lang="zh-Hans">科研项目</span></a>
+      <a href="news/">News<span lang="zh-Hans">学术动态</span></a>
+      <a href="tools/journal-metrics/">Journal Metrics<span lang="zh-Hans">期刊指标</span></a>
+      <a href="cv/">Curriculum Vitae<span lang="zh-Hans">个人简历</span></a>
+    </nav>
+  </main>
   <footer class="site-footer" data-site-footer></footer>
-
-  <script>
-    (() => {
-      const pathPill = document.getElementById("nf-path-pill");
-      const pathCode = document.getElementById("nf-path-code");
-      const currentPath = window.location.pathname + window.location.search;
-      if (pathPill && pathCode && currentPath && currentPath !== "/404.html" && currentPath !== "/404") {
-        pathCode.textContent = currentPath;
-        pathPill.hidden = false;
-      }
-
-      const backBtn = document.getElementById("nf-go-back");
-      if (backBtn && window.history.length > 1) {
-        backBtn.hidden = false;
-        backBtn.addEventListener("click", () => window.history.back());
-      }
-
-      const readout = document.getElementById("nf-coord-readout");
-      if (readout && window.matchMedia("(pointer: fine)").matches) {
-        window.addEventListener("pointermove", (e) => {
-          const nx = e.clientX / Math.max(window.innerWidth, 1);
-          const ny = e.clientY / Math.max(window.innerHeight, 1);
-          const lat = (32.06 + (0.5 - ny) * 18).toFixed(2);
-          const lon = (118.78 + (nx - 0.5) * 28).toFixed(2);
-          readout.textContent = `${lat}° N · ${lon}° E`;
-        }, { passive: true });
-      }
-    })();
-  </script>
 </body>
-
 </html>

@@ -2512,13 +2512,11 @@ h3 {
 
 .gallery-card figcaption strong,
 .is-group-photo .pfv-caption strong {
-  color: var(--accent-strong);
   font-weight: 600;
   white-space: nowrap;
 }
 
 :is(.gallery-card, .is-group-photo) .caption-en strong {
-  color: var(--accent);
   font-size: 0.96em;
   letter-spacing: -0.01em;
 }

@@ -1,0 +1,290 @@
+body,
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1;
+  scroll-margin-top: 4.5rem;
+}
+
+/* The error page needs no external fonts, even for the menu button. */
+.nav-toggle::before {
+  content: "";
+  width: 1em;
+  height: 0.8em;
+  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat;
+  border-block: 1.5px solid;
+  font: inherit;
+}
+
+.lake {
+  --paper: #fcf9f2;
+  --pine: #193f37;
+  --vermilion: #b65134;
+  --landscape: url("../../image/404/lake-day.webp");
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(2.5rem, 6svh, 5rem) max(6.5rem, 9vw);
+  color: var(--pine);
+  background: var(--paper);
+  text-align: center;
+}
+
+:root[data-theme="dark"] .lake {
+  --paper: #05191a;
+  --pine: #f3ebd6;
+  --vermilion: #ed966a;
+  --landscape: url("../../image/404/lake-night.webp");
+}
+
+/* Anchor the shoreline to the bottom and let the sky extend on tall screens. */
+.lake::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  aspect-ratio: 1983 / 793;
+  background: var(--landscape) center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 9%);
+  pointer-events: none;
+}
+
+.missing-copy {
+  min-width: 0;
+}
+
+.compass {
+  display: block;
+  width: clamp(17rem, min(20vw + 10rem, 49svh), 28rem);
+  height: auto;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.needle {
+  transform: rotate(29deg);
+}
+
+.missing-copy h1 {
+  margin: clamp(1rem, 2.5vh, 1.7rem) auto 0.8rem;
+  font: 400 clamp(2rem, 3vw, 2.8rem)/1.15 Georgia, "Times New Roman", serif;
+  color: var(--pine);
+  letter-spacing: -0.035em;
+}
+
+.explanation {
+  margin: 0;
+  color: var(--body);
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  text-wrap: balance;
+}
+
+.translation {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font: 0.88rem/1.7 "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: 0.05em;
+}
+
+.missing-path:not([hidden]) {
+  display: block;
+  max-width: min(46ch, 100%);
+  width: fit-content;
+  overflow: hidden;
+  margin: 0.65rem auto 0;
+  padding: 0;
+  background: none;
+  color: var(--accent-warm);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.recovery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem clamp(1.1rem, 2.2vw, 2rem);
+  margin-top: clamp(1.35rem, 3svh, 2rem);
+}
+
+.recovery :where(a, button:not([hidden])) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  color: var(--pine);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.recovery .home-link {
+  gap: 0.65rem;
+  padding-inline: 1.4rem;
+  background: var(--pine);
+  color: var(--paper);
+  border-radius: 5px;
+}
+
+.home-link svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.recovery :is(a, button):is(:hover, :focus-visible) {
+  color: var(--vermilion);
+}
+
+.recovery .home-link:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-block: clamp(1.25rem, 3.5svh, 2.5rem);
+}
+
+.destinations a {
+  display: grid;
+  align-content: center;
+  gap: 0.36rem;
+  min-height: 48px;
+  font: 500 clamp(1rem, 1.35vw, 1.2rem)/1.2 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+}
+
+.destinations a + a {
+  border-inline-start: 1px solid var(--line);
+}
+
+.destinations span {
+  font: 400 0.75rem/1.4 system-ui, sans-serif;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.destinations a:is(:hover, :focus-visible),
+.destinations a:is(:hover, :focus-visible) span {
+  color: var(--accent-warm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .needle {
+    transform: rotate(var(--bearing, 29deg));
+    transition: transform 600ms cubic-bezier(.25, .75, .25, 1);
+  }
+
+  .home-link svg,
+  .recovery :is(a, button),
+  .destinations :is(a, span) {
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  }
+
+  .home-link:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+@media (min-width: 841px) and (max-height: 800px) {
+  .lake {
+    padding-block: 1.875rem max(6.25rem, 8.5vw);
+  }
+
+  .compass {
+    width: clamp(15rem, 44svh, 22rem);
+  }
+
+  .missing-copy h1 {
+    margin-block: 0.65rem 0.5rem;
+  }
+
+  .recovery {
+    margin-top: 1rem;
+  }
+
+  .destinations {
+    padding-block: 1rem;
+  }
+}
+
+@media (max-width: 840px) {
+  .destinations {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 0;
+    padding-block: 1.5rem;
+  }
+
+  .destinations a:nth-child(4) {
+    border: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .lake {
+    padding-block: 2.5rem max(7rem, 31vw);
+  }
+
+  .lake::before {
+    inset-inline: -7%;
+  }
+
+  .explanation {
+    max-width: 34ch;
+    margin-inline: auto;
+  }
+
+  .translation {
+    font-size: 0.78rem;
+  }
+
+  .recovery {
+    font-size: 0.8125rem;
+  }
+
+  .recovery .home-link {
+    padding-inline: 1rem;
+  }
+
+  .destinations a {
+    font-size: clamp(0.84rem, 3.55vw, 1rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .destinations {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 0;
+    padding-block: 1.1rem;
+  }
+
+  .destinations a:nth-child(even) {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .destinations a:nth-child(odd) {
+    border: 0;
+  }
+}
