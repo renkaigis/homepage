@@ -3,7 +3,8 @@ const paperDetails = {
     title: "Spatial outliers as a pattern determinant for explaining heterogeneity",
     authors:
       "Kai Ren*, Yongze Song*, Xinyue Yang, Xi Wang, Min Chen, Qiang Yu",
-    venue: "International Journal of Geographical Information Science, 2026",
+    venue: "International Journal of Geographical Information Science",
+    year: 2026,
     image: "image/paper/2026-ijgis-soh/2026-ijgis-soh-m.jpg",
     abstract:
       "This study proposed a second-dimension outlier-driven heterogeneity (SOH) model for incorporating local outlier configurations into spatial heterogeneity analysis. Applied to Australian barley production, SOH showed that multi-scale spatial outlier patterns strengthened heterogeneity explanation and produced synergistic gains through SOP interactions and SOP-variable interactions.",
@@ -16,7 +17,8 @@ const paperDetails = {
   "singularity-regression-kriging": {
     title: "A singularity regression kriging for spatial prediction",
     authors: "Kai Ren, Yongze Song*, Min Chen, Qiang Yu",
-    venue: "GIScience & Remote Sensing, 2026",
+    venue: "GIScience & Remote Sensing",
+    year: 2026,
     image: "image/paper/2026-grs-srk/2026-grs-srk-m.jpg",
     abstract:
       "This study proposes singularity regression kriging (SRK), combining multi-scale covariate singularity features, random forest trend estimation, and residual kriging to improve prediction accuracy and reduce uncertainty in heterogeneous environments.",
@@ -29,7 +31,8 @@ const paperDetails = {
   "second-dimension-outliers": {
     title: "Second-dimension outliers for spatial prediction",
     authors: "Kai Ren, Yongze Song*, Qiang Yu*",
-    venue: "International Journal of Geographical Information Science, 2026",
+    venue: "International Journal of Geographical Information Science",
+    year: 2026,
     image: "image/paper/2025-ijgis-sdo/2025-ijgis-sdo-m.jpg",
     abstract:
       "This paper develops the concept of second-dimension outliers for spatial prediction, using spatial outlier patterns to improve the interpretation of heterogeneity and prediction behavior in geographic data.",
@@ -45,7 +48,8 @@ const paperDetails = {
       "Identifying climate and environmental determinants of spatial disparities in wheat production using a geospatial machine learning model",
     authors:
       "Kai Ren, Yongze Song*, Linchao Li, Francesco Mancini, Zhuoyao Xiao, Xueyuan Zhang, Rui Qu, Qiang Yu*",
-    venue: "GIScience & Remote Sensing, 2025",
+    venue: "GIScience & Remote Sensing",
+    year: 2025,
     image: "image/paper/2025-grs-gozh/2025-grs-gozh-wheat-m.jpg",
     abstract:
       "This study uses a geospatial machine learning model to identify climate and environmental determinants of spatial disparities in wheat production, with evidence from Australian agricultural systems.",
@@ -58,7 +62,8 @@ const paperDetails = {
   "urban-heat-island": {
     title: "Irregular anisotropy in surface urban heat island footprint",
     authors: "Xinyue Yang, Yongze Song*, Cheolhee Yoo, Kai Ren, Peng Wu",
-    venue: "Sustainable Cities and Society, 2025",
+    venue: "Sustainable Cities and Society",
+    year: 2025,
     image: "image/paper/2025-scs-co-xinyue/2025-scs-urban-heat-island-footprint-m.jpg",
     abstract:
       "This co-authored paper examines irregular anisotropy in surface urban heat island footprints, contributing spatial evidence for urban climate and environmental analysis.",
@@ -73,7 +78,8 @@ const paperDetails = {
       "A spatio-temporal unmixing with heterogeneity model for the identification of remotely sensed MODIS aerosols: Exemplified by the case of Africa",
     authors:
       "Longshan Yang, Peng Luo*, Zehua Zhang, Yongze Song*, Kai Ren, Ce Zhang, Joseph Awange, Peter M. Atkinson, Liqiu Meng",
-    venue: "International Journal of Applied Earth Observation and Geoinformation, 2024",
+    venue: "International Journal of Applied Earth Observation and Geoinformation",
+    year: 2024,
     image: "image/paper/2024-jag-co-longshan/2024-jag-aerosol-unmixing-m.jpg",
     abstract:
       "This co-authored paper proposes a spatio-temporal unmixing model with heterogeneity for identifying remotely sensed MODIS aerosols, exemplified by the case of Africa.",
@@ -87,7 +93,8 @@ const paperDetails = {
     title: "Ecological influence of oasisation on peripheral regions",
     authors:
       "Xueyuan Zhang, Yongze Song, Ashraf Dewan, Zecheng Guo, Xiaoyan Cao, Qiang Bie, Yaowen Xie*, Xu Ma, Kai Ren, Haoyan Zhang, Guilin Xi, Lei He",
-    venue: "International Journal of Applied Earth Observation and Geoinformation, 2024",
+    venue: "International Journal of Applied Earth Observation and Geoinformation",
+    year: 2024,
     image: "image/paper/2024-jag-oasisation-ecology/2024-jag-oasisation-ecology-m.jpg",
     abstract:
       "This co-authored paper studies the ecological influence of oasisation on peripheral regions using applied Earth observation and geospatial analysis.",
@@ -920,7 +927,10 @@ function setupDetailDialog() {
         `
           <div class="dialog-visual">${dialogImage(paper.image, card.querySelector("img")?.alt)}</div>
           <header class="paper-citation" lang="en">
-            <p class="paper-venue"><span class="dialog-sr-only">${text.venue}: </span>${paper.venue}</p>
+            <p class="paper-venue">
+              <span class="dialog-sr-only">${text.venue}: </span>
+              <cite>${paper.venue}</cite>&nbsp;<time datetime="${paper.year}">${paper.year}</time>
+            </p>
             <h2 id="paper-dialog-title">${paper.title}</h2>
             <p class="paper-authors"><span class="dialog-sr-only">${text.authors}: </span>${authors}</p>
           </header>
@@ -1797,7 +1807,7 @@ const newsTimelinePosts = [
   },
   {
     path: "details/papers/2026-ijgis-kai-soh/",
-    date: "11 Jun 2026",
+    date: "10 Jun 2026",
     category: "Publication · IJGIS",
     title: "Spatial outliers as a pattern determinant for explaining heterogeneity",
     thumb: "image/paper/2026-ijgis-soh/2026-ijgis-soh-s.jpg",

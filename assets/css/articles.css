@@ -986,8 +986,8 @@ article pre > code,
 
 .annual-journal {
   display: grid;
-  align-self: start;
   grid-template-columns: 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
   align-items: center;
   gap: 0.24rem 0.9rem;
   color: var(--muted);
@@ -1014,6 +1014,7 @@ article pre > code,
 
 .annual-journal cite {
   grid-area: 2 / 1 / 3 / -1;
+  align-self: start;
   font: italic clamp(0.94rem, 1.4vw, 1.065rem)/1.4 var(--article-serif);
   color: var(--body);
   text-wrap: pretty;
@@ -1029,6 +1030,70 @@ article pre > code,
   margin-left: 0.15rem;
   color: var(--ink);
   font-size: 0.88rem;
+}
+
+.annual-metrics {
+  --index-ink: #213f61;
+  --metric-gap: clamp(0.6rem, 1.1vw, 0.9rem);
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem var(--metric-gap);
+  margin-top: 0.32rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+:root[data-theme="dark"] .annual-metrics {
+  --index-ink: #b2d1ee;
+}
+
+.annual-indexes {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.25rem;
+  border-radius: 3px;
+  background: var(--index-ink);
+  color: var(--bg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.annual-indexes span {
+  padding-inline: 0.4rem;
+}
+
+.annual-indexes span + span {
+  border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.annual-rankings {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--metric-gap);
+  white-space: nowrap;
+}
+
+.annual-rankings span + span {
+  border-left: 1px solid var(--article-rule);
+  padding-left: var(--metric-gap);
+}
+
+.annual-metrics b {
+  color: var(--index-ink);
+  font-weight: 700;
+}
+
+.annual-rankings small {
+  color: var(--annual-rust);
+  font-size: 0.85em;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
 }
 
 .annual-results {

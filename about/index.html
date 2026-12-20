@@ -19,7 +19,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="../assets/css/styles.css?v=page-headings-v1" />
+    <link rel="stylesheet" href="../assets/css/styles.css?v=gallery-gap-v1" />
     <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
     <script defer src="../assets/js/main.js?v=theme-switch-v1"></script>
     <script defer src="../assets/js/footer.js?v=footer-v4"></script>
@@ -106,7 +106,7 @@
           <div class="about-social-bar">
             <dt>Profiles</dt>
             <dd>
-              <nav class="about-profile-links profile-links icon-links" aria-label="Academic profiles and social links">
+              <nav class="hero-profiles" aria-label="Academic profiles and social links">
                 <a href="https://scholar.google.ca/citations?hl=en&amp;user=0HgAH2IAAAAJ" target="_blank" rel="noreferrer"
                   aria-label="Google Scholar" title="Google Scholar">
                   <i class="fa-brands fa-google-scholar" aria-hidden="true"></i>
@@ -158,7 +158,7 @@
         </div>
       </section>
 
-      <section class="section shell about-gallery-section">
+      <section id="academic-gallery" class="section shell about-gallery-section">
         <div class="about-section-head">
           <div>
             <p class="about-kicker">Academic Gallery</p>
@@ -168,44 +168,84 @@
         </div>
         <div class="gallery-masonry" aria-label="Group photos with academic leaders">
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_001.jpg" data-gallery-alt="With Academician Deren Li in 2024">
-            <img src="../image/groupphoto/gp_001.jpg" alt="With Academician Deren Li in 2024" loading="lazy" />
-            <figcaption><span>With Academician Deren Li (2024)</span><span class="caption-zh">与李德仁院士（2024）</span></figcaption>
-          </figure>
-          <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_002.jpg" data-gallery-alt="With Academician Jianya Gong in 2024">
-            <img src="../image/groupphoto/gp_002.jpg" alt="With Academician Jianya Gong in 2024" loading="lazy" />
-            <figcaption><span>With Academician Jianya Gong (2024)</span><span class="caption-zh">与龚健雅院士（2024）</span></figcaption>
+            <img src="../image/groupphoto/gp_001.jpg" alt="With Academician Deren Li in 2024" width="2142" height="2856" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With Academician <strong>Deren&nbsp;Li</strong></span>
+              <span class="caption-zh" lang="zh-CN">与<strong>李德仁</strong>院士</span>
+              <time datetime="2024">2024</time>
+            </figcaption>
           </figure>
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_003.jpg" data-gallery-alt="With Academician Deren Li and Mrs. Li in 2024">
-            <img src="../image/groupphoto/gp_003.jpg" alt="With Academician Deren Li and Mrs. Li in 2024" loading="lazy" />
-            <figcaption><span>With Academician Deren Li and Mrs. Li (2024)</span><span class="caption-zh">与李德仁院士及夫人（2024）</span></figcaption>
+            <img src="../image/groupphoto/gp_003.jpg" alt="With Academician Deren Li and Mrs. Li in 2024" width="2880" height="2160" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With Academician <strong>Deren&nbsp;Li</strong> and Mrs.&nbsp;<strong>Li</strong></span>
+              <span class="caption-zh" lang="zh-CN">与<strong>李德仁</strong>院士<wbr>及夫人</span>
+              <time datetime="2024">2024</time>
+            </figcaption>
           </figure>
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_004.jpg" data-gallery-alt="With Academician Ruizhi Chen in 2024">
-            <img src="../image/groupphoto/gp_004.jpg" alt="With Academician Ruizhi Chen in 2024" loading="lazy" />
-            <figcaption><span>With Academician Ruizhi Chen (2024)</span><span class="caption-zh">与陈锐志院士（2024）</span></figcaption>
+            <img src="../image/groupphoto/gp_004.jpg" alt="With Academician Ruizhi Chen in 2024" width="2880" height="2160" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With Academician <strong>Ruizhi&nbsp;Chen</strong></span>
+              <span class="caption-zh" lang="zh-CN">与<strong>陈锐志</strong>院士</span>
+              <time datetime="2024">2024</time>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_002.jpg" data-gallery-alt="With Academician Jianya Gong in 2024">
+            <img src="../image/groupphoto/gp_002.jpg" alt="With Academician Jianya Gong in 2024" width="2142" height="2856" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With Academician <strong>Jianya&nbsp;Gong</strong></span>
+              <span class="caption-zh" lang="zh-CN">与<strong>龚健雅</strong>院士</span>
+              <time datetime="2024">2024</time>
+            </figcaption>
           </figure>
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_005.jpg" data-gallery-alt="With Academicians Deren Li, Jianya Gong, and Ruizhi Chen in 2024">
-            <img src="../image/groupphoto/gp_005.jpg" alt="With Academicians Deren Li, Jianya Gong, and Ruizhi Chen in 2024" loading="lazy" />
-            <figcaption><span>With Academicians Deren Li, Jianya Gong, and Ruizhi Chen (2024)</span><span class="caption-zh">与李德仁院士、龚健雅院士、陈锐志院士（2024）</span></figcaption>
-          </figure>
-          <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_006.jpg" data-gallery-alt="Dinner with academicians and professors in 2024">
-            <img src="../image/groupphoto/gp_006.jpg" alt="Dinner with academicians and professors in 2024" loading="lazy" />
-            <figcaption><span>Dinner with academicians and professors (2024)</span><span class="caption-zh">与各位院士和教授们的晚宴（2024）</span></figcaption>
-          </figure>
-          <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_007.jpg" data-gallery-alt="With Associate Professor Yongze Song in 2025">
-            <img src="../image/groupphoto/gp_007.jpg" alt="With Associate Professor Yongze Song in 2025" loading="lazy" />
-            <figcaption><span>With A/Prof. Yongze Song (2025)</span><span class="caption-zh">与宋泳泽副教授（2025）</span></figcaption>
+            <img src="../image/groupphoto/gp_005.jpg" alt="With Academicians Deren Li, Jianya Gong, and Ruizhi Chen in 2024" width="2016" height="1512" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With Academicians <strong>Deren&nbsp;Li</strong>, <strong>Jianya&nbsp;Gong</strong>, and <strong>Ruizhi&nbsp;Chen</strong></span>
+              <span class="caption-zh" lang="zh-CN">与<strong>李德仁</strong>院士、<wbr><strong>龚健雅</strong>院士、<wbr><strong>陈锐志</strong>院士</span>
+              <time datetime="2024">2024</time>
+            </figcaption>
           </figure>
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_008.jpg" data-gallery-alt="With supervisor Professor Min Chen in Singapore in 2026">
-            <img src="../image/groupphoto/gp_008.jpg" alt="With supervisor Professor Min Chen in Singapore in 2026" loading="lazy" />
-            <figcaption><span>With my supervisor, Prof. Min Chen, in Singapore (2026)</span><span class="caption-zh">与导师陈旻教授于新加坡（2026）</span></figcaption>
+            <img src="../image/groupphoto/gp_008.jpg" alt="With supervisor Professor Min Chen in Singapore in 2026" width="1071" height="1428" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With my supervisor, Prof.&nbsp;<strong>Min&nbsp;Chen</strong>, in Singapore</span>
+              <span class="caption-zh" lang="zh-CN">与导师<strong>陈旻</strong>教授<wbr>于新加坡</span>
+              <time datetime="2026">2026</time>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_006.jpg" data-gallery-alt="Dinner with academicians and professors in 2024">
+            <img src="../image/groupphoto/gp_006.jpg" alt="Dinner with academicians and professors in 2024" width="2016" height="1512" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">Dinner with academicians and professors</span>
+              <span class="caption-zh" lang="zh-CN">与各位院士和教授们<wbr>的晚宴</span>
+              <time datetime="2024">2024</time>
+            </figcaption>
           </figure>
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_009.jpg" data-gallery-alt="With supervisor Professor Qiang Yu in Inner Mongolia in 2026">
-            <img src="../image/groupphoto/gp_009.jpg" alt="With supervisor Professor Qiang Yu in Inner Mongolia in 2026" loading="lazy" />
-            <figcaption><span>With my supervisor, Prof. Qiang Yu, in Inner Mongolia (2026)</span><span class="caption-zh">与导师于强教授于内蒙古（2026）</span></figcaption>
+            <img src="../image/groupphoto/gp_009.jpg" alt="With supervisor Professor Qiang Yu in Inner Mongolia in 2026" width="756" height="1008" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With my supervisor, Prof.&nbsp;<strong>Qiang&nbsp;Yu</strong>, in Inner&nbsp;Mongolia</span>
+              <span class="caption-zh" lang="zh-CN">与导师<strong>于强</strong>教授<wbr>于内蒙古</span>
+              <time datetime="2026">2026</time>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_007.jpg" data-gallery-alt="With Associate Professor Yongze Song in 2025">
+            <img src="../image/groupphoto/gp_007.jpg" alt="With Associate Professor Yongze Song in 2025" width="1039" height="691" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With A/Prof. <strong>Yongze&nbsp;Song</strong></span>
+              <span class="caption-zh" lang="zh-CN">与<strong>宋泳泽</strong>副教授</span>
+              <time datetime="2025">2025</time>
+            </figcaption>
           </figure>
           <figure class="gallery-card" role="button" tabindex="0" data-gallery-src="../image/groupphoto/gp_010.jpg" data-gallery-alt="With IJGIS Editor-in-Chief May Yuan in Singapore in 2026">
-            <img src="../image/groupphoto/gp_010.jpg" alt="With IJGIS Editor-in-Chief May Yuan in Singapore in 2026" loading="lazy" />
-            <figcaption><span>With IJGIS Editor-in-Chief May Yuan in Singapore (2026)</span><span class="caption-zh">与 IJGIS 主编袁玫教授于新加坡（2026）</span></figcaption>
+            <img src="../image/groupphoto/gp_010.jpg" alt="With IJGIS Editor-in-Chief May Yuan in Singapore in 2026" width="1071" height="1428" loading="lazy" />
+            <figcaption>
+              <span class="caption-en">With IJGIS Editor-in-Chief <strong>May&nbsp;Yuan</strong> in Singapore</span>
+              <span class="caption-zh" lang="zh-CN">与&nbsp;IJGIS&nbsp;主编<strong>袁玫</strong>教授<wbr>于新加坡</span>
+              <time datetime="2026">2026</time>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -407,6 +447,7 @@
                 </div>
               </article>
 
+              <!--
               <article class="cv-project-row">
                 <div class="cv-proj-type">
                   <span class="cv-proj-type-zh" lang="zh-Hans">陕西省“挑战杯”竞赛</span>
@@ -429,6 +470,7 @@
                   </p>
                 </div>
               </article>
+              -->
 
               <article class="cv-project-row">
                 <div class="cv-proj-type">
@@ -516,6 +558,7 @@
                 </div>
               </article>
 
+              <!--
               <article class="cv-project-row">
                 <div class="cv-proj-type">
                   <span class="cv-proj-type-zh" lang="zh-Hans">校级“三下乡”社会实践</span>
@@ -534,6 +577,7 @@
                   </p>
                 </div>
               </article>
+              -->
             </div>
           </section>
 
