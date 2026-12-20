@@ -12,7 +12,7 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=paper-venue-v2" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=publication-profiles-v1" />
   <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
   <script defer src="../assets/js/main.js?v=paper-preview-v4"></script>
   <script defer src="../assets/js/footer.js?v=footer-v4"></script>
@@ -44,7 +44,33 @@
   <main id="main">
     <section class="page-hero compact-page-hero shell">
       <p class="about-kicker">Research Output</p>
-      <h1>Publications</h1>
+      <div class="publications-heading">
+        <h1>Publications</h1>
+        <nav class="hero-profiles" aria-label="Academic profiles and social links">
+          <a href="https://scholar.google.ca/citations?hl=en&amp;user=0HgAH2IAAAAJ" target="_blank" rel="noreferrer"
+            aria-label="Google Scholar" title="Google Scholar">
+            <i class="fa-brands fa-google-scholar" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0009-0007-1079-902X" target="_blank" rel="noreferrer"
+            aria-label="ORCID" title="ORCID">
+            <i class="fa-brands fa-orcid" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.researchgate.net/profile/Kai-Ren-16" target="_blank" rel="noreferrer"
+            aria-label="ResearchGate" title="ResearchGate">
+            <i class="fa-brands fa-researchgate" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/renkaigis/" target="_blank" rel="noreferrer"
+            aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="https://x.com/renkaigis" target="_blank" rel="noreferrer" aria-label="Twitter or X" title="Twitter/X">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/renkaigis" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
     </section>
 
     <section class="section shell page-content-section">

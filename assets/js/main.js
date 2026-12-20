@@ -138,8 +138,17 @@ const paperDetailsZh = {
   }
 };
 
+const projectRoles = {
+  pi: { en: "Principal Investigator", zh: "主持" },
+  lead: { en: "Key Co-Lead", zh: "参与（主要负责人）" },
+  member: { en: "Participant", zh: "参与" },
+  visit: { en: "Scholarship Recipient", zh: "公派访问" },
+  team: { en: "Team Leader", zh: "队长、负责人" }
+};
+
 const projectDetails = {
   "jiangsu-excellence-postdoctoral": {
+    role: "pi",
     title: "江苏省卓越博士后计划 | Jiangsu Funding Program for Excellent Postdoctoral Talent",
     category: "省级项目 / Provincial-level Project",
     projectNumber: "2026ZB574",
@@ -157,6 +166,7 @@ const projectDetails = {
     readMore: "#"
   },
   "dayou-zuowei": {
+    role: "member",
     title: "大油作为: Oily Sludge Remediation Expert",
     category: "Environmental Remediation",
     image: "image/project/2022-project-oil-m.jpg",
@@ -168,6 +178,7 @@ const projectDetails = {
     readMore: "#"
   },
   "smart-agriculture": {
+    role: "member",
     title: "Shaanxi Smart Agricultural Decision-Making System and Big Data Analysis Platform",
     category: "Smart Agriculture",
     image: "image/project/2021-project-smart-agriculture-m.jpg",
@@ -179,6 +190,7 @@ const projectDetails = {
     readMore: "#"
   },
   "xinjiang-cotton": {
+    role: "member",
     title: "Xinjiang Cotton Decision Management Support System",
     category: "Agricultural GIS",
     image: "image/project/2020-project-xinjiang-cotton-m.png",
@@ -190,6 +202,7 @@ const projectDetails = {
     readMore: "#"
   },
   "dianchi-cyanobacteria": {
+    role: "lead",
     title: "Remote Sensing Monitoring and Early Warning System of Cyanobacteria Bloom in Dianchi Lake",
     category: "Lake Hydrodynamic Modeling",
     image: "image/project/2017-project-dianchi-cyanobacteria-m.jpg",
@@ -201,6 +214,7 @@ const projectDetails = {
     readMore: "#"
   },
   "dianchi-chla": {
+    role: "lead",
     title: "Visualization of Chl-a Concentration in Dianchi Lake",
     category: "Lake Water Quality Visualization",
     image: "image/project/2017-project-dianchi-chla-m.jpg",
@@ -212,6 +226,7 @@ const projectDetails = {
     readMore: "#"
   },
   "dianchi-flow": {
+    role: "lead",
     title: "Visualization of Flow Field in Dianchi Lake",
     category: "Lake Flow Field Visualization",
     image: "image/project/2017-project-dianchi-flow-m.jpg",
@@ -223,6 +238,7 @@ const projectDetails = {
     readMore: "#"
   },
   "underground-space": {
+    role: "pi",
     title: "3D Modeling and Analysis System of Underground Space",
     category: "Software Copyright",
     image: "image/project/2017-project-underground-space-m.jpg",
@@ -234,6 +250,7 @@ const projectDetails = {
     readMore: "#"
   },
   "csc-study-abroad": {
+    role: "visit",
     title: "State-Sponsored Postgraduate Study Abroad Program",
     category: "China Scholarship Council (CSC)",
     period: "2023.03 – 2025.03",
@@ -249,6 +266,7 @@ const projectDetails = {
     readMore: "#"
   },
   "groundwater-vulnerability": {
+    role: "lead",
     title: "Groundwater Vulnerability Assessment in Pizhou City",
     category: "Environmental GIS",
     image: "image/project/2017-project-pizhou-groundwater-m.jpg",
@@ -260,6 +278,7 @@ const projectDetails = {
     readMore: "#"
   },
   "national-science-innovation": {
+    role: "pi",
     title: "Numerical Simulation and Mechanism Research of Loess Slope Cultivated Land Microtopography",
     category: "National Science & Technology Innovation Project",
     period: "2013.12 – 2015.06",
@@ -293,6 +312,7 @@ const projectDetails = {
     readMore: "#"
   },
   "three-visits-ansai": {
+    role: "team",
     title: "Soil and Water Conservation Field Survey Team at Ansai Experimental Station",
     category: "University-Level “Three Visits to the Countryside” Social Practice",
     period: "2014.07",
@@ -712,15 +732,36 @@ function dialogImage(src, alt = "") {
   `;
 }
 
+function projectRole(key) {
+  const role = projectRoles[key];
+  if (!role) return "";
+
+  const zh = isChinesePage();
+  const english = `<span lang="en">${role.en}</span>`;
+  const chinese = `<span lang="zh-Hans">${role.zh}</span>`;
+  return `
+    <div class="project-dialog-role" data-role="${key}">
+      <svg class="cv-icon" aria-hidden="true"><use href="${sitePath("assets/icons/overview.svg?v=6#profile")}"></use></svg>
+      <dl>
+        <dt>${zh ? "我的角色" : "My role"}</dt>
+        <dd>${zh ? chinese + english : english + chinese}</dd>
+      </dl>
+    </div>
+  `;
+}
+
 function projectHeading(project) {
   const [title, translation] = project.title.split(" | ");
   const icon = project.projectNumber ? '<i class="fa-solid fa-building-columns" aria-hidden="true"></i>' : "";
   return `
-    <h2 id="paper-dialog-title">
-      <span class="dialog-title-category">${icon}${project.category}</span>
-      <span class="dialog-title-primary">${title}</span>
-      ${translation ? `<span class="dialog-title-translation">${translation}</span>` : ""}
-    </h2>
+    <header class="project-dialog-heading">
+      <h2 id="paper-dialog-title">
+        <span class="dialog-title-category">${icon}${project.category}</span>
+        <span class="dialog-title-primary">${title}</span>
+        ${translation ? `<span class="dialog-title-translation">${translation}</span>` : ""}
+      </h2>
+      ${projectRole(project.role)}
+    </header>
   `;
 }
 
