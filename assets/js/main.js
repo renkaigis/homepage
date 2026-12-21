@@ -667,7 +667,7 @@ function optionalPaperLinks(paper, text) {
 
   const detailsLink =
     paper.readMore && paper.readMore !== "#"
-      ? `<a class="dialog-primary-link" href="${sitePath(paper.readMore)}">${text.readMore}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`
+      ? `<a class="dialog-primary-link" href="${sitePath(paper.readMore)}" target="_blank" rel="noopener noreferrer">${text.readMore}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`
       : "";
 
   return `${doiLink}${supportingLinks}${detailsLink}`;
@@ -686,7 +686,7 @@ function optionalProjectReadMore(project, text) {
     return "";
   }
 
-  return `<a class="dialog-primary-link" href="${sitePath(project.readMore)}">${text.readMore}</a>`;
+  return `<a class="dialog-primary-link" href="${sitePath(project.readMore)}" target="_blank" rel="noopener noreferrer">${text.readMore}</a>`;
 }
 
 function optionalProjectActions(project, text) {
