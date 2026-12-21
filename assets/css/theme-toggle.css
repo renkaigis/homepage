@@ -4,8 +4,8 @@
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
@@ -20,12 +20,12 @@
 .theme-toggle::after {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -8px;
 }
 
 .theme-toggle svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 
 :root:not([data-theme="dark"]) .theme-sun,

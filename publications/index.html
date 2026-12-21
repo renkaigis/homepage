@@ -12,8 +12,8 @@
     (() => { try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch { } })();
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=publication-profiles-v1" />
-  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=3" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=viewer-v2" />
+  <link rel="stylesheet" href="../assets/css/theme-toggle.css?v=4" />
   <script defer src="../assets/js/main.js?v=paper-preview-v4"></script>
   <script defer src="../assets/js/footer.js?v=footer-v4"></script>
 </head>
@@ -294,8 +294,12 @@
             </li>
             <li><strong>Ren, K.</strong>, Song, Y. and Yu, Q. (2024). <span class="publication-title">Assessing the Impact of ENSO and Indian Ocean Dipole on Australian Bushfires Using
                 RandomForests</span>. <em>2024 American Geophysical Union (AGU24)</em>. Washington, D.C., USA.
-              <a class="publication-details-link" href="https://agu.confex.com/agu/agu24/meetingapp.cgi/Paper/1760905" target="_blank" rel="noreferrer"
-                aria-label="Conference page: Assessing the Impact of ENSO and Indian Ocean Dipole on Australian Bushfires Using RandomForests">Conference page</a>
+              <span class="publication-links">
+                <a class="publication-details-link" href="https://agu.confex.com/agu/agu24/meetingapp.cgi/Paper/1760905" target="_blank" rel="noreferrer"
+                  aria-label="Conference page: Assessing the Impact of ENSO and Indian Ocean Dipole on Australian Bushfires Using RandomForests">
+                  <svg width="15" height="15" aria-hidden="true"><use href="../assets/icons/overview.svg?v=3#presentation"/></svg> Conference page
+                </a>
+              </span>
             </li>
             <li><strong>Ren, K.</strong> and Song, Y. (2023). <span class="publication-title">Local spatial
                 heterogeneity of Wheat Yields in Western Australia</span>. In <em>Proceedings of City+2023@Perth
@@ -305,55 +309,53 @@
         </div>
 
         <div class="publication-group">
-          <h3 class="publication-subheading">Software Copyright</h3>
-          <div class="table-wrap">
-            <table class="software-table">
-              <thead>
-                <tr>
-                  <th>Software Name</th>
-                  <th>Registration</th>
-                  <th>Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Structural Surface Recognition and Intelligent Analysis System of Layered Geological Body</td>
-                  <td>2019SR0706808</td>
-                  <td>Jul.2019</td>
-                </tr>
-                <tr>
-                  <td>Dianchi Lake Water Body Cyanobacteria Bloom Drift Simulation System</td>
-                  <td>2018SR955442</td>
-                  <td>Nov.2018</td>
-                </tr>
-                <tr>
-                  <td>Simulation System of Total Suspended Solids in Large Water Bodies</td>
-                  <td>2018SR798096</td>
-                  <td>Oct.2018</td>
-                </tr>
-                <tr>
-                  <td>Hydrogeological Modeling and Simulation System</td>
-                  <td>2017SR427979</td>
-                  <td>Aug.2017</td>
-                </tr>
-                <tr>
-                  <td>3D Modeling and Analysis System of Underground Space</td>
-                  <td>2017SR431955</td>
-                  <td>Aug.2017</td>
-                </tr>
-                <tr>
-                  <td>Multi-Dimensional Grid Adaptive Generation System For Geoscience Simulation</td>
-                  <td>2017SR374939</td>
-                  <td>Jul.2017</td>
-                </tr>
-                <tr>
-                  <td>Dynamic Visualization System For Geoscience Model Simulation</td>
-                  <td>2017SR374929</td>
-                  <td>Jul.2017</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h3 class="publication-subheading" id="software-copyright">Software Copyright</h3>
+          <table class="software-table" aria-labelledby="software-copyright">
+            <thead>
+              <tr>
+                <th scope="col">Software name</th>
+                <th scope="col">Registration No.</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Structural Surface Recognition and Intelligent Analysis System of Layered Geological Body</th>
+                <td>2019SR0706808</td>
+                <td><time datetime="2019-07">Jul <b>2019</b></time></td>
+              </tr>
+              <tr>
+                <th scope="row">Dianchi Lake Water Body Cyanobacteria Bloom Drift Simulation System</th>
+                <td>2018SR955442</td>
+                <td><time datetime="2018-11">Nov <b>2018</b></time></td>
+              </tr>
+              <tr>
+                <th scope="row">Simulation System of Total Suspended Solids in Large Water Bodies</th>
+                <td>2018SR798096</td>
+                <td><time datetime="2018-10">Oct <b>2018</b></time></td>
+              </tr>
+              <tr>
+                <th scope="row">Hydrogeological Modeling and Simulation System</th>
+                <td>2017SR427979</td>
+                <td><time datetime="2017-08">Aug <b>2017</b></time></td>
+              </tr>
+              <tr>
+                <th scope="row">3D Modeling and Analysis System of Underground Space</th>
+                <td>2017SR431955</td>
+                <td><time datetime="2017-08">Aug <b>2017</b></time></td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-Dimensional Grid Adaptive Generation System For Geoscience Simulation</th>
+                <td>2017SR374939</td>
+                <td><time datetime="2017-07">Jul <b>2017</b></time></td>
+              </tr>
+              <tr>
+                <th scope="row">Dynamic Visualization System For Geoscience Model Simulation</th>
+                <td>2017SR374929</td>
+                <td><time datetime="2017-07">Jul <b>2017</b></time></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
