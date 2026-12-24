@@ -8,7 +8,7 @@
  *   "xinruiHistory": { "2027": "1 区 Top", "2026": "1 区 Top" }
  */
 window.JOURNAL_METRICS_META = {
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-24",
   updatedLabel: "2026 年 12 月更新",
   ifCurrentYear: "2025",
   ifPreviousYear: "2024",
@@ -1332,7 +1332,8 @@ window.JOURNAL_METRICS_DATA = [
     "xinrui": "暂无",
     "oa": "",
     "indexes": [
-      "ESCI"
+      "SCIE",
+      "SSCI"
     ],
     "aliases": [
       "Nat Cities",
