@@ -1159,6 +1159,37 @@ article pre > code,
   text-wrap: pretty;
 }
 
+.annual-author-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0 0.62rem;
+  border-top: 1px solid var(--annual-rule);
+  border-bottom: 1px solid var(--annual-rule);
+}
+
+.annual-author-label {
+  flex: none;
+  color: var(--annual-rust);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.annual-author-list {
+  color: var(--body);
+  font: 0.84rem/1.55 var(--article-serif);
+  text-wrap: pretty;
+}
+
+.annual-author-list strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .annual-study:target h2,
 .annual-collaborations:target h2 {
   color: var(--annual-rust);
@@ -1393,6 +1424,10 @@ article pre > code,
     margin-top: 1rem;
   }
 
+  .annual-author-line {
+    gap: 0.55rem;
+  }
+
   .annual-resources .publication-note-actions {
     column-gap: 0.82rem;
   }
@@ -1403,6 +1438,17 @@ article pre > code,
 
   .annual-resources .publication-note-action-tutorial .fa-arrow-up-right-from-square {
     display: none;
+  }
+}
+
+@media (max-width: 450px) {
+  .annual-author-line {
+    display: block;
+  }
+
+  .annual-author-label {
+    display: block;
+    margin-bottom: 0.18rem;
   }
 }
 
