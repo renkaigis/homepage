@@ -1378,7 +1378,7 @@ h3 {
   gap: 0.22rem 0.28rem;
   margin-top: 0.3rem;
   color: #fff;
-  font-size: 0.56rem;
+  font-size: 0.625rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.45;
@@ -1388,9 +1388,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0.025rem 0.25rem;
+  padding: 0.04rem 0.3rem;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
@@ -1520,7 +1520,16 @@ h3 {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (hover: none) {
+  .publication-metrics {
+    font-size: 0.56rem;
+  }
+
+  .publication-metrics > span {
+    padding: 0.025rem 0.25rem;
+    border-radius: 3px;
+  }
+
   .publication-resources {
     flex-direction: column;
     align-items: flex-start;
